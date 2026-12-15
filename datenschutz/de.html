@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+
+<!-- ============================================================
+     bigfoot-datenschutz-ind-v3 (07.12.2026)
+     Rechtstext: IT-Recht Kanzlei, HTML-Export Stand 07.12.2026, 10:03:09
+     (du-Anrede, 11 Abschnitte; neu: 5.1 Anthropic Claude, 6.2 PayPal,
+     8.3 Cloudflare Turnstile; entfallen: Vimeo). Kanzlei-Markup 1:1
+     uebernommen bis auf EINE dokumentierte Abweichung: Telefonnummer in
+     1.2 von 05251-1484974 auf 05254-9273057 (Kanzlei-Stammdaten noch alt).
+     Ergaenzt: id="ds-N" an den Abschnittsueberschriften.
+     Design unveraendert aus bigfoot-datenschutz-ind-v2.html
+     (Regeln: bigfoot-design-referenz-4-individual-v3.html,
+     bigfoot-basistemplate-hell-individual-v3.html).
+     ============================================================ -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datenschutz · Bigfoot Guitars</title>
+<!-- ============================================================
+     BIGFOOT DATENSCHUTZ, helles Seitensystem (Grundaufbau seit v1)
+     Aufgebaut aus bigfoot-basistemplate-hell-v4-FREEZE.html,
+     Regeln: bigfoot-design-referenz-4-v2-FREEZE.html.
+     Rechtsseite ohne Anfrageziel: keine Anfrage-Sektion, keine
+     #anfrage-CTAs, kein "Mehr von Bigfoot"-Karussell (Rechtsseiten
+     sind nicht redaktionell und nicht Teil des Pools).
+     RECHTSTEXT: Der Inhalt von .rechtstext ist der Text der
+     IT-Recht Kanzlei, wortgleich uebernommen. Einzige Ergaenzung:
+     id="ds-N" an den Abschnittsueberschriften fuer das Inhaltsverzeichnis.
+     Das Styling greift nur auf Elemente (h1, h2, p, ul, li, b, a),
+     damit auch ein per Kanzlei-Plugin/Schnittstelle automatisch
+     aktualisierter Text ohne Anpassung korrekt aussieht; fehlende
+     IDs ergaenzt das Skript am Seitenende.
+     Copyright-Hinweis der Kanzlei (Logo + Stand) nicht entfernen.
+     ============================================================ -->
+<style>
+#bf-datenschutz{--kopfhoehe:77px;--max:1180px;--ink:#1D1D1F;--muted:#6E6E73;--line:#D2D2D7;--soft:#F5F5F7;
+--grau:#3A3A3C;--grau2:#A9A9AE;--green:#268463;--bf-dunkel:#2A3433;--card:#F1F2F0;
+--r-pill:999px;--r-control:12px;--r-field:14px;--r-card:18px;--r-small:10px}
+#bf-datenschutz *,#bf-datenschutz{--hero-grund:#1B1917;box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#bf-datenschutz{font-family:'Bigfoot Sans',-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif;
+font-size:17px;line-height:1.47;letter-spacing:-.01em;color:var(--ink);background:#fff}
+#bf-datenschutz .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+@media(max-width:560px){#bf-datenschutz .wrap{padding:0 14px}}
+#bf-datenschutz section{padding:96px 0;scroll-margin-top:calc(var(--kopfhoehe) + 64px)}
+@media(max-width:560px){#bf-datenschutz section{padding:76px 0}}
+#bf-datenschutz .soft{background:var(--soft)}
+#bf-datenschutz .eyebrow{font-size:19px;font-weight:600;letter-spacing:.011em;color:var(--grau)}
+#bf-datenschutz h2.kt{font-size:clamp(40px,6vw,72px);font-weight:600;letter-spacing:-.03em;line-height:1;margin:12px 0 18px}
+#bf-datenschutz .lead{font-size:clamp(20px,2.4vw,25px);font-weight:600;letter-spacing:.006em;line-height:1.28;max-width:30em}
+#bf-datenschutz p.mut{color:var(--muted);max-width:64ch;margin-top:14px}
+#bf-datenschutz a{color:inherit}
+#bf-datenschutz a:focus-visible,#bf-datenschutz button:focus-visible{
+outline:2.5px solid var(--bf-dunkel);outline-offset:3px;border-radius:6px}
+#bf-datenschutz .hero a:focus-visible{outline-color:#fff}
+#bf-datenschutz .hinweis{color:var(--muted);font-size:15px;margin-top:20px;max-width:70ch}
+#bf-datenschutz .hinweis a{color:var(--muted)}
+#bf-datenschutz .hinweis a:hover{color:var(--bf-dunkel)}
+/* Navigation */
+#bf-datenschutz nav.top{position:sticky;top:var(--kopfhoehe);z-index:20;height:52px;background:rgba(255,255,255,.72);
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#bf-datenschutz nav.top .wrap{height:52px;display:flex;align-items:center;gap:22px}
+#bf-datenschutz nav.top .marke{font-weight:600;letter-spacing:-.03em;font-size:17px}
+#bf-datenschutz nav.top .links{display:flex;gap:18px;flex:1;justify-content:center}
+#bf-datenschutz nav.top .links a{font-size:14px;color:var(--muted);text-decoration:none}
+#bf-datenschutz nav.top .links a:hover{color:var(--ink)}
+@media(max-width:900px){#bf-datenschutz nav.top .links{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:14px}
+#bf-datenschutz nav.top .links a{white-space:nowrap}}
+@media(max-width:560px){#bf-datenschutz nav.top .marke{display:none}}
+/* Hero (ohne Bild) */
+#bf-datenschutz .hero{background:var(--hero-grund);color:#fff}
+#bf-datenschutz .hero .inhalt{padding:110px 0 100px;max-width:700px}
+@media(max-width:560px){#bf-datenschutz .hero .inhalt{padding:88px 0 76px}}
+#bf-datenschutz .hero h1{font-size:clamp(44px,7vw,84px);font-weight:600;letter-spacing:-.03em;line-height:.98;margin:14px 0 22px}
+#bf-datenschutz .hero .eyebrow{color:var(--grau2)}
+#bf-datenschutz .hero .lead{color:#f5f5f7}
+#bf-datenschutz .hero p.klein{color:#c7c7cc;margin-top:18px;max-width:60ch}
+/* Karten */
+#bf-datenschutz .gs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px;align-items:start}
+@media(max-width:900px){#bf-datenschutz .gs{grid-template-columns:1fr}}
+#bf-datenschutz .gs .karte{background:var(--card);border-radius:var(--r-card);padding:28px 30px}
+#bf-datenschutz .soft .gs .karte{background:#fff;border:1px solid #E2E4E1}
+@media(max-width:560px){#bf-datenschutz .gs .karte{padding:24px 22px}}
+#bf-datenschutz .gs b{display:block;font-size:20px;font-weight:600;letter-spacing:-.03em;margin-bottom:8px}
+#bf-datenschutz .gs p{color:var(--muted);font-size:15.5px}
+/* Zeilenliste (ul.punkte) als Inhaltsverzeichnis */
+#bf-datenschutz ul.punkte{list-style:none;margin-top:22px;max-width:640px}
+#bf-datenschutz ul.punkte li{border-top:1px solid var(--line);padding:13px 0;font-size:16px}
+#bf-datenschutz ul.punkte li:first-child{border-top:none}
+#bf-datenschutz ul.punkte a{display:flex;gap:14px;padding:12px 0;text-decoration:none;font-size:15.5px;line-height:1.35}
+#bf-datenschutz ul.punkte a:hover{color:var(--bf-dunkel)}
+#bf-datenschutz ul.punkte .tnr{font-weight:600;color:var(--bf-dunkel);min-width:1.4em}
+#bf-datenschutz .adresse{font-style:normal;font-size:15.5px;line-height:1.5;color:var(--ink)}
+#bf-datenschutz .kontaktzeilen{margin-top:16px;font-size:15.5px;line-height:1.7}
+#bf-datenschutz .kontaktzeilen a{color:var(--bf-dunkel);text-underline-offset:3px}
+#bf-datenschutz .karte p.klar{margin-top:16px}
+/* Rechtstext: Elementstile, damit Kanzlei-HTML unveraendert passt */
+#bf-datenschutz .rechtstext{max-width:780px;margin-top:8px}
+#bf-datenschutz .rechtstext h1{display:none} /* Titel traegt der Hero */
+#bf-datenschutz .rechtstext h2{font-size:clamp(28px,3.6vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.05;
+margin:64px 0 6px;padding-top:30px;border-top:1px solid var(--line);
+scroll-margin-top:calc(var(--kopfhoehe) + 64px);hyphens:auto;-webkit-hyphens:auto}
+#bf-datenschutz .rechtstext h2:first-of-type{margin-top:36px}
+#bf-datenschutz .rechtstext p{margin-top:16px;max-width:68ch;overflow-wrap:break-word}
+#bf-datenschutz .rechtstext p>b:first-child{color:var(--bf-dunkel);font-weight:600}
+#bf-datenschutz .rechtstext ul{list-style:none;margin-top:16px;max-width:68ch}
+#bf-datenschutz .rechtstext li{padding:11px 0;border-top:1px solid var(--line)}
+#bf-datenschutz .rechtstext li:last-child{border-bottom:1px solid var(--line)}
+#bf-datenschutz .rechtstext a{color:var(--bf-dunkel);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#bf-datenschutz .rechtstext a:hover{color:var(--ink)}
+#bf-datenschutz #itkanzlei_txt_copyright{color:var(--muted);border-top:1px solid var(--line);padding-top:28px;margin-top:72px!important}
+#bf-datenschutz #itkanzlei_txt_copyright img{margin-top:0!important;max-width:160px!important}
+#bf-datenschutz footer{padding:26px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+#bf-datenschutz footer a{color:var(--muted)}
+#bf-datenschutz footer a:hover{color:var(--bf-dunkel)}
+
+/* ===== Individual hell: Nicht-Farb-Regeln aus dem dunklen System (Startseite v53) übernommen; Farben bleiben hell =====
+   Akzent hell (Entscheidung Felix 03.11.2026): Stahl, ohne Glanz.
+   Auf Weiß/Soft #828B94 (3,5:1 / 3,1:1, nur Satzkopf ab 24px, Unterstriche, Linien; nie Fließtext, nie Fläche).
+   Auf Bigfoot-Dunkel (Hero, .dunkel) #959DA4 (4,7:1). Dunkles System bleibt Messing #C2A06A.
+   Zweiter Satz im Satzkopf in --grau #3A3A3C. */
+#bf-datenschutz{--akzent:#828B94;--akzent-dunkel:#959DA4}
+#bf-datenschutz .satzkopf{font-size:clamp(24px,2.7vw,36px);font-weight:600;letter-spacing:-.022em;line-height:1.2;color:var(--grau);max-width:30ch;margin:0;text-wrap:pretty}
+#bf-datenschutz .satzkopf b{color:var(--akzent);font-weight:600}
+#bf-datenschutz .dunkel .satzkopf,#bf-datenschutz .hero .satzkopf{color:var(--grau2)}
+#bf-datenschutz .dunkel .satzkopf b,#bf-datenschutz .hero .satzkopf b{color:var(--akzent-dunkel)}
+@media(max-width:700px){#bf-datenschutz .satzkopf{font-size:clamp(22px,6vw,28px)}}
+#bf-datenschutz section > .wrap > .satzkopf + *{margin-top:28px}
+#bf-datenschutz .kurzkopf{display:flex;justify-content:space-between;align-items:baseline;gap:12px 32px;flex-wrap:wrap}
+#bf-datenschutz .kurzkopf .kt{margin:0}
+#bf-datenschutz .kurzinfo{font-size:15px;color:var(--muted);margin:0}
+@media(max-width:700px){#bf-datenschutz .kurzkopf{flex-direction:column;gap:6px}}
+#bf-datenschutz .hero .eyebrow{color:var(--akzent-dunkel)}
+#bf-datenschutz a.tl{color:var(--ink);font-weight:600;text-underline-offset:3px;text-decoration-color:var(--akzent);text-decoration-thickness:1.5px}
+#bf-datenschutz a.tl:hover{color:var(--akzent)}
+#bf-datenschutz .dunkel a.tl,#bf-datenschutz .hero a.tl{color:#fff;text-decoration-color:var(--akzent-dunkel)}
+#bf-datenschutz .dunkel a.tl:hover,#bf-datenschutz .hero a.tl:hover{color:var(--akzent-dunkel)}
+#bf-datenschutz .verweise{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:30px;font-size:16px;list-style:none;padding:0}
+#bf-datenschutz .kz{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}
+#bf-datenschutz .kz li{padding:22px 18px 22px 0}
+#bf-datenschutz .kz b{display:block;font-size:22px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+#bf-datenschutz .kz span{font-size:15px;color:var(--muted)}
+@media(max-width:900px){#bf-datenschutz .kz{grid-template-columns:1fr 1fr}}
+#bf-datenschutz nav.top .links{gap:28px}
+@media(max-width:900px){#bf-datenschutz nav.top .links{gap:18px}}
+
+@media(prefers-reduced-motion:reduce){#bf-datenschutz .pill{transition:none}}
+
+/* Einbau: Höhe des Bigfoot-Headers v10 (77 px Desktop, 73 px bis 1260 px) */
+@media(max-width:1260px){#bf-datenschutz{--kopfhoehe:73px}}
+</style>
+<style>@font-face{font-family:"Bigfoot Sans";font-weight:400 700;font-style:normal;font-display:swap;src:url("../design/fonts/BigfootSans-Variable.woff2") format("woff2")}</style><style>body>#bf-kopf{position:sticky!important;top:0!important;z-index:100}</style></head>
+<body><script>window.BF_SPRACHE={"aktuell": "de", "de": "/datenschutz/", "en": "/en/privacy/"};</script><!-- BIGFOOT · CODE-BLOCK HEADER · v15 (06.12.2026, Entwurf: Eine bleibt. im Menü) · Avada Layout Section „NEU – Header“ · Headerhöhe 77 px Desktop / 73 px mobil (= --kopfhoehe), Mobilmenü bis 1260 px -->
+<style>
+/* Bigfoot Sans – selbst gehostet (Dateien per WP-Dateimanager nach /wp-content/uploads/fonts/bigfoot-sans/).
+   Steht im Header-Block, weil der Header auf jeder Seite lädt. Relative Pfade, keine Domain. */
+@font-face{font-family:"Bigfoot Sans";src:url("../design/fonts/BigfootSans-Variable.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Bigfoot Sans";src:url("../design/fonts/BigfootSans-Italic-Variable.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+
+#bf-kopf{
+  --k-grund:#1F1813; --k-flaeche:#271E17; --k-text:#EEEAE3; --k-text-2:#A8A096;
+  --k-linie:rgba(238,234,227,.12); --k-messing:#C2A06A; --k-hoehe:76px;
+  position:relative; z-index:50; background:var(--k-grund); color:var(--k-text);
+  font-family:"Bigfoot Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  border-bottom:1px solid var(--k-linie);
+}
+#bf-kopf *,#bf-kopf *::before,#bf-kopf *::after{box-sizing:border-box}
+#bf-kopf a{color:inherit;text-decoration:none}
+#bf-kopf [hidden]{display:none!important}
+#bf-kopf .k-innen{max-width:1320px;margin:0 auto;height:var(--k-hoehe);padding:0 28px;display:flex;align-items:center;gap:28px}
+
+/* Wortmarke: Original-SVG inline (weiße Fassung) */
+#bf-kopf .k-marke{display:flex;align-items:center;flex-shrink:0;line-height:0}
+#bf-kopf .k-logo{display:block;width:212px;height:auto;overflow:visible}
+@media (max-width:1260px){#bf-kopf .k-logo{width:204px}}
+@media (max-width:359px){#bf-kopf .k-logo{width:172px}#bf-kopf .k-innen{gap:8px}}
+#bf-kopf .k-wort{display:flex;align-items:center;font-size:23px;letter-spacing:-.03em}
+#bf-kopf .k-wort b{font-weight:650}
+#bf-kopf .k-wort i{font-style:normal;font-weight:400}
+#bf-kopf .k-strich{display:inline-block;width:1px;height:.95em;background:currentColor;margin:0 .32em;opacity:.7}
+#bf-kopf .k-claim{font-size:10.5px;color:var(--k-text-2);margin-top:6px;letter-spacing:.01em}
+
+/* Hauptmenü */
+#bf-kopf .k-nav{margin-left:auto;height:100%}
+#bf-kopf .k-liste{display:flex;align-items:stretch;height:100%;margin:0;padding:0;list-style:none;gap:2px}
+#bf-kopf .k-punkt{position:relative;display:flex;align-items:center}
+#bf-kopf .k-link{display:flex;align-items:center;gap:6px;height:100%;padding:0 11px;white-space:nowrap;font:inherit;font-size:15px;font-weight:500;color:var(--k-text);background:none;border:0;cursor:pointer;position:relative}
+#bf-kopf .k-link::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--k-messing);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+#bf-kopf:not(.tafel-offen) .k-link:hover::after,#bf-kopf .k-link[aria-current="page"]::after,#bf-kopf .k-punkt.ist-aktiv>.k-link::after,#bf-kopf .k-punkt.offen>.k-link::after{transform:scaleX(1)}
+#bf-kopf .k-pfeil{width:9px;height:9px;opacity:.6;transition:transform .2s}
+#bf-kopf .k-punkt.offen .k-pfeil{transform:rotate(180deg)}
+
+/* Aufklapp-Tafel */
+#bf-kopf .k-tafel{position:absolute;top:100%;left:0;min-width:320px;padding:12px;margin:0;list-style:none;background:var(--k-flaeche);border:1px solid var(--k-linie);border-top:0;border-radius:0 0 14px 14px;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s,transform .16s,visibility .16s}
+#bf-kopf .k-punkt.offen .k-tafel{opacity:1;visibility:visible;transform:none;transition:opacity .16s,transform .16s,visibility 0s}
+/* Ohne JavaScript: Tafeln per Maus und Tastatur (Fallback). Mit JavaScript steuert ausschließlich das Script. */
+#bf-kopf:not(.js) .k-punkt:hover .k-tafel,#bf-kopf:not(.js) .k-punkt:focus-within .k-tafel{opacity:1;visibility:visible;transform:none}
+#bf-kopf:not(.js) .k-suche{display:none}
+#bf-kopf .k-tafel a{display:block;padding:10px 12px;border-radius:10px}
+#bf-kopf .k-tafel a:hover{background:rgba(238,234,227,.06)}
+#bf-kopf .k-tafel strong{display:block;font-size:15px;font-weight:600}
+#bf-kopf .k-tafel span{display:block;font-size:13px;color:var(--k-text-2);margin-top:2px;line-height:1.35}
+
+/* Aktionen rechts */
+#bf-kopf .k-aktionen{display:flex;align-items:center;gap:10px;flex-shrink:0}
+#bf-kopf .k-rund{width:42px;height:42px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:none;border:1px solid var(--k-linie);color:var(--k-text);cursor:pointer}
+#bf-kopf .k-rund:hover{border-color:var(--k-text-2)}
+#bf-kopf .k-rund svg{width:18px;height:18px}
+#bf-kopf .k-pill{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;background:var(--k-text);color:var(--k-grund);font-size:14.5px;font-weight:600;white-space:nowrap}
+#bf-kopf .k-pill:hover{background:#FFFFFF}
+#bf-kopf .k-burger{display:none}
+#bf-kopf .k-nojs{display:none;align-items:center;height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--k-linie);font-size:15px;font-weight:600;color:var(--k-text)}
+
+/* Suchfeld */
+#bf-kopf .k-suchfeld{display:none;position:absolute;left:0;right:0;top:100%;background:var(--k-flaeche);border-bottom:1px solid var(--k-linie);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#bf-kopf.such-offen .k-suchfeld{display:block}
+#bf-kopf .k-suchform{max-width:1320px;margin:0 auto;padding:22px 28px;display:flex;align-items:center;gap:16px}
+#bf-kopf .k-suchlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#bf-kopf .k-suchinput{flex:1;min-width:0;font:inherit;font-size:22px;letter-spacing:-.02em;color:var(--k-text);background:transparent;border:0;border-bottom:1px solid var(--k-linie);padding:10px 2px;border-radius:0;-webkit-appearance:none;appearance:none}
+#bf-kopf .k-suchinput::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+#bf-kopf .k-suchinput::placeholder{color:var(--k-text-2)}
+#bf-kopf .k-suchinput:focus{outline:none;border-bottom-color:var(--k-messing)}
+#bf-kopf .k-suchknopf{border:0;cursor:pointer;font-family:inherit}
+#bf-kopf.such-offen .k-suche{border-color:var(--k-text-2)}
+@media (max-width:1260px){#bf-kopf .k-suchform{padding:16px 18px;gap:10px}#bf-kopf .k-suchinput{font-size:18px}#bf-kopf .k-suchfeld .k-pill{display:inline-flex}}
+#bf-kopf a:focus-visible,#bf-kopf button:focus-visible{outline:2px solid var(--k-messing);outline-offset:3px;border-radius:8px}
+
+/* Mobil-Tafel */
+#bf-kopf .k-mobil{display:none}
+@media (max-width:1260px){
+  #bf-kopf{--k-hoehe:72px}
+  #bf-kopf .k-innen{padding:0 18px;gap:12px}
+  #bf-kopf .k-nav,#bf-kopf .k-pill{display:none}
+  #bf-kopf .k-aktionen{margin-left:auto}
+  #bf-kopf .k-burger{display:inline-flex}
+  #bf-kopf .k-burger .k-auf,#bf-kopf.menue-offen .k-burger .k-zu{display:none}
+  #bf-kopf.menue-offen .k-burger .k-auf{display:inline}
+  #bf-kopf .k-wort{font-size:20px}
+  #bf-kopf .k-claim{font-size:9.5px;margin-top:5px}
+  #bf-kopf .k-mobil{position:fixed;left:0;right:0;top:var(--k-hoehe);bottom:0;background:var(--k-grund);overflow-y:auto;padding:8px 18px 32px;border-top:1px solid var(--k-linie)}
+  #bf-kopf.menue-offen .k-mobil{display:block}
+  /* Ohne JavaScript: Burger aus, stattdessen ein Link zur Navigation im Footer */
+  #bf-kopf:not(.js) .k-burger{display:none}
+  #bf-kopf:not(.js) .k-nojs{display:inline-flex}
+  #bf-kopf .k-mobil details{border-bottom:1px solid var(--k-linie)}
+  #bf-kopf .k-mobil summary,#bf-kopf .k-mobil>a{display:flex;justify-content:space-between;align-items:center;padding:18px 2px;font-size:20px;font-weight:600;letter-spacing:-.02em;list-style:none;cursor:pointer}
+  #bf-kopf .k-mobil>a{border-bottom:1px solid var(--k-linie)}
+  #bf-kopf .k-mobil summary::-webkit-details-marker{display:none}
+  #bf-kopf .k-mobil summary .k-pfeil{width:12px;height:12px}
+  #bf-kopf .k-mobil details[open] summary .k-pfeil{transform:rotate(180deg)}
+  #bf-kopf .k-mobil details a{display:block;padding:10px 2px 10px 14px;font-size:16px;color:var(--k-text-2)}
+  #bf-kopf .k-mobil details div{padding-bottom:14px}
+  #bf-kopf .k-mobil .k-pill{display:flex;justify-content:center;margin-top:26px;height:52px;font-size:16px}
+  #bf-kopf .k-mobil .k-kontaktzeile{margin-top:18px;font-size:14px;color:var(--k-text-2);line-height:1.6;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){#bf-kopf *{transition:none!important}}
+
+/* v11–v13 · Sprachumschalter DE/EN: erscheint nur, wenn es die andere Fassung gibt (window.BF_SPRACHE aus dem Plugin „Bigfoot Seiten“) */
+#bf-kopf .k-sprache{width:42px;height:42px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--k-linie);color:var(--k-text);font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none}
+#bf-kopf .k-sprache:hover{border-color:var(--k-text-2)}
+#bf-kopf .k-sprache[hidden]{display:none}
+@media (max-width:389px){#bf-kopf .k-sprache{display:none}}
+/* v12 · Sprachknopf mit Fahne (Felix 6.12.): Fahne abgedunkelt im Kreis, Kürzel weiß darüber */
+#bf-kopf .k-sprache{position:relative;overflow:hidden;padding:0}
+#bf-kopf .k-sprache .k-fahne{position:absolute;inset:0;opacity:.55}
+#bf-kopf .k-sprache .k-fahne svg{display:block}
+#bf-kopf .k-sprache b{position:relative;color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;text-shadow:0 0 3px rgba(0,0,0,.9),0 0 1px #000}
+/* 390–429 px mit Sprachknopf: 14 + 184 Logo + 10 + 3 × 42 + 2 × 6 + 14 = 360 px (Prüfbericht 06.12., F08 nachgemessen) */
+@media (min-width:390px) and (max-width:429px){#bf-kopf .k-logo{width:184px}#bf-kopf .k-aktionen{gap:6px}#bf-kopf .k-innen{padding:0 14px;gap:10px}}
+@media (max-width:379px){#bf-kopf .k-logo{width:166px}#bf-kopf .k-innen{padding:0 12px;gap:8px}#bf-kopf .k-aktionen{gap:6px}}
+@media (max-width:330px){#bf-kopf .k-logo{width:150px}}
+@media (min-width:1261px) and (max-width:1359px){#bf-kopf .k-link{padding:0 8px}#bf-kopf .k-innen{gap:20px}}
+
+#bf-kopf .k-mobil .k-sprache-mobil{display:block;margin-top:14px;text-align:center;font-size:15px;color:var(--k-text-2)}
+#bf-kopf .k-mobil .k-sprache-mobil[hidden]{display:none}
+</style>
+
+<header id="bf-kopf">
+  <div class="k-innen">
+    <a class="k-marke" href="/" aria-label="Bigfoot Guitars – zur Startseite">
+      <svg class="k-logo" viewBox="0 -12 7524 1640" overflow="visible" role="img" aria-label="Bigfoot Guitars – Selected, Plek optimized" xmlns="http://www.w3.org/2000/svg"><g fill="#FFFFFF">
+    <g transform="translate(-97.0,810.0)">
+      <path d="M97.0 0.0H343.0C507.0 0.0 625.0 -70.0 625.0 -216.0C625.0 -316.0 564.0 -374.0 480.0 -391.0V-396.0C547.0 -418.0 585.0 -485.0 585.0 -556.0C585.0 -688.0 476.0 -737.0 326.0 -737.0H97.0ZM213.0 -429.0V-646.0H315.0C419.0 -646.0 471.0 -616.0 471.0 -540.0C471.0 -471.0 424.0 -429.0 312.0 -429.0ZM213.0 -91.0V-341.0H330.0C447.0 -341.0 511.0 -304.0 511.0 -222.0C511.0 -132.0 445.0 -91.0 330.0 -91.0Z M794.0 0.0H909.0V-551.0H794.0ZM852.0 -653.0C894.0 -653.0 923.0 -680.0 923.0 -723.0C923.0 -763.0 894.0 -791.0 852.0 -791.0C809.0 -791.0 780.0 -763.0 780.0 -723.0C780.0 -680.0 809.0 -653.0 852.0 -653.0Z M1311.0 247.0C1487.0 247.0 1598.0 161.0 1598.0 54.0C1598.0 -39.0 1530.0 -79.0 1401.0 -79.0H1299.0C1229.0 -79.0 1207.0 -101.0 1207.0 -133.0C1207.0 -160.0 1220.0 -175.0 1237.0 -190.0C1261.0 -180.0 1290.0 -174.0 1314.0 -174.0C1429.0 -174.0 1520.0 -243.0 1520.0 -364.0C1520.0 -405.0 1505.0 -441.0 1485.0 -464.0H1589.0V-551.0H1394.0C1373.0 -558.0 1345.0 -564.0 1314.0 -564.0C1200.0 -564.0 1101.0 -491.0 1101.0 -367.0C1101.0 -301.0 1136.0 -249.0 1174.0 -220.0V-216.0C1142.0 -195.0 1112.0 -158.0 1112.0 -114.0C1112.0 -70.0 1134.0 -41.0 1162.0 -22.0V-18.0C1111.0 13.0 1082.0 56.0 1082.0 102.0C1082.0 198.0 1178.0 247.0 1311.0 247.0ZM1314.0 -249.0C1257.0 -249.0 1210.0 -293.0 1210.0 -367.0C1210.0 -441.0 1256.0 -483.0 1314.0 -483.0C1372.0 -483.0 1418.0 -440.0 1418.0 -367.0C1418.0 -293.0 1371.0 -249.0 1314.0 -249.0ZM1327.0 171.0C1236.0 171.0 1181.0 138.0 1181.0 85.0C1181.0 57.0 1194.0 29.0 1227.0 5.0C1250.0 11.0 1275.0 13.0 1301.0 13.0H1384.0C1450.0 13.0 1486.0 27.0 1486.0 73.0C1486.0 124.0 1423.0 171.0 1327.0 171.0Z M1684.0 -458.0H1759.0V0.0H1874.0V-458.0H1985.0V-551.0H1874.0V-620.0C1874.0 -686.0 1898.0 -718.0 1947.0 -718.0C1966.0 -718.0 1988.0 -714.0 2007.0 -705.0L2030.0 -792.0C2005.0 -802.0 1971.0 -810.0 1933.0 -810.0C1811.0 -810.0 1759.0 -732.0 1759.0 -619.0V-550.0L1684.0 -544.0Z M2347.0 14.0C2483.0 14.0 2605.0 -92.0 2605.0 -275.0C2605.0 -458.0 2483.0 -564.0 2347.0 -564.0C2210.0 -564.0 2087.0 -458.0 2087.0 -275.0C2087.0 -92.0 2210.0 14.0 2347.0 14.0ZM2347.0 -82.0C2260.0 -82.0 2206.0 -158.0 2206.0 -275.0C2206.0 -391.0 2260.0 -469.0 2347.0 -469.0C2433.0 -469.0 2487.0 -391.0 2487.0 -275.0C2487.0 -158.0 2433.0 -82.0 2347.0 -82.0Z M3002.0 14.0C3138.0 14.0 3260.0 -92.0 3260.0 -275.0C3260.0 -458.0 3138.0 -564.0 3002.0 -564.0C2865.0 -564.0 2742.0 -458.0 2742.0 -275.0C2742.0 -92.0 2865.0 14.0 3002.0 14.0ZM3002.0 -82.0C2915.0 -82.0 2861.0 -158.0 2861.0 -275.0C2861.0 -391.0 2915.0 -469.0 3002.0 -469.0C3088.0 -469.0 3142.0 -391.0 3142.0 -275.0C3142.0 -158.0 3088.0 -82.0 3002.0 -82.0Z M3621.0 14.0C3661.0 14.0 3699.0 3.0 3729.0 -7.0L3708.0 -92.0C3692.0 -86.0 3668.0 -79.0 3650.0 -79.0C3592.0 -79.0 3569.0 -113.0 3569.0 -179.0V-458.0H3712.0V-551.0H3569.0V-703.0H3473.0L3460.0 -551.0L3374.0 -544.0V-458.0H3454.0V-180.0C3454.0 -64.0 3498.0 14.0 3621.0 14.0Z"/>
+      <rect x="3955.0" y="-810.0" width="26" height="1057.0"/>
+      <path d="M4567.0 13.0C4664.0 13.0 4740.0 -21.0 4786.0 -69.0V-363.0H4559.0V-312.0H4728.0V-93.0C4695.0 -60.0 4635.0 -41.0 4573.0 -41.0C4409.0 -41.0 4313.0 -168.0 4313.0 -366.0C4313.0 -564.0 4415.0 -688.0 4577.0 -688.0C4655.0 -688.0 4706.0 -655.0 4743.0 -615.0L4777.0 -654.0C4738.0 -696.0 4675.0 -742.0 4576.0 -742.0C4384.0 -742.0 4251.0 -598.0 4251.0 -365.0C4251.0 -133.0 4380.0 13.0 4567.0 13.0Z M5157.0 13.0C5231.0 13.0 5286.0 -28.0 5338.0 -88.0H5340.0L5345.0 0.0H5395.0V-534.0H5336.0V-143.0C5276.0 -71.0 5231.0 -39.0 5170.0 -39.0C5088.0 -39.0 5054.0 -90.0 5054.0 -200.0V-534.0H4995.0V-193.0C4995.0 -55.0 5047.0 13.0 5157.0 13.0Z M5633.0 0.0H5691.0V-534.0H5633.0ZM5663.0 -658.0C5689.0 -658.0 5709.0 -676.0 5709.0 -707.0C5709.0 -735.0 5689.0 -754.0 5663.0 -754.0C5636.0 -754.0 5617.0 -735.0 5617.0 -707.0C5617.0 -676.0 5636.0 -658.0 5663.0 -658.0Z M6080.0 13.0C6104.0 13.0 6138.0 4.0 6169.0 -7.0L6155.0 -53.0C6137.0 -44.0 6110.0 -37.0 6090.0 -37.0C6019.0 -37.0 6001.0 -80.0 6001.0 -147.0V-484.0H6154.0V-534.0H6001.0V-687.0H5952.0L5945.0 -534.0L5861.0 -528.0V-484.0H5943.0V-151.0C5943.0 -53.0 5975.0 13.0 6080.0 13.0Z M6440.0 13.0C6509.0 13.0 6572.0 -24.0 6625.0 -68.0H6629.0L6635.0 0.0H6683.0V-338.0C6683.0 -456.0 6638.0 -547.0 6510.0 -547.0C6424.0 -547.0 6350.0 -505.0 6310.0 -478.0L6335.0 -435.0C6373.0 -462.0 6433.0 -496.0 6503.0 -496.0C6604.0 -496.0 6626.0 -414.0 6624.0 -335.0C6390.0 -309.0 6285.0 -252.0 6285.0 -135.0C6285.0 -35.0 6354.0 13.0 6440.0 13.0ZM6452.0 -37.0C6392.0 -37.0 6343.0 -64.0 6343.0 -138.0C6343.0 -219.0 6414.0 -269.0 6624.0 -292.0V-119.0C6562.0 -65.0 6511.0 -37.0 6452.0 -37.0Z M6909.0 0.0H6967.0V-358.0C7007.0 -457.0 7063.0 -493.0 7110.0 -493.0C7131.0 -493.0 7142.0 -490.0 7159.0 -484.0L7171.0 -536.0C7154.0 -544.0 7138.0 -547.0 7117.0 -547.0C7055.0 -547.0 7003.0 -501.0 6966.0 -435.0H6964.0L6957.0 -534.0H6909.0Z M7439.0 13.0C7557.0 13.0 7621.0 -57.0 7621.0 -139.0C7621.0 -242.0 7532.0 -271.0 7450.0 -302.0C7388.0 -325.0 7330.0 -348.0 7330.0 -406.0C7330.0 -454.0 7367.0 -498.0 7446.0 -498.0C7498.0 -498.0 7536.0 -477.0 7572.0 -450.0L7602.0 -490.0C7563.0 -523.0 7506.0 -547.0 7447.0 -547.0C7334.0 -547.0 7272.0 -481.0 7272.0 -403.0C7272.0 -311.0 7357.0 -279.0 7435.0 -250.0C7496.0 -228.0 7564.0 -199.0 7564.0 -136.0C7564.0 -81.0 7523.0 -36.0 7441.0 -36.0C7369.0 -36.0 7320.0 -64.0 7275.0 -102.0L7243.0 -60.0C7292.0 -20.0 7361.0 13.0 7439.0 13.0Z"/>
+    </g>
+    <g transform="translate(0,1280.0) scale(0.40000)">
+      <path d="M304.0 13.0C457.0 13.0 553.0 -79.0 553.0 -195.0C553.0 -304.0 487.0 -354.0 402.0 -391.0L298.0 -436.0C241.0 -460.0 176.0 -487.0 176.0 -559.0C176.0 -624.0 230.0 -665.0 313.0 -665.0C381.0 -665.0 435.0 -639.0 480.0 -597.0L528.0 -656.0C477.0 -709.0 400.0 -746.0 313.0 -746.0C180.0 -746.0 82.0 -665.0 82.0 -552.0C82.0 -445.0 163.0 -393.0 231.0 -364.0L336.0 -318.0C406.0 -287.0 459.0 -263.0 459.0 -187.0C459.0 -116.0 402.0 -68.0 305.0 -68.0C229.0 -68.0 155.0 -104.0 103.0 -159.0L48.0 -95.0C111.0 -29.0 200.0 13.0 304.0 13.0Z M913.2 0.0H1346.2V-79.0H1005.2V-346.0H1283.2V-425.0H1005.2V-655.0H1335.2V-733.0H913.2Z M1718.5 0.0H2131.5V-79.0H1810.5V-733.0H1718.5Z M2477.8 0.0H2910.8V-79.0H2569.8V-346.0H2847.8V-425.0H2569.8V-655.0H2899.8V-733.0H2477.8Z M3559.0 13.0C3654.0 13.0 3726.0 -25.0 3784.0 -92.0L3733.0 -151.0C3686.0 -99.0 3633.0 -68.0 3563.0 -68.0C3423.0 -68.0 3335.0 -184.0 3335.0 -369.0C3335.0 -552.0 3428.0 -665.0 3566.0 -665.0C3629.0 -665.0 3677.0 -637.0 3716.0 -596.0L3766.0 -656.0C3724.0 -703.0 3654.0 -746.0 3565.0 -746.0C3379.0 -746.0 3240.0 -603.0 3240.0 -366.0C3240.0 -128.0 3376.0 13.0 3559.0 13.0Z M4289.2 0.0H4382.2V-655.0H4604.2V-733.0H4067.2V-655.0H4289.2Z M4952.5 0.0H5385.5V-79.0H5044.5V-346.0H5322.5V-425.0H5044.5V-655.0H5374.5V-733.0H4952.5Z M5757.8 0.0H5944.8C6165.8 0.0 6285.8 -137.0 6285.8 -369.0C6285.8 -603.0 6165.8 -733.0 5940.8 -733.0H5757.8ZM5849.8 -76.0V-658.0H5932.8C6105.8 -658.0 6190.8 -555.0 6190.8 -369.0C6190.8 -184.0 6105.8 -76.0 5932.8 -76.0Z M7277.2 -293.0C7313.2 -293.0 7344.2 -323.0 7344.2 -363.0C7344.2 -405.0 7313.2 -434.0 7277.2 -434.0C7241.2 -434.0 7212.2 -405.0 7212.2 -363.0C7212.2 -323.0 7241.2 -293.0 7277.2 -293.0Z M8319.8 0.0H8411.8V-292.0H8532.8C8693.8 -292.0 8802.8 -363.0 8802.8 -518.0C8802.8 -678.0 8692.8 -733.0 8528.8 -733.0H8319.8ZM8411.8 -367.0V-658.0H8516.8C8645.8 -658.0 8710.8 -625.0 8710.8 -518.0C8710.8 -413.0 8649.8 -367.0 8520.8 -367.0Z M9169.0 0.0H9582.0V-79.0H9261.0V-733.0H9169.0Z M9928.2 0.0H10361.2V-79.0H10020.2V-346.0H10298.2V-425.0H10020.2V-655.0H10350.2V-733.0H9928.2Z M10733.5 0.0H10825.5V-232.0L10951.5 -382.0L11171.5 0.0H11274.5L11009.5 -455.0L11239.5 -733.0H11134.5L10827.5 -365.0H10825.5V-733.0H10733.5Z M12306.0 13.0C12490.0 13.0 12619.0 -134.0 12619.0 -369.0C12619.0 -604.0 12490.0 -746.0 12306.0 -746.0C12122.0 -746.0 11993.0 -604.0 11993.0 -369.0C11993.0 -134.0 12122.0 13.0 12306.0 13.0ZM12306.0 -68.0C12174.0 -68.0 12088.0 -186.0 12088.0 -369.0C12088.0 -552.0 12174.0 -665.0 12306.0 -665.0C12438.0 -665.0 12524.0 -552.0 12524.0 -369.0C12524.0 -186.0 12438.0 -68.0 12306.0 -68.0Z M12994.2 0.0H13086.2V-292.0H13207.2C13368.2 -292.0 13477.2 -363.0 13477.2 -518.0C13477.2 -678.0 13367.2 -733.0 13203.2 -733.0H12994.2ZM13086.2 -367.0V-658.0H13191.2C13320.2 -658.0 13385.2 -625.0 13385.2 -518.0C13385.2 -413.0 13324.2 -367.0 13195.2 -367.0Z M13995.5 0.0H14088.5V-655.0H14310.5V-733.0H13773.5V-655.0H13995.5Z M14658.8 0.0H14750.8V-733.0H14658.8Z M15168.0 0.0H15251.0V-406.0C15251.0 -469.0 15245.0 -558.0 15239.0 -622.0H15243.0L15302.0 -455.0L15441.0 -74.0H15503.0L15641.0 -455.0L15700.0 -622.0H15704.0C15699.0 -558.0 15692.0 -469.0 15692.0 -406.0V0.0H15778.0V-733.0H15667.0L15527.0 -341.0C15510.0 -291.0 15495.0 -239.0 15476.0 -188.0H15472.0C15454.0 -239.0 15438.0 -291.0 15419.0 -341.0L15279.0 -733.0H15168.0Z M16196.2 0.0H16288.2V-733.0H16196.2Z M16654.5 0.0H17160.5V-79.0H16768.5L17155.5 -678.0V-733.0H16689.5V-655.0H17041.5L16654.5 -56.0Z M17524.8 0.0H17957.8V-79.0H17616.8V-346.0H17894.8V-425.0H17616.8V-655.0H17946.8V-733.0H17524.8Z M18330.0 0.0H18517.0C18738.0 0.0 18858.0 -137.0 18858.0 -369.0C18858.0 -603.0 18738.0 -733.0 18513.0 -733.0H18330.0ZM18422.0 -76.0V-658.0H18505.0C18678.0 -658.0 18763.0 -555.0 18763.0 -369.0C18763.0 -184.0 18678.0 -76.0 18505.0 -76.0Z" transform="translate(-48.0,746.0)"/>
+    </g>
+  </g></svg>
+    </a>
+
+    <nav class="k-nav" aria-label="Hauptmenü">
+      <ul class="k-liste">
+        <li class="k-punkt">
+          <button class="k-link" type="button" aria-expanded="false" aria-controls="k-t1">Instrumente
+            <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <ul class="k-tafel" id="k-t1">
+            <li><a href="/instrumente/"><strong>Alle Instrumente</strong><span>Der ganze Bestand mit Filtern</span></a></li>
+            <li><a href="/instrumente/?sort=neu"><strong>Neu im Bestand</strong><span>Die neuesten Zugänge</span></a></li>
+            <li><a href="/eine-bleibt/"><strong>Eine bleibt.</strong><span>Zwei nebeneinander vergleichen, bis Deine übrig ist</span></a></li>
+            <li><a href="/sammlungen/"><strong>Sammlungen</strong><span>Unter 3 Kilo, Left Hand, Japan-Klassiker …</span></a></li>
+            <li><a href="/sold/"><strong>Sold Gallery</strong><span>Was schon ein neues Zuhause hat</span></a></li>
+            <li><a href="/seriennummern/"><strong>Seriennummern-Decoder</strong><span>Baujahr und Herkunft bestimmen</span></a></li>
+          </ul>
+        </li>
+        <li class="k-punkt">
+          <button class="k-link" type="button" aria-expanded="false" aria-controls="k-t2">Werkstatt
+            <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <ul class="k-tafel" id="k-t2">
+            <li><a href="/werkstatt/"><strong>Werkstattleistungen</strong><span>Setup-Optimierung und Reparatur</span></a></li>
+            <li><a href="/plek/"><strong>PLEK</strong><span>Wie wir messen und entscheiden</span></a></li>
+            <li><a href="/plek/was-die-plek-kann/"><strong>Was die PLEK kann</strong><span>Und was nicht: Einsatzfälle und Irrtümer</span></a></li>
+            <li><a href="/plek/scan-lesen/"><strong>PLEK-Scan lesen</strong><span>Deinen Messbericht verstehen</span></a></li>
+            <li><a href="/neck-relief-tool/"><strong>Neck Relief Tool</strong><span>Halskrümmung selbst prüfen</span></a></li>
+            <li><a href="/schwarz-guitarparts/"><strong>Schwarz Guitarparts</strong><span>St.Helens-Parts, bei uns eingebaut</span></a></li>
+          </ul>
+        </li>
+        <li class="k-punkt">
+          <button class="k-link" type="button" aria-expanded="false" aria-controls="k-t4">Prüfen &amp; Bewerten
+            <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <ul class="k-tafel" id="k-t4">
+            <li><a href="/verified/"><strong>Bigfoot Verified</strong><span>Prüfung und Dokumentation</span></a></li>
+            <li><a href="/expertise/"><strong>Expertise</strong><span>Bewertung und Gutachten</span></a></li>
+            <li><a href="/brazilian-rosewood/"><strong>Brazilian Rosewood</strong><span>CITES-Dokumentation</span></a></li>
+          </ul>
+        </li>
+        <li class="k-punkt"><a class="k-link" href="/instrument-verkaufen/">Verkaufen</a></li>
+        <li class="k-punkt">
+          <button class="k-link" type="button" aria-expanded="false" aria-controls="k-t3">Über uns
+            <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <ul class="k-tafel" id="k-t3">
+            <li><a href="/ueber-uns/"><strong>Team und Werkstatt</strong><span>Wer bei Bigfoot arbeitet</span></a></li>
+            <li><a href="/praesentation/"><strong>So fotografieren wir</strong><span>Unsere Fotodokumentation</span></a></li>
+            <li><a href="/ueber-uns/#jobs"><strong>Jobs</strong><span>Wir suchen Verstärkung</span></a></li>
+          </ul>
+        </li>
+        <li class="k-punkt"><a class="k-link" href="/kontakt/">Kontakt</a></li>
+      </ul>
+    </nav>
+
+    <div class="k-aktionen">
+      <button class="k-rund k-suche" type="button" aria-label="Suche öffnen" aria-expanded="false" aria-controls="k-suchfeld">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <a class="k-sprache" href="#" hidden hreflang="en" lang="en-GB" aria-label="English version"><span class="k-fahne"><svg viewBox="0 0 60 30" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="k-fahne-uk"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#k-fahne-uk)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></span><b>EN</b></a>
+      <a class="k-pill" href="/kontakt/?anlass=termin">Termin vereinbaren</a>
+      <button class="k-rund k-burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="k-mobil">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path class="k-zu" d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="k-auf" d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <a class="k-nojs" href="#bf-fuss">Menü</a>
+    </div>
+  </div>
+
+
+  <!-- SUCHE: vorerst WordPress-Suche (/?s=). Später hier die KI-Suche anschließen. -->
+  <div class="k-suchfeld" id="k-suchfeld">
+    <form class="k-suchform" role="search" method="get" action="/">
+      <label class="k-suchlabel" for="k-suchinput">Suche</label>
+      <input class="k-suchinput" id="k-suchinput" type="search" name="s" placeholder="Modell, Marke oder Leistung" autocomplete="off">
+      <button class="k-pill k-suchknopf" type="submit">Suchen</button>
+    </form>
+  </div>
+  <nav class="k-mobil" id="k-mobil" aria-label="Hauptmenü">
+    <details><summary>Instrumente <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+      <div><a href="/instrumente/">Alle Instrumente</a><a href="/instrumente/?sort=neu">Neu im Bestand</a><a href="/eine-bleibt/">Eine bleibt.</a><a href="/sammlungen/">Sammlungen</a><a href="/sold/">Sold Gallery</a><a href="/seriennummern/">Seriennummern-Decoder</a></div></details>
+    <details><summary>Werkstatt <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+      <div><a href="/werkstatt/">Werkstattleistungen</a><a href="/plek/">PLEK</a><a href="/plek/was-die-plek-kann/">Was die PLEK kann</a><a href="/plek/scan-lesen/">PLEK-Scan lesen</a><a href="/neck-relief-tool/">Neck Relief Tool</a><a href="/schwarz-guitarparts/">Schwarz Guitarparts</a></div></details>
+    <details><summary>Prüfen &amp; Bewerten <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+      <div><a href="/verified/">Bigfoot Verified</a><a href="/expertise/">Expertise</a><a href="/brazilian-rosewood/">Brazilian Rosewood</a></div></details>
+    <a href="/instrument-verkaufen/">Verkaufen</a>
+    <details><summary>Über uns <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+      <div><a href="/ueber-uns/">Team und Werkstatt</a><a href="/praesentation/">So fotografieren wir</a><a href="/ueber-uns/#jobs">Jobs</a></div></details>
+    <a href="/kontakt/">Kontakt</a>
+    <a class="k-pill" href="/kontakt/?anlass=termin">Termin vereinbaren</a>
+    <p class="k-kontaktzeile">05254 9273057 · info@bigfoot-guitars.de</p>
+    <a class="k-sprache-mobil" href="#" hidden hreflang="en" lang="en-GB">English version</a>
+  </nav>
+</header>
+
+<script>
+(function(){
+  var kopf = document.getElementById('bf-kopf');
+  if (!kopf) { return; }
+  kopf.classList.add('js');
+
+  var punkte = kopf.querySelectorAll('.k-punkt');
+  var burger = kopf.querySelector('.k-burger');
+  var suche = kopf.querySelector('.k-suche');
+  var suchform = kopf.querySelector('.k-suchform');
+  var suchinput = kopf.querySelector('.k-suchinput');
+  var mobil = kopf.querySelector('.k-mobil');
+  var wurzel = document.documentElement;
+  var mausMedia = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
+  var mobilMedia = window.matchMedia ? window.matchMedia('(max-width: 1260px)') : null;
+  var gesperrt = false;
+  var vorherOverflow = '';
+
+  function istMobil(){ return mobilMedia ? mobilMedia.matches : false; }
+  function hatMaus(){ return mausMedia ? mausMedia.matches : false; }
+  function knopfVon(p){ return p.querySelector('button.k-link'); }
+
+  /* ---------- Tafeln (Desktop) ---------- */
+  function tafelZu(p){
+    if (p.timer) { clearTimeout(p.timer); p.timer = null; }
+    p.classList.remove('offen');
+    p.removeAttribute('data-weg');
+    var b = knopfVon(p);
+    if (b) { b.setAttribute('aria-expanded','false'); }
+    if (!kopf.querySelector('.k-punkt.offen')) { kopf.classList.remove('tafel-offen'); }
+  }
+  function alleZu(ausser){
+    for (var i = 0; i < punkte.length; i++) {
+      if (punkte[i] !== ausser) { tafelZu(punkte[i]); }
+    }
+  }
+  function tafelAuf(p, weg){
+    alleZu(p);
+    sucheZu(false);
+    p.classList.add('offen');
+    p.setAttribute('data-weg', weg);
+    var b = knopfVon(p);
+    if (b) { b.setAttribute('aria-expanded','true'); }
+    kopf.classList.add('tafel-offen');
+  }
+
+  /* ---------- Scrollsperre: nur die eigene Sperre setzen und aufheben ---------- */
+  function sperren(){
+    if (gesperrt) { return; }
+    vorherOverflow = wurzel.style.overflow;
+    wurzel.style.overflow = 'hidden';
+    gesperrt = true;
+  }
+  function entsperren(){
+    if (!gesperrt) { return; }
+    wurzel.style.overflow = vorherOverflow;
+    gesperrt = false;
+  }
+
+  /* ---------- Suche ---------- */
+  function sucheZu(fokus){
+    if (!kopf.classList.contains('such-offen')) { return; }
+    kopf.classList.remove('such-offen');
+    if (suche) {
+      suche.setAttribute('aria-expanded','false');
+      suche.setAttribute('aria-label','Suche öffnen');
+      if (fokus) { suche.focus(); }
+    }
+  }
+  function sucheAuf(){
+    alleZu(null);
+    mobilZu(false);
+    kopf.classList.add('such-offen');
+    if (suche) { suche.setAttribute('aria-expanded','true'); suche.setAttribute('aria-label','Suche schließen'); }
+    if (suchinput) { suchinput.focus(); }
+  }
+
+  /* ---------- Mobilmenü ---------- */
+  function mobilOben(){
+    if (!mobil) { return; }
+    var unten = Math.round(kopf.getBoundingClientRect().bottom);
+    if (unten < 0) { unten = 0; }
+    mobil.style.top = unten + 'px';
+  }
+  function mobilZu(fokus){
+    if (!kopf.classList.contains('menue-offen')) { return; }
+    kopf.classList.remove('menue-offen');
+    entsperren();
+    if (burger) {
+      burger.setAttribute('aria-expanded','false');
+      burger.setAttribute('aria-label','Menü öffnen');
+      if (fokus) { burger.focus(); }
+    }
+  }
+  function mobilAuf(){
+    alleZu(null);
+    sucheZu(false);
+    mobilOben();
+    kopf.classList.add('menue-offen');
+    sperren();
+    if (burger) { burger.setAttribute('aria-expanded','true'); burger.setAttribute('aria-label','Menü schließen'); }
+  }
+
+  /* ---------- Ereignisse: Menüpunkte ---------- */
+  for (var i = 0; i < punkte.length; i++) {
+    (function(p){
+      var knopf = knopfVon(p);
+      if (!knopf) { return; }
+      knopf.addEventListener('click', function(){
+        if (p.classList.contains('offen')) {
+          if (p.getAttribute('data-weg') === 'maus') { p.setAttribute('data-weg','klick'); }
+          else { tafelZu(p); }
+        } else {
+          tafelAuf(p, 'klick');
+        }
+      });
+      p.addEventListener('mouseenter', function(){
+        p.mausDrin = true;
+        if (!hatMaus()) { return; }
+        if (istMobil()) { return; }
+        if (kopf.classList.contains('such-offen')) { return; }
+        if (p.timer) { clearTimeout(p.timer); p.timer = null; }
+        if (!p.classList.contains('offen')) { tafelAuf(p, 'maus'); }
+      });
+      /* Regel: Eine Tafel schließt erst, wenn weder Maus noch Fokus im Menüpunkt sind.
+         Per Klick angeheftete Tafeln schließen nicht beim Wegbewegen der Maus,
+         sondern bei Fokusverlust, zweitem Klick, Klick daneben oder Escape. */
+      p.addEventListener('mouseleave', function(){
+        p.mausDrin = false;
+        if (p.getAttribute('data-weg') !== 'maus') { return; }
+        if (p.timer) { clearTimeout(p.timer); }
+        p.timer = setTimeout(function(){
+          p.timer = null;
+          if (p.mausDrin) { return; }
+          if (p.contains(document.activeElement)) { return; }
+          tafelZu(p);
+        }, 160);
+      });
+      p.addEventListener('focusout', function(){
+        setTimeout(function(){
+          if (!p.classList.contains('offen')) { return; }
+          if (p.contains(document.activeElement)) { return; }
+          if (p.mausDrin) { return; }
+          tafelZu(p);
+        }, 0);
+      });
+    })(punkte[i]);
+  }
+
+  /* ---------- Ereignisse: Suche, Burger, Mobil-Links ---------- */
+  if (suche) {
+    suche.addEventListener('click', function(){
+      if (kopf.classList.contains('such-offen')) { sucheZu(false); } else { sucheAuf(); }
+    });
+  }
+  if (suchform) {
+    suchform.addEventListener('submit', function(e){
+      var wert = suchinput ? suchinput.value.replace(/^\s+|\s+$/g, '') : '';
+      if (wert === '') { e.preventDefault(); if (suchinput) { suchinput.focus(); } }
+    });
+  }
+  if (burger) {
+    burger.addEventListener('click', function(){
+      if (kopf.classList.contains('menue-offen')) { mobilZu(false); } else { mobilAuf(); }
+    });
+  }
+  if (mobil) {
+    var mobilLinks = mobil.querySelectorAll('a');
+    for (var m = 0; m < mobilLinks.length; m++) {
+      mobilLinks[m].addEventListener('click', function(){ mobilZu(false); });
+    }
+  }
+
+  /* Klick außerhalb des Headers schließt Tafeln und Suche */
+  document.addEventListener('click', function(e){
+    if (kopf.contains(e.target)) { return; }
+    alleZu(null);
+    sucheZu(false);
+  });
+
+  /* Tastatur: Escape mit Fokusrückgabe, Tab bleibt im offenen Mobilmenü */
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      var offen = kopf.querySelector('.k-punkt.offen');
+      if (offen) { tafelZu(offen); var b = knopfVon(offen); if (b) { b.focus(); } return; }
+      if (kopf.classList.contains('such-offen')) { sucheZu(true); return; }
+      if (kopf.classList.contains('menue-offen')) { mobilZu(true); }
+      return;
+    }
+    if (e.key !== 'Tab') { return; }
+    if (!kopf.classList.contains('menue-offen')) { return; }
+    var ziele = [burger];
+    var innen = mobil.querySelectorAll('a[href], summary, button');
+    for (var z = 0; z < innen.length; z++) {
+      if (innen[z].offsetParent !== null) { ziele.push(innen[z]); }
+    }
+    var erstes = ziele[0];
+    var letztes = ziele[ziele.length - 1];
+    var aktiv = document.activeElement;
+    /* Liegt der Fokus außerhalb des Headers (z. B. in einem Cookie-Dialog), hat dieser Vorrang */
+    if (aktiv) {
+      if (aktiv !== document.body) {
+        if (!kopf.contains(aktiv)) { return; }
+      }
+    }
+    var drin = false;
+    for (var k = 0; k < ziele.length; k++) { if (ziele[k] === aktiv) { drin = true; } }
+    if (!drin) { e.preventDefault(); erstes.focus(); return; }
+    if (e.shiftKey) {
+      if (aktiv === erstes) { e.preventDefault(); letztes.focus(); }
+    } else {
+      if (aktiv === letztes) { e.preventDefault(); erstes.focus(); }
+    }
+  });
+
+  /* Wechsel zwischen Mobil und Desktop: Zustände bereinigen */
+  function layoutWechsel(){
+    if (istMobil()) { alleZu(null); } else { mobilZu(false); }
+  }
+  if (mobilMedia) {
+    if (mobilMedia.addEventListener) { mobilMedia.addEventListener('change', layoutWechsel); }
+    else if (mobilMedia.addListener) { mobilMedia.addListener(layoutWechsel); }
+  }
+  function geometrie(){
+    if (kopf.classList.contains('menue-offen')) { mobilOben(); }
+  }
+  window.addEventListener('resize', geometrie);
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', geometrie); }
+
+  /* Borlabs-Cookie-Dialog öffnet sich: Navigation, Suche und Fokusbegrenzung freigeben */
+  window.addEventListener('borlabs-cookie-dialog-opening', function(){
+    alleZu(null);
+    sucheZu(false);
+    mobilZu(false);
+  });
+
+  /* Aktuelle Seite markieren: je Navigation genau ein Ziel (Desktop und Mobil),
+     übergeordnete Rubrik separat per Klasse. Wird bei Hashwechsel neu ausgewertet. */
+  function markiereIn(liste){
+    var pfad = location.pathname;
+    var anker = location.hash;
+    var mitAnker = null;
+    var ohneAnker = null;
+    for (var j = 0; j < liste.length; j++) {
+      liste[j].removeAttribute('aria-current');
+      var href = liste[j].getAttribute('href');
+      if (!href) { continue; }
+      var teile = href.split('#');
+      if (teile[0] !== pfad) { continue; }
+      if (teile.length > 1) {
+        if (mitAnker === null) { if (anker === '#' + teile[1]) { mitAnker = liste[j]; } }
+      } else {
+        if (ohneAnker === null) { ohneAnker = liste[j]; }
+      }
+    }
+    var ziel = mitAnker ? mitAnker : ohneAnker;
+    if (ziel) { ziel.setAttribute('aria-current','page'); }
+  }
+  function markiere(){
+    markiereIn(kopf.querySelectorAll('.k-nav a'));
+    markiereIn(kopf.querySelectorAll('.k-mobil a'));
+    var pfad = location.pathname;
+    for (var r = 0; r < punkte.length; r++) {
+      punkte[r].classList.remove('ist-aktiv');
+      var unter = punkte[r].querySelectorAll('.k-tafel a');
+      for (var u = 0; u < unter.length; u++) {
+        var ziel = unter[u].getAttribute('href').split('#')[0];
+        if (ziel !== '/') {
+          if (pfad.indexOf(ziel) === 0) { punkte[r].classList.add('ist-aktiv'); }
+        }
+      }
+    }
+  }
+  markiere();
+  window.addEventListener('hashchange', markiere);
+})();
+
+/* v14 · Sprachumschalter: nur eigene Adressen (aufgelöst und nach Origin geprüft); Angaben spätestens bis DOMContentLoaded */
+(function(){try{
+  function eigen(z){
+    if(typeof z!=='string'||!z||/[\\\s\u0000-\u001f\u007f]/.test(z)) return '';
+    var u; try{u=new URL(z,location.origin);}catch(e){return '';}
+    if(u.protocol!=='https:'&&u.protocol!=='http:') return '';
+    if(u.origin!==location.origin&&!/^https:\/\/(www\.)?bigfoot-guitars\.de$/.test(u.origin)) return '';
+    return u.href;
+  }
+  function setze(){
+    var d=window.BF_SPRACHE, k=document.getElementById('bf-kopf'); if(!k||!d) return false;
+    var nach=d.aktuell==='en'?'de':'en', ziel=eigen(d[nach]); if(!ziel) return true;
+    [].forEach.call(k.querySelectorAll('.k-sprache,.k-sprache-mobil'),function(a){a.href=ziel;a.hidden=false;});
+    return true;
+  }
+  if(!setze()&&document.readyState==='loading'){document.addEventListener('DOMContentLoaded',setze);}
+}catch(e){}})();
+</script>
+
+<div id="bf-datenschutz">
+<div class="seite">
+
+<nav class="top" aria-label="Seitennavigation"><div class="wrap">
+  <span class="links">
+    <a href="#inhalt">Inhalt</a>
+    <a href="#ds-4" data-ziel="Cookies">Cookies</a>
+    <a href="#ds-10" data-ziel="Rechte des Betroffenen">Rechte</a>
+    <a href="#ds-11" data-ziel="Dauer der Speicherung">Speicherdauer</a>
+  </span>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap"><div class="inhalt">
+    <span class="eyebrow">Rechtliches</span>
+    <h1>Datenschutz.</h1>
+    <p class="lead">Wie wir personenbezogene Daten verarbeiten: beim Besuch
+    unserer Website, bei der Kontaktaufnahme und bei Bestellungen.</p>
+    <p class="klein">Der Rechtstext stammt von der IT-Recht Kanzlei und steht
+    hier im vollen Wortlaut. Den maßgeblichen Stand nennt der Vermerk am
+    Seitenende.</p>
+  </div></div>
+</header>
+
+<!-- ============ Inhalt und Kontakt ============ -->
+<section id="inhalt" class="soft">
+  <div class="wrap">
+    <h2 class="satzkopf"><b>Inhalt und Kontakt.</b> Alle Abschnitte im Überblick und ein Ansprechpartner für alle Fragen zum Datenschutz.</h2>
+    <div class="gs">
+      <div class="karte"><b>Inhalt</b>
+        <ul class="punkte">
+          <li><a href="#ds-1"><span class="tnr">1</span>Einleitung und Kontaktdaten des Verantwortlichen</a></li>
+          <li><a href="#ds-2"><span class="tnr">2</span>Datenerfassung beim Besuch unserer Website</a></li>
+          <li><a href="#ds-3"><span class="tnr">3</span>Hosting &amp; Content-Delivery-Network</a></li>
+          <li><a href="#ds-4"><span class="tnr">4</span>Cookies</a></li>
+          <li><a href="#ds-5"><span class="tnr">5</span>Kontaktaufnahme</a></li>
+          <li><a href="#ds-6"><span class="tnr">6</span>Datenverarbeitung zur Bestellabwicklung</a></li>
+          <li><a href="#ds-7"><span class="tnr">7</span>Webanalysedienste</a></li>
+          <li><a href="#ds-8"><span class="tnr">8</span>Seitenfunktionalit&auml;ten</a></li>
+          <li><a href="#ds-9"><span class="tnr">9</span>Tools und Sonstiges</a></li>
+          <li><a href="#ds-10"><span class="tnr">10</span>Rechte des Betroffenen</a></li>
+          <li><a href="#ds-11"><span class="tnr">11</span>Dauer der Speicherung personenbezogener Daten</a></li>
+        </ul>
+      </div>
+      <div class="karte"><b>Verantwortlich</b>
+        <address class="adresse">Bigfoot-Guitars GmbH<br>
+        Residenzstr. 3<br>33104 Paderborn<br>Deutschland</address>
+        <div class="kontaktzeilen">
+          Telefon: <a href="tel:+4952549273057">05254-9273057</a><br>
+          E-Mail: <a href="mailto:info@bigfoot-guitars.de">info@bigfoot-guitars.de</a>
+        </div>
+        <p class="klar">Ansprechpartner für Fragen zum Datenschutz und zur
+        Ausübung der Betroffenenrechte.</p>
+      </div>
+    </div>
+    <p class="hinweis">Alle Angaben zum Unternehmen stehen im
+    <a href="/impressum/" data-track-content data-content-name="datenschutz → /impressum/" data-content-piece="datenschutz">Impressum</a>.</p>
+  </div>
+</section>
+
+<!-- ============ Rechtstext (IT-Recht Kanzlei, wortgleich) ============ -->
+<section id="erklaerung">
+  <div class="wrap">
+    <div class="rechtstext">
+<div><h1>Datenschutzerkl&auml;rung</h1>
+<h2 id="ds-1">1) Einleitung und Kontaktdaten des Verantwortlichen</h2>
+<p><b>1.1</b>&nbsp;Wir freuen uns, dass du unsere Website besuchst und bedanken uns f&uuml;r dein Interesse. Im Folgenden informieren wir dich &uuml;ber den Umgang mit deinen personenbezogenen Daten bei der Nutzung unserer Website. Personenbezogene Daten sind hierbei alle Daten, mit denen du pers&ouml;nlich identifiziert werden kannst.</p>
+<p><b>1.2</b>&nbsp;Verantwortlicher f&uuml;r die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist Bigfoot-Guitars GmbH, Residenzstr. 3, 33104 Paderborn, Deutschland, Tel.: <a href="tel:+4952549273057">05254-9273057</a>, E-Mail: info@bigfoot-guitars.de. Der f&uuml;r die Verarbeitung von personenbezogenen Daten Verantwortliche ist diejenige nat&uuml;rliche oder juristische Person, die allein oder gemeinsam mit anderen &uuml;ber die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten entscheidet.</p>
+<h2 id="ds-2">2) Datenerfassung beim Besuch unserer Website</h2>
+<p><b>2.1</b>&nbsp;Bei der blo&szlig; informatorischen Nutzung unserer Website, also wenn du dich nicht registrierst oder uns anderweitig Informationen &uuml;bermittelst, erheben wir nur solche Daten, die dein Browser an den Seitenserver &uuml;bermittelt (sog. &bdquo;Server-Logfiles&#8220;). Wenn du unsere Website aufrufst, erheben wir die folgenden Daten, die f&uuml;r uns technisch erforderlich sind, um dir die Website anzuzeigen:</p>
+<ul>
+<li>Unsere besuchte Website</li>
+<li>Datum und Uhrzeit zum Zeitpunkt des Zugriffs</li>
+<li>Menge der gesendeten Daten in Byte</li>
+<li>Quelle/Verweis, von welchem du auf die Seite gelangtest</li>
+<li>Verwendeter Browser</li>
+<li>Verwendetes Betriebssystem</li>
+<li>Verwendete IP-Adresse (ggf.: in anonymisierter Form)</li>
+</ul>
+<p>Die Verarbeitung erfolgt gem&auml;&szlig; Art. 6 Abs. 1 lit. f DSGVO auf Basis unseres berechtigten Interesses an der Verbesserung der Stabilit&auml;t und Funktionalit&auml;t unserer Website. Eine Weitergabe oder anderweitige Verwendung der Daten findet nicht statt. Wir behalten uns allerdings vor, die Server-Logfiles nachtr&auml;glich zu &uuml;berpr&uuml;fen, sollten konkrete Anhaltspunkte auf eine rechtswidrige Nutzung hinweisen.</p>
+<p><b>2.2</b>&nbsp;Diese Website nutzt aus Sicherheitsgr&uuml;nden und zum Schutz der &Uuml;bertragung personenbezogener Daten und anderer vertraulicher Inhalte (z.B. Bestellungen oder Anfragen an uns) eine SSL-bzw. TLS-Verschl&uuml;sselung. Du kannst eine verschl&uuml;sselte Verbindung an der Zeichenfolge &bdquo;https://&#8220; und dem Schloss-Symbol in deiner Browserzeile erkennen.</p>
+<h2 id="ds-3">3) Hosting &amp; Content-Delivery-Network</h2>
+<p>F&uuml;r das Hosting unserer Website und die Darstellung der Seiteninhalte nutzen wir einen Anbieter, der seine Leistungen selbst oder durch ausgew&auml;hlte Sub-Unternehmer ausschlie&szlig;lich auf Servern innerhalb der Europ&auml;ischen Union erbringt.</p>
+<p>S&auml;mtliche auf unserer Website erhobenen Daten werden auf diesen Servern verarbeitet, sofern nicht im Nachstehenden f&uuml;r spezifische Datenverarbeitungen abweichende Datenempf&auml;nger genannt sind.</p>
+<p>Wir haben mit dem Anbieter einen Auftragsverarbeitungsvertrag geschlossen, der den Schutz der Daten unserer Seitenbesucher sicherstellt und eine unberechtigte Weitergabe an Dritte untersagt.</p>
+<h2 id="ds-4">4) Cookies</h2>
+<p>Um den Besuch unserer Website attraktiv zu gestalten und die Nutzung bestimmter Funktionen zu erm&ouml;glichen, verwenden wir Cookies, also kleine Textdateien, die auf deinem Endger&auml;t abgelegt werden. Sofern sogenannte &quot;Session-Cookies&quot; gesetzt werden, werden diese nach Schlie&szlig;en des Browsers automatisch wieder gel&ouml;scht. Sofern persistente Cookies gesetzt werden, verbleiben diese l&auml;nger auf deinem Endger&auml;t und erm&ouml;glichen das Speichern von Seiteneinstellungen. Im letzteren Fall kannst du die Speicherdauer der &Uuml;bersicht zu den Cookie-Einstellungen deines Webbrowsers entnehmen.</p>
+<p>Sofern durch einzelne von uns eingesetzte Cookies auch personenbezogene Daten verarbeitet werden, erfolgt die Verarbeitung gem&auml;&szlig; Art. 6 Abs. 1 lit. b DSGVO entweder zur Durchf&uuml;hrung des Vertrages, gem&auml;&szlig; Art. 6 Abs. 1 lit. a DSGVO im Falle einer erteilten Einwilligung oder gem&auml;&szlig; Art. 6 Abs. 1 lit. f DSGVO zur Wahrung unserer berechtigten Interessen an der bestm&ouml;glichen Funktionalit&auml;t der Website sowie einer kundenfreundlichen und effektiven Ausgestaltung des Seitenbesuchs.</p>
+<p>Du kannst deinen Browser so einstellen, dass du &uuml;ber das Setzen von Cookies informiert wirst und einzeln &uuml;ber deren Annahme entscheiden oder die Annahme von Cookies f&uuml;r bestimmte F&auml;lle oder generell ausschlie&szlig;en kannst.</p>
+<p>Bitte beachte, dass bei Nichtannahme von Cookies die Funktionalit&auml;t unserer Website eingeschr&auml;nkt sein kann.</p>
+<h2 id="ds-5">5) Kontaktaufnahme</h2>
+<p><b>5.1</b>&nbsp;- Anthropic Claude</p>
+<p>Auf dieser Website haben wir zur Bereitstellung eines autonomen Kundensupports eine Software-L&ouml;sung mit k&uuml;nstlicher Intelligenz des folgenden Anbieters eingebunden: Anthropic Ireland Limited, 6th Floor, South Bank House, Barrow Street, Dublin 4, D04 TR29, Irland</p>
+<p>Daten k&ouml;nnen zudem &uuml;bermittelt werden an: Anthropic PBC, USA</p>
+<p>&Uuml;ber eine API-basierte Integration kannst du per Texteingabe Pr&auml;ferenzen mitteilen, die sodann durch Sprachmodelle des Anbieters zur Ermittlung interessengerechter Produktempfehlungen bearbeitet werden.</p>
+<p>Hierf&uuml;r erhebt die Anbietersoftware ggf. personenbezogene Daten von dir, um dein Anliegen automatisiert zu pr&uuml;fen und sodann durch autonome Einleitung von Bearbeitungsprozessen einer L&ouml;sung zuzuf&uuml;hren.</p>
+<p>Die Erhebung und weitere Verarbeitung personenbezogener Daten erfolgt ausschlie&szlig;lich zur Bearbeitung deines konkreten Anliegens. Die Verarbeitung von Eingaben zu Zwecken des Trainings und der Weiterentwicklung der KI-Sprachmodelle des Anbieters wird ausdr&uuml;cklich unterbunden.</p>
+<p>Die Datenverarbeitung erfolgt auf Basis unseres berechtigten Interesses an der effektiven Betreuung unserer Seitenbesucher, an der optimalen Vermarktung unseres Angebots und an der Automatisierung des Kundensupports zur Betriebsentlastung gem&auml;&szlig; Art. 6 Abs. 1 lit. f DSGVO.</p>
+<p>Erhobene personenbezogene Daten werden vorbehaltlich entgegenstehender gesetzlicher Aufbewahrungsfristen gel&ouml;scht, wenn die Anbietersoftware gem&auml;&szlig; automatischer mathematisch-statistischer Verfahren eine abschlie&szlig;ende Kl&auml;rung des Sachverhaltes feststellt.</p>
+<p>Wir haben mit dem Anbieter einen Auftragsverarbeitungsvertrag geschlossen, der den Schutz der Daten unserer Seitenbesucher sicherstellt und eine unberechtigte Weitergabe an Dritte untersagt.</p>
+<p>F&uuml;r die &Uuml;bermittlung von Daten in die USA beruft sich der Anbieter auf Standardvertragsklauseln der Europ&auml;ischen Kommission, welche die Einhaltung des europ&auml;ischen Datenschutzniveaus sicherstellen sollen.</p>
+<p><b>5.2</b>&nbsp;WhatsApp-Business</p>
+<p>Wir bieten dir die M&ouml;glichkeit, mit uns &uuml;ber den Nachrichtendienst WhatsApp der WhatsApp Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland, in Kontakt zu treten. Hierf&uuml;r verwenden wir die sog. &bdquo;Business-Version&#8220; von WhatsApp.</p>
+<p>Sofern du uns anl&auml;sslich eines konkreten Gesch&auml;fts (beispielsweise einer get&auml;tigten Bestellung) per WhatsApp kontaktierst, speichern und verwenden wir die von dir bei WhatsApp genutzte Mobilfunknummer sowie &ndash; falls bereitgestellt &ndash; deinen Vor- und Nachnamen gem&auml;&szlig; Art. 6 Abs. 1 lit. b. DSGVO zur Bearbeitung und Beantwortung deines Anliegens. Auf Basis derselben Rechtsgrundlage werden wir dich per WhatsApp gegebenenfalls um die Bereitstellung weiterer Daten (Bestellnummer, Kundennummer, Anschrift oder E-Mailadresse) bitten, um deine Anfrage einem bestimmten Vorgang zuordnen zu k&ouml;nnen.</p>
+<p>Nutzt Du unseren WhatsApp-Kontakt f&uuml;r allgemeine Anfragen (etwa zum Leistungsspektrum, zu Verf&uuml;gbarkeiten oder zu unserem Internetauftritt) speichern und verwenden wir die von dir bei WhatsApp genutzte Mobilfunknummer sowie &ndash; falls bereitgestellt &ndash; deinen Vor- und Nachnamen gem&auml;&szlig; Art. 6 Abs. 1 lit. f DSGVO auf Basis unseres berechtigten Interesses an der effizienten und zeitnahen Bereitstellung der gew&uuml;nschten Informationen.</p>
+<p>Deine Daten werden stets nur zur Beantwortung deines Anliegens per WhatsApp verwendet. Eine Weitergabe an Dritte findet nicht statt.</p>
+<p>Bitte beachte, dass WhatsApp Business Zugriff auf das Adressbuch des von uns hierf&uuml;r verwendeten mobilen Endger&auml;ts erh&auml;lt und im Adressbuch gespeicherte Telefonnummern automatisch an einen Server des Mutterkonzerns Meta Platforms Inc. in den USA &uuml;bertr&auml;gt. F&uuml;r den Betrieb unseres WhatsApp-Business-Kontos verwenden wir ein mobiles Endger&auml;t, in dessen Adressbuch ausschlie&szlig;lich die WhatsApp-Kontaktdaten solcher Nutzer gespeichert werden, die mit uns per WhatsApp auch in Kontakt getreten sind.</p>
+<p>Hierdurch wird sichergestellt, dass jede Person, deren WhatsApp-Kontaktdaten in unserem Adressbuch gespeichert sind, bereits bei erstmaliger Nutzung der App auf seinem Ger&auml;t durch Akzeptanz der WhatsApp-Nutzungsbedingungen in die &Uuml;bermittlung seiner WhatsApp-Telefonnummer aus den Adressb&uuml;chern seiner Chat-Kontakte gem&auml;&szlig; Art. 6 Abs. 1 lit. a DSGVO eingewilligt hat. Eine &Uuml;bermittlung von Daten solcher Nutzer, die WhatsApp nicht verwenden und/oder uns nicht &uuml;ber WhatsApp kontaktiert haben, wird insofern ausgeschlossen.</p>
+<p>Zweck und Umfang der Datenerhebung und die weitere Verarbeitung und Nutzung der Daten durch WhatsApp sowie deine diesbez&uuml;glichen Rechte und Einstellungsm&ouml;glichkeiten zum Schutz deiner Privatsph&auml;re entnimmst Du bitte den Datenschutzhinweisen von WhatsApp: <a href="https://www.whatsapp.com/legal/?eea=1#privacy-policy" target="_blank">https://www.whatsapp.com<wbr>/legal<wbr>/?eea=1#privacy-policy</a></p>
+<p>Wir haben mit dem Anbieter einen Auftragsverarbeitungsvertrag geschlossen, der die Daten unserer Seitenbesucher sch&uuml;tzt und eine Weitergabe an Dritte untersagt.</p>
+<p>Im Rahmen der oben genannten Verarbeitungen kann es zu Daten&uuml;bertragungen an Server von Meta Platforms Inc. in den USA kommen.</p>
+<p>F&uuml;r Daten&uuml;bermittlungen in die USA hat sich der Anbieter dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europ&auml;ischen Kommission die Einhaltung des europ&auml;ischen Datenschutzniveaus sicherstellt.</p>
+<p><b>5.3</b>&nbsp;Im Rahmen der Kontaktaufnahme mit uns (z.B. per Kontaktformular oder E-Mail) werden &ndash; ausschlie&szlig;lich zum Zweck der Bearbeitung und Beantwortung deines Anliegens und nur im daf&uuml;r erforderlichen Umfang &ndash; personenbezogene Daten verarbeitet.</p>
+<p>Rechtsgrundlage f&uuml;r die Verarbeitung dieser Daten ist unser berechtigtes Interesse an der Beantwortung deines Anliegens gem&auml;&szlig; Art. 6 Abs. 1 lit. f DSGVO. Zielt deine Kontaktierung auf einen Vertrag ab, so ist zus&auml;tzliche Rechtsgrundlage f&uuml;r die Verarbeitung Art. 6 Abs. 1 lit. b DSGVO. Deine Daten werden gel&ouml;scht, wenn sich aus den Umst&auml;nden entnehmen l&auml;sst, dass der betroffene Sachverhalt abschlie&szlig;end gekl&auml;rt ist und sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+<h2 id="ds-6">6) Datenverarbeitung zur Bestellabwicklung</h2>
+<p><b>6.1</b>&nbsp;Personenbezogene Daten werden von uns gem&auml;&szlig; Art. 6 Abs. 1 lit. b DSGVO in dem Umfang erhoben, in dem dies f&uuml;r die Vertragsabwicklung zu Liefer- und Zahlungszwecken erforderlich ist. Soweit f&uuml;r diese Zwecke notwendig, werden diese Daten von uns gem&auml;&szlig; Art. 6 Abs. 1 lit. b DSGVO au&szlig;erdem an das beauftragte Transportunternehmen und das beauftragte Kreditinstitut weitergegeben.</p>
+<p>Sofern wir dir auf Grundlage eines entsprechenden Vertrages Aktualisierungen f&uuml;r Waren mit digitalen Elementen oder f&uuml;r digitale Produkte schulden, verarbeiten wir die von dir bei der Bestellung &uuml;bermittelten Kontaktdaten, um dich im Rahmen unserer gesetzlichen Informationspflichten gem&auml;&szlig; Art. 6 Abs. 1 lit. c DSGVO pers&ouml;nlich zu informieren. Deine Kontaktdaten werden hierbei streng zweckgebunden f&uuml;r Mitteilungen &uuml;ber von uns geschuldete Aktualisierungen verwendet und zu diesem Zweck durch uns nur insoweit verarbeitet, wie dies f&uuml;r die jeweilige Information erforderlich ist.</p>
+<p><b>6.2</b>&nbsp;Verwendung von Paymentdienstleistern (Zahlungsdiensten)</p>
+<p>- Paypal</p>
+<p>Auf dieser Website stehen eine oder mehrere Online-Zahlungsarten des folgenden Anbieters zur Verf&uuml;gung: PayPal (Europe) S.a.r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxemburg</p>
+<p>Bei Auswahl einer Zahlungsart des Anbieters, bei der du in Vorleistung gehst, werden an diesen deine im Rahmen des Bestellvorgangs mitgeteilten Zahlungsdaten (darunter Name, Anschrift, Bank- und Zahlkarteninformationen, W&auml;hrung und Transaktionsnummer) sowie Informationen &uuml;ber den Inhalt deiner Bestellung gem&auml;&szlig; Art. 6 Abs. 1 lit. b DSGVO weitergegeben. Die Weitergabe deiner Daten erfolgt in diesem Falle ausschlie&szlig;lich zum Zweck der Zahlungsabwicklung mit dem Anbieter und nur insoweit, als sie hierf&uuml;r erforderlich ist.</p>
+<p>Bei Auswahl einer Zahlungsart, bei der wir in Vorleistung gehen, wirst du im Bestellablauf auch aufgefordert, bestimmte pers&ouml;nliche Daten (Vor- und Nachname, Stra&szlig;e, Hausnummer, Postleitzahl, Ort, Geburtsdatum, E-Mail-Adresse, Telefonnummer, ggf. Daten zu einem alternativen Zahlungsmittel) anzugeben.</p>
+<p>Um in solchen F&auml;llen unser berechtigtes Interesse an der Feststellung deiner Zahlungsf&auml;higkeit zu wahren, werden diese Daten von uns gem&auml;&szlig; Art. 6 Abs. 1 lit. f DSGVO zum Zwecke einer Bonit&auml;tspr&uuml;fung an den Anbieter weitergeleitet. Der Anbieter pr&uuml;ft auf Basis der von dir angegebenen pers&ouml;nlichen Daten sowie weiterer Daten (wie etwa Warenkorb, Rechnungsbetrag, Bestellhistorie, Zahlungserfahrungen), ob die von dir ausgew&auml;hlte Zahlungsm&ouml;glichkeit im Hinblick auf Zahlungs- und/oder Forderungsausfallrisiken gew&auml;hrt werden kann.</p>
+<p>Die Bonit&auml;tsauskunft kann Wahrscheinlichkeitswerte enthalten (sog. Score-Werte). Soweit Score-Werte in das Ergebnis der Bonit&auml;tsauskunft einflie&szlig;en, haben sie ihre Grundlage in einem wissenschaftlich anerkannten mathematisch-statistischen Verfahren.</p>
+<p>Du kannst dieser Verarbeitung deiner Daten jederzeit durch eine Nachricht an uns oder gegen&uuml;ber dem Anbieter widersprechen. Jedoch bleibt der Anbieter ggf. weiterhin berechtigt, deine personenbezogenen Daten zu verarbeiten, sofern dies zur vertragsgem&auml;&szlig;en Zahlungsabwicklung erforderlich ist.</p>
+<h2 id="ds-7">7) Webanalysedienste</h2>
+<p>Matomo</p>
+<p>Diese Webseite nutzt einen Webanalysedienst des folgenden Anbieters: InnoCraft Ltd., 7 Waterloo Quay, PO Box 625, 6140 Wellington, Neuseeland, (&bdquo;Matomo&#8220;)</p>
+<p>Zum Schutz der Seitenbesucher verwendet Matomo eine sog. &quot;config_id&quot;, um verschiedene Analysen der Seitennutzung innerhalb eines kurzen Zeitfensters von bis zu 24 Stunden zu erm&ouml;glichen. Die &quot;config_id&quot; ist ein zuf&auml;llig gesetzter, zeitlich begrenzter Hash einer begrenzten Menge von Einstellungen und Attributen des Besuchers. Die config_id oder der config-Hash ist eine Zeichenkette, die f&uuml;r einen Besucher auf der Grundlage seines Betriebssystems, seines Browsers, seiner Browser-Plugins, seiner IP-Adresse und seiner Browsersprache berechnet wird. Matomo verwendet kein Device Fingerprinting und verwendet f&uuml;r die Erstellung der &quot;config_id&quot; eine anonymisierte IP-Adresse des Seitenbesuchers.</p>
+<p>Sofern die so verarbeiteten Informationen personenbezogene Nutzerdaten umfassen, erfolgt die Verarbeitung gem&auml;&szlig; Art. 6 Abs. 1 lit. f DSGVO auf Basis unseres berechtigten Interesses an der statistischen Analyse des Nutzerverhaltens zu Optimierungs- und Marketingzwecken. Um einer Datenverarbeitung deiner Besucherdaten f&uuml;r die Zukunft zu widersprechen, stellen wir dir eine gesonderte Widerspruchsm&ouml;glichkeit auf unserer Website bereit.</p>
+<p>Daten werden an den Anbieter nur dann &uuml;bertragen, wenn der Dienst nicht selbst auf unseren Servern gehostet wird. Im Falle des Selbsthostings unterbleibt eine &Uuml;bermittlung von &uuml;ber den Dienst erhobenen Daten an den Anbieter.</p>
+<p>Sofern der Dienst nicht selbst auf unseren Servern gehostet wird, haben wir mit dem Anbieter einen Auftragsverarbeitungsvertrag geschlossen, der den Schutz der Daten unserer Seitenbesucher sicherstellt und eine unberechtigte Weitergabe an Dritte untersagt.</p>
+<p>F&uuml;r Daten&uuml;bermittlungen nach Neuseeland gilt in diesem Fall ein Angemessenheitsbeschluss der EU-Kommission, der die Einhaltung europ&auml;ischer Datenschutzstandards bei internationalen Datentransfers attestiert.</p>
+<h2 id="ds-8">8) Seitenfunktionalit&auml;ten</h2>
+<p><b>8.1</b>&nbsp;Youtube</p>
+<p>Diese Website nutzt Plugins zur Anzeige und Wiedergabe von Videos des folgenden Anbieters: Google Ireland Limited, Gordon House, 4 Barrow St, Dublin, D04 E5W5, Irland</p>
+<p>Daten k&ouml;nnen zudem &uuml;bermittelt werden an: Google LLC., USA</p>
+<p>Wenn du eine Seite unseres Internetauftritts aufrufst, die ein solches Plugin enth&auml;lt, stellt dein Browser eine direkte Verbindung zu den Servern des Anbieters her, um das Plugin zu laden. Hierbei werden bestimmte Informationen, einschlie&szlig;lich deiner IP-Adresse, an den Anbieter &uuml;bermittelt.</p>
+<p>Wird die Wiedergabe eingebetteter Videos &uuml;ber das Plugin gestartet, setzt der Anbieter zudem Cookies ein, um Informationen &uuml;ber das Nutzerverhalten zu sammeln, Wiedergabestatistiken zu erstellen und missbr&auml;uchliches Verhalten zu unterbinden.</p>
+<p>Bist du w&auml;hrend deines Seitenbesuchs in einem Nutzerkonto beim Anbieter eingeloggt, werden deine Daten beim Klick auf ein Video direkt deinem Konto zugeordnet. Wenn du die Zuordnung zu deinem Konto nicht w&uuml;nschst, musst du dich vor Bet&auml;tigung der Wiedergabeschaltfl&auml;che ausloggen.</p>
+<p>Alle vorgenannten Verarbeitungen, insbesondere das Setzen von Cookies f&uuml;r das Auslesen von Informationen auf dem verwendeten Endger&auml;t, erfolgen nur, wenn du uns hierzu deine ausdr&uuml;ckliche Einwilligung gem. Art. 6 Abs. 1 lit. a DSGVO erteilt hast. Die erteilte Einwilligung kannst du jederzeit mit Wirkung f&uuml;r die Zukunft widerrufen, indem du diesen Dienst &uuml;ber das auf der Webseite bereitgestellte &bdquo;Cookie-Consent-Tool&#8220; deaktivierst.</p>
+<p>F&uuml;r Daten&uuml;bermittlungen in die USA hat sich der Anbieter dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europ&auml;ischen Kommission die Einhaltung des europ&auml;ischen Datenschutzniveaus sicherstellt.</p>
+<p><b>8.2</b>&nbsp;Google Maps</p>
+<p>Diese Webseite nutzt einen Online-Kartendienst des folgenden Anbieters: Google Maps (API) von Google Ireland Limited, Gordon House, 4 Barrow St, Dublin, D04 E5W5, Irland (&bdquo;Google&#8220;).</p>
+<p>Google Maps ist ein Webdienst zur Darstellung von interaktiven (Land-)Karten, um geographische Informationen visuell darzustellen. &Uuml;ber die Nutzung dieses Dienstes wird dir unser Standort angezeigt und eine etwaige Anfahrt erleichtert.</p>
+<p>Bereits beim Aufrufen derjenigen Unterseiten, in die die Karte von Google Maps eingebunden ist, werden Informationen &uuml;ber deine Nutzung unserer Website (wie z.B. deine IP-Adresse) an Server von Google &uuml;bertragen und dort gespeichert, hierbei kann es auch zu einer &Uuml;bermittlung an die Server der Google LLC. in den USA kommen. Dies erfolgt unabh&auml;ngig davon, ob Google ein Nutzerkonto bereitstellt, &uuml;ber das du eingeloggt bist oder ob ein Nutzerkonto besteht. Wenn du bei Google eingeloggt bist, werden deine Daten direkt deinem Konto zugeordnet. Wenn du die Zuordnung mit deinem Profil bei Google nicht w&uuml;nschst, musst du dich vor Aktivierung des Buttons ausloggen. Google speichert deine Daten (selbst f&uuml;r nicht eingeloggte Nutzer) als Nutzungsprofile und wertet diese aus.</p>
+<p>Die Verarbeitung deiner personenbezogenen Daten erfolgt gem&auml;&szlig; Art. 6 Abs. 1 lit. f DSGVO auf Basis unseres berechtigten Interesses an der bedarfsgerechten Gestaltung unserer Webseite. Wenn du mit der k&uuml;nftigen &Uuml;bermittlung deiner Daten an den Anbieter nicht einverstanden bist, besteht die M&ouml;glichkeit, den Online-Kartendienst des Anbieters vollst&auml;ndig zu deaktivieren, indem du die Anwendung JavaScript in deinem Browser ausschaltest. Der Online-Kartendienst auf dieser Webseite kann dann nicht mehr genutzt werden.</p>
+<p>F&uuml;r Daten&uuml;bermittlungen in die USA hat sich der Anbieter dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europ&auml;ischen Kommission die Einhaltung des europ&auml;ischen Datenschutzniveaus sicherstellt.</p>
+<p>Weitere Hinweise zu den Datenschutzbestimmungen von Google finden sich hier: <a href="https://business.safety.google/intl/de/privacy/" target="_blank">https://business.safety.google<wbr>/intl<wbr>/de<wbr>/privacy<wbr>/</a></p>
+<p><b>8.3</b>&nbsp;- Cloudflare Turnstile</p>
+<p>Auf dieser Website verwenden wir den CAPTCHA-Dienst des folgenden Anbieters: Cloudflare, Inc., 101 Townsend St. San Francisco, CA 94107, USA</p>
+<p>Der Dienst pr&uuml;ft, ob eine Eingabe durch eine nat&uuml;rliche Person oder missbr&auml;uchlich durch maschinelle und automatisierte Verarbeitung erfolgt, und blockiert Spam, DDoS-Attacken sowie &auml;hnliche automatisierte Schadzugriffe. Um sicherzustellen, dass eine Handlung von einem Menschen und nicht von einem automatisierten Bot vorgenommen wird, erhebt Cloudflare Turnstile die IP-Adresse des verwendeten Endger&auml;ts, Erkennungsdaten des verwendeten Browser- und Betriebssystem-Typ sowie Datum und Dauer des Besuchs und &uuml;bermittelt diese zur Auswertung an Server des Anbieters.</p>
+<p>Rechtsgrundlage ist unser berechtigtes Interesse an der Feststellung der individuellen Eigenverantwortung im Internet und der Vermeidung von Missbrauch und Spam gem&auml;&szlig; Art. 6 Abs. 1 lit. f DSGVO.</p>
+<p>Wir haben mit dem Anbieter einen Auftragsverarbeitungsvertrag abgeschlossen, der den Schutz der Daten unserer Seitenbesucher sicherstellt und eine unberechtigte Weitergabe an Dritte untersagt.</p>
+<p>F&uuml;r Daten&uuml;bermittlungen in die USA hat sich der Anbieter dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europ&auml;ischen Kommission die Einhaltung des europ&auml;ischen Datenschutzniveaus sicherstellt.</p>
+<h2 id="ds-9">9) Tools und Sonstiges</h2>
+<p>Cookie-Consent-Tool</p>
+<p>Diese Website nutzt zur Einholung wirksamer Nutzereinwilligungen f&uuml;r einwilligungspflichtige Cookies und cookie-basierte Anwendungen ein sog. &bdquo;Cookie-Consent-Tool&#8220;. Das &bdquo;Cookie-Consent-Tool&#8220; wird dir bei Seitenaufruf in Form einer interaktiven Benutzeroberfl&auml;che angezeigt, auf welcher du per H&auml;kchensetzung Einwilligungen f&uuml;r bestimmte Cookies und/oder cookie-basierte Anwendungen erteilen kannst. Hierbei werden durch den Einsatz des Tools alle einwilligungspflichtigen Cookies/Dienste nur dann geladen, wenn du entsprechende Einwilligungen per H&auml;kchensetzung erteilst. So wird sichergestellt, dass nur im Falle einer erteilten Einwilligung derartige Cookies auf deinem jeweiligen Endger&auml;t gesetzt werden.</p>
+<p>Das Tool setzt technisch notwendige Cookies, um deine Cookie-Pr&auml;ferenzen zu speichern. Personenbezogene Nutzerdaten werden hierbei grunds&auml;tzlich nicht verarbeitet.</p>
+<p>Kommt es im Einzelfall zum Zwecke der Speicherung, Zuordnung oder Protokollierung von Cookie-Einstellungen doch zur Verarbeitung personenbezogener Daten (wie etwa der IP-Adresse), erfolgt diese gem&auml;&szlig; Art. 6 Abs. 1 lit. f DSGVO auf Basis unseres berechtigten Interesses an einem rechtskonformen, nutzerspezifischen und nutzerfreundlichen Einwilligungsmanagement f&uuml;r Cookies und mithin an einer rechtskonformen Ausgestaltung unseres Internetauftritts.</p>
+<p>Weitere Rechtsgrundlage f&uuml;r die Verarbeitung ist ferner Art. 6 Abs. 1 lit. c DSGVO. Wir unterliegen als Verantwortliche der rechtlichen Verpflichtung, den Einsatz technisch nicht notwendiger Cookies von der jeweiligen Nutzereinwilligung abh&auml;ngig zu machen.</p>
+<p>Soweit erforderlich, haben wir mit dem Anbieter einen Auftragsverarbeitungsvertrag geschlossen, der den Schutz der Daten unserer Seitenbesucher sicherstellt und eine unberechtigte Weitergabe an Dritte untersagt.</p>
+<p>Weitere Informationen zum Betreiber und den Einstellungsm&ouml;glichkeiten des Cookie-Consent-Tools findest du direkt in der entsprechenden Benutzeroberfl&auml;che auf unserer Website.</p>
+<h2 id="ds-10">10) Rechte des Betroffenen</h2>
+<p><b>10.1</b>&nbsp;Das geltende Datenschutzrecht gew&auml;hrt dir gegen&uuml;ber uns als Verantwortlichen hinsichtlich der Verarbeitung deiner personenbezogenen Daten die nachstehenden Betroffenenrechte (Auskunfts- und Interventionsrechte), wobei f&uuml;r die jeweiligen Aus&uuml;bungsvoraussetzungen auf die angef&uuml;hrte Rechtsgrundlage verwiesen wird:</p>
+<ul>
+<li>Auskunftsrecht gem&auml;&szlig; Art. 15 DSGVO;</li>
+<li>Recht auf Berichtigung gem&auml;&szlig; Art. 16 DSGVO;</li>
+<li>Recht auf L&ouml;schung gem&auml;&szlig; Art. 17 DSGVO;</li>
+<li>Recht auf Einschr&auml;nkung der Verarbeitung gem&auml;&szlig; Art. 18 DSGVO;</li>
+<li>Recht auf Unterrichtung gem&auml;&szlig; Art. 19 DSGVO;</li>
+<li>Recht auf Daten&uuml;bertragbarkeit gem&auml;&szlig; Art. 20 DSGVO;</li>
+<li>Recht auf Widerruf erteilter Einwilligungen gem&auml;&szlig; Art. 7 Abs. 3 DSGVO;</li>
+<li>Recht auf Beschwerde gem&auml;&szlig; Art. 77 DSGVO.</li>
+</ul>
+<p><b>10.2</b>&nbsp;WIDERSPRUCHSRECHT</p>
+<p>WENN WIR IM RAHMEN EINER INTERESSENABW&Auml;GUNG DEINE PERSONENBEZOGENEN DATEN AUFGRUND UNSERES &Uuml;BERWIEGENDEN BERECHTIGTEN INTERESSES VERARBEITEN, HAST DU DAS JEDERZEITIGE RECHT, AUS GR&Uuml;NDEN, DIE SICH AUS DEINER BESONDEREN SITUATION ERGEBEN, GEGEN DIESE VERARBEITUNG WIDERSPRUCH MIT WIRKUNG F&Uuml;R DIE ZUKUNFT EINZULEGEN.</p>
+<p>MACHST DU VON DEINEM WIDERSPRUCHSRECHT GEBRAUCH, BEENDEN WIR DIE VERARBEITUNG DER BETROFFENEN DATEN. EINE WEITERVERARBEITUNG BLEIBT ABER VORBEHALTEN, WENN WIR ZWINGENDE SCHUTZW&Uuml;RDIGE GR&Uuml;NDE F&Uuml;R DIE VERARBEITUNG NACHWEISEN K&Ouml;NNEN, DIE DEINE INTERESSEN, GRUNDRECHTE UND GRUNDFREIHEITEN &Uuml;BERWIEGEN, ODER WENN DIE VERARBEITUNG DER GELTENDMACHUNG, AUS&Uuml;BUNG ODER VERTEIDIGUNG VON RECHTSANSPR&Uuml;CHEN DIENT.</p>
+<p>WERDEN DEINE PERSONENBEZOGENEN DATEN VON UNS VERARBEITET, UM DIREKTWERBUNG ZU BETREIBEN, HAST DU DAS RECHT, JEDERZEIT WIDERSPRUCH GEGEN DIE VERARBEITUNG DIR BETREFFENDER PERSONENBEZOGENER DATEN ZUM ZWECKE DERARTIGER WERBUNG EINZULEGEN. DU KANNST DEN WIDERSPRUCH WIE OBEN BESCHRIEBEN AUS&Uuml;BEN.</p>
+<p>MACHST DU VON DEINEM WIDERSPRUCHSRECHT GEBRAUCH, BEENDEN WIR DIE VERARBEITUNG DER BETROFFENEN DATEN ZU DIREKTWERBEZWECKEN.</p>
+<h2 id="ds-11">11) Dauer der Speicherung personenbezogener Daten</h2>
+<p>Die Dauer der Speicherung von personenbezogenen Daten bemisst sich anhand der jeweiligen Rechtsgrundlage, am Verarbeitungszweck und &ndash; sofern einschl&auml;gig &ndash; zus&auml;tzlich anhand der jeweiligen gesetzlichen Aufbewahrungsfrist (z.B. handels- und steuerrechtliche Aufbewahrungsfristen).</p>
+<p>Bei der Verarbeitung von personenbezogenen Daten auf Grundlage einer ausdr&uuml;cklichen Einwilligung gem&auml;&szlig; Art. 6 Abs. 1 lit. a DSGVO werden die betroffenen Daten so lange gespeichert, bis du deine Einwilligung widerrufst.</p>
+<p>Existieren gesetzliche Aufbewahrungsfristen f&uuml;r Daten, die im Rahmen rechtsgesch&auml;ftlicher bzw. rechtsgesch&auml;fts&auml;hnlicher Verpflichtungen auf der Grundlage von Art. 6 Abs. 1 lit. b DSGVO verarbeitet werden, werden diese Daten nach Ablauf der Aufbewahrungsfristen routinem&auml;&szlig;ig gel&ouml;scht, sofern sie nicht mehr zur Vertragserf&uuml;llung oder Vertragsanbahnung erforderlich sind und/oder unsererseits kein berechtigtes Interesse an der Weiterspeicherung fortbesteht.</p>
+<p>Bei der Verarbeitung von personenbezogenen Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO werden diese Daten so lange gespeichert, bis du dein Widerspruchsrecht nach Art. 21 Abs. 1 DSGVO aus&uuml;bst, es sei denn, wir k&ouml;nnen zwingende schutzw&uuml;rdige Gr&uuml;nde f&uuml;r die Verarbeitung nachweisen, die deine Interessen, Rechte und Freiheiten &uuml;berwiegen, oder die Verarbeitung dient der Geltendmachung, Aus&uuml;bung oder Verteidigung von Rechtsanspr&uuml;chen.</p>
+<p>Bei der Verarbeitung von personenbezogenen Daten zum Zwecke der Direktwerbung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO werden diese Daten so lange gespeichert, bis du dein Widerspruchsrecht nach Art. 21 Abs. 2 DSGVO aus&uuml;bst.</p>
+<p>Sofern sich aus den sonstigen Informationen dieser Erkl&auml;rung &uuml;ber spezifische Verarbeitungssituationen nichts anderes ergibt, werden gespeicherte personenbezogene Daten im &Uuml;brigen dann gel&ouml;scht, wenn sie f&uuml;r die Zwecke, f&uuml;r die sie erhoben oder auf sonstige Weise verarbeitet wurden, nicht mehr notwendig sind.</p></div><div id="itkanzlei_txt_copyright" style="font-size: 12px; margin-top: 8em;"><div style="display: inline-block; vertical-align: top;"><a href="https://www.it-recht-kanzlei.de/" target="_blank"><img src="https://www.it-recht-kanzlei.de/logo/Copyright-Logo_Datenschutzerklaerung.png?i=2be07-12589-39c8-907e-1" id="itkanzlei_img_copyright" alt="&copy; IT-Recht Kanzlei" title="&copy; IT-Recht Kanzlei" style="margin-top: -20px; border-style: none; max-width: 100%;" /></a></div><div style="display: inline-block; vertical-align: top; margin-left: 5px; float: right; white-space: nowrap;">Stand: 07.12.2026, 10:03:09</div><div style="clear: right;"></div></div>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+<script>
+(function(){
+  /* Fallback fuer automatisch aktualisierte Kanzleitexte:
+     Abschnittsueberschriften ohne ID erhalten id="ds-N" aus ihrer
+     Nummer ("4) Cookies" -> ds-4), damit Navigation und
+     Inhaltsverzeichnis weiter funktionieren. */
+  var h = document.querySelectorAll('#bf-datenschutz .rechtstext h2');
+  for (var i = 0; i < h.length; i++) {
+    if (h[i].id) { continue; }
+    var m = (h[i].textContent || '').match(/^\s*(\d+)\)/);
+    if (m && !document.getElementById('ds-' + m[1])) { h[i].id = 'ds-' + m[1]; }
+  }
+  /* Navigationsanker ueber den Abschnittstitel aufloesen, nie ueber
+     feste Nummern: neue Abschnitte verschieben die Zaehlung. */
+  var nav = document.querySelectorAll('#bf-datenschutz nav.top a[data-ziel]');
+  for (var n = 0; n < nav.length; n++) {
+    var ziel = nav[n].getAttribute('data-ziel');
+    for (var k = 0; k < h.length; k++) {
+      if (h[k].id && (h[k].textContent || '').indexOf(ziel) > -1) {
+        nav[n].setAttribute('href', '#' + h[k].id); break;
+      }
+    }
+  }
+})();
+</script>
+<!-- bigfoot-datenschutz-ind-v4.html: aus bigfoot-datenschutz-ind-v3.html, Hero-Grund warmes Schwarz wie AGB, Impressum, Widerruf (Hero-Regel 04.11.); Rechtstext unverändert (1×) -->
+<!-- BIGFOOT · CODE-BLOCK FOOTER · v15 (06.12.2026, Entwurf: Eine bleibt.) · Avada Layout Section „NEU – Footer“ -->
+<style>
+#bf-fuss{
+  --f-grund:#1F1813; --f-text:#EEEAE3; --f-text-2:#A8A096; --f-linie:rgba(238,234,227,.12); --f-messing:#C2A06A;
+  background:var(--f-grund); color:var(--f-text);
+  font-family:"Bigfoot Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  border-top:1px solid var(--f-linie);
+}
+#bf-fuss *,#bf-fuss *::before,#bf-fuss *::after{box-sizing:border-box}
+#bf-fuss a{color:inherit;text-decoration:none}
+#bf-fuss a:hover{color:#FFFFFF}
+#bf-fuss a:focus-visible,#bf-fuss button:focus-visible{outline:2px solid var(--f-messing);outline-offset:3px;border-radius:6px}
+#bf-fuss .f-innen{max-width:1320px;margin:0 auto;padding:0 28px}
+
+#bf-fuss .f-logozeile{display:inline-block;padding-top:72px;line-height:0}
+#bf-fuss .f-logo-gross{display:block;width:280px;height:auto;overflow:visible}
+
+/* Spalten */
+#bf-fuss .f-spalten{display:grid;grid-template-columns:1.3fr 4fr;gap:36px;padding:52px 0 56px;margin-top:44px;border-top:1px solid var(--f-linie)}
+#bf-fuss .f-linkgruppen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+#bf-fuss .f-linkgruppen a{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+#bf-fuss h2{margin:0 0 16px;font-size:15px;font-weight:600;color:var(--f-messing);letter-spacing:0}
+#bf-fuss ul{list-style:none;margin:0;padding:0}
+#bf-fuss li{margin:0 0 10px}
+#bf-fuss .f-spalten a,#bf-fuss address{font-size:15.5px;line-height:1.5;color:var(--f-text)}
+#bf-fuss address{font-style:normal}
+#bf-fuss .f-zeiten{margin:14px 0 0;font-size:14.5px;line-height:1.6;color:var(--f-text-2)}
+#bf-fuss .f-zeiten strong{color:var(--f-text);font-weight:500}
+#bf-fuss .f-kontakt{margin-top:14px;display:grid;gap:4px}
+#bf-fuss .f-zeiten{max-width:300px}
+#bf-fuss .f-spalten .f-pill{display:inline-flex;align-items:center;height:40px;margin-top:22px;padding:0 18px;border-radius:999px;background:var(--f-text);color:var(--f-grund);font-size:14px;font-weight:600}
+#bf-fuss .f-spalten .f-pill:hover{background:#FFFFFF;color:var(--f-grund)}
+
+/* Schlussleiste */
+#bf-fuss .f-schluss{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:26px 0 34px;border-top:1px solid var(--f-linie);font-size:14.5px;color:var(--f-text-2)}
+#bf-fuss .f-recht{display:flex;flex-wrap:wrap;gap:8px 24px;margin-left:auto}
+#bf-fuss .f-recht a,#bf-fuss .f-cookie{color:var(--f-text);font:inherit;background:none;border:0;padding:0;cursor:pointer}
+#bf-fuss .f-recht a:hover,#bf-fuss .f-cookie:hover{color:var(--f-text)}
+
+@media (max-width:1000px){
+    #bf-fuss .f-logozeile{padding-top:52px}
+  #bf-fuss .f-spalten{margin-top:36px}
+  #bf-fuss .f-logo-gross{width:220px}
+  #bf-fuss .f-spalten{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+  #bf-fuss .f-linkgruppen{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
+}
+@media (max-width:640px){
+  #bf-fuss .f-innen{padding:0 20px}
+  #bf-fuss .f-spalten{grid-template-columns:1fr;gap:40px;padding:44px 0}
+  #bf-fuss .f-linkgruppen{gap:32px 20px}
+  #bf-fuss .f-recht{margin-left:0;width:100%}
+}
+@media (max-width:359px){
+  #bf-fuss .f-linkgruppen{grid-template-columns:1fr}
+}
+</style>
+
+<footer id="bf-fuss" lang="de">
+  <div class="f-innen">
+    <a class="f-logozeile" href="/" aria-label="Bigfoot Guitars – zur Startseite"><svg class="f-logo-gross" viewBox="0 -12 7524 1640" overflow="visible" role="img" aria-label="Bigfoot Guitars – Selected, Plek optimized" xmlns="http://www.w3.org/2000/svg"><g fill="#FFFFFF">
+    <g transform="translate(-97.0,810.0)">
+      <path d="M97.0 0.0H343.0C507.0 0.0 625.0 -70.0 625.0 -216.0C625.0 -316.0 564.0 -374.0 480.0 -391.0V-396.0C547.0 -418.0 585.0 -485.0 585.0 -556.0C585.0 -688.0 476.0 -737.0 326.0 -737.0H97.0ZM213.0 -429.0V-646.0H315.0C419.0 -646.0 471.0 -616.0 471.0 -540.0C471.0 -471.0 424.0 -429.0 312.0 -429.0ZM213.0 -91.0V-341.0H330.0C447.0 -341.0 511.0 -304.0 511.0 -222.0C511.0 -132.0 445.0 -91.0 330.0 -91.0Z M794.0 0.0H909.0V-551.0H794.0ZM852.0 -653.0C894.0 -653.0 923.0 -680.0 923.0 -723.0C923.0 -763.0 894.0 -791.0 852.0 -791.0C809.0 -791.0 780.0 -763.0 780.0 -723.0C780.0 -680.0 809.0 -653.0 852.0 -653.0Z M1311.0 247.0C1487.0 247.0 1598.0 161.0 1598.0 54.0C1598.0 -39.0 1530.0 -79.0 1401.0 -79.0H1299.0C1229.0 -79.0 1207.0 -101.0 1207.0 -133.0C1207.0 -160.0 1220.0 -175.0 1237.0 -190.0C1261.0 -180.0 1290.0 -174.0 1314.0 -174.0C1429.0 -174.0 1520.0 -243.0 1520.0 -364.0C1520.0 -405.0 1505.0 -441.0 1485.0 -464.0H1589.0V-551.0H1394.0C1373.0 -558.0 1345.0 -564.0 1314.0 -564.0C1200.0 -564.0 1101.0 -491.0 1101.0 -367.0C1101.0 -301.0 1136.0 -249.0 1174.0 -220.0V-216.0C1142.0 -195.0 1112.0 -158.0 1112.0 -114.0C1112.0 -70.0 1134.0 -41.0 1162.0 -22.0V-18.0C1111.0 13.0 1082.0 56.0 1082.0 102.0C1082.0 198.0 1178.0 247.0 1311.0 247.0ZM1314.0 -249.0C1257.0 -249.0 1210.0 -293.0 1210.0 -367.0C1210.0 -441.0 1256.0 -483.0 1314.0 -483.0C1372.0 -483.0 1418.0 -440.0 1418.0 -367.0C1418.0 -293.0 1371.0 -249.0 1314.0 -249.0ZM1327.0 171.0C1236.0 171.0 1181.0 138.0 1181.0 85.0C1181.0 57.0 1194.0 29.0 1227.0 5.0C1250.0 11.0 1275.0 13.0 1301.0 13.0H1384.0C1450.0 13.0 1486.0 27.0 1486.0 73.0C1486.0 124.0 1423.0 171.0 1327.0 171.0Z M1684.0 -458.0H1759.0V0.0H1874.0V-458.0H1985.0V-551.0H1874.0V-620.0C1874.0 -686.0 1898.0 -718.0 1947.0 -718.0C1966.0 -718.0 1988.0 -714.0 2007.0 -705.0L2030.0 -792.0C2005.0 -802.0 1971.0 -810.0 1933.0 -810.0C1811.0 -810.0 1759.0 -732.0 1759.0 -619.0V-550.0L1684.0 -544.0Z M2347.0 14.0C2483.0 14.0 2605.0 -92.0 2605.0 -275.0C2605.0 -458.0 2483.0 -564.0 2347.0 -564.0C2210.0 -564.0 2087.0 -458.0 2087.0 -275.0C2087.0 -92.0 2210.0 14.0 2347.0 14.0ZM2347.0 -82.0C2260.0 -82.0 2206.0 -158.0 2206.0 -275.0C2206.0 -391.0 2260.0 -469.0 2347.0 -469.0C2433.0 -469.0 2487.0 -391.0 2487.0 -275.0C2487.0 -158.0 2433.0 -82.0 2347.0 -82.0Z M3002.0 14.0C3138.0 14.0 3260.0 -92.0 3260.0 -275.0C3260.0 -458.0 3138.0 -564.0 3002.0 -564.0C2865.0 -564.0 2742.0 -458.0 2742.0 -275.0C2742.0 -92.0 2865.0 14.0 3002.0 14.0ZM3002.0 -82.0C2915.0 -82.0 2861.0 -158.0 2861.0 -275.0C2861.0 -391.0 2915.0 -469.0 3002.0 -469.0C3088.0 -469.0 3142.0 -391.0 3142.0 -275.0C3142.0 -158.0 3088.0 -82.0 3002.0 -82.0Z M3621.0 14.0C3661.0 14.0 3699.0 3.0 3729.0 -7.0L3708.0 -92.0C3692.0 -86.0 3668.0 -79.0 3650.0 -79.0C3592.0 -79.0 3569.0 -113.0 3569.0 -179.0V-458.0H3712.0V-551.0H3569.0V-703.0H3473.0L3460.0 -551.0L3374.0 -544.0V-458.0H3454.0V-180.0C3454.0 -64.0 3498.0 14.0 3621.0 14.0Z"/>
+      <rect x="3955.0" y="-810.0" width="26" height="1057.0"/>
+      <path d="M4567.0 13.0C4664.0 13.0 4740.0 -21.0 4786.0 -69.0V-363.0H4559.0V-312.0H4728.0V-93.0C4695.0 -60.0 4635.0 -41.0 4573.0 -41.0C4409.0 -41.0 4313.0 -168.0 4313.0 -366.0C4313.0 -564.0 4415.0 -688.0 4577.0 -688.0C4655.0 -688.0 4706.0 -655.0 4743.0 -615.0L4777.0 -654.0C4738.0 -696.0 4675.0 -742.0 4576.0 -742.0C4384.0 -742.0 4251.0 -598.0 4251.0 -365.0C4251.0 -133.0 4380.0 13.0 4567.0 13.0Z M5157.0 13.0C5231.0 13.0 5286.0 -28.0 5338.0 -88.0H5340.0L5345.0 0.0H5395.0V-534.0H5336.0V-143.0C5276.0 -71.0 5231.0 -39.0 5170.0 -39.0C5088.0 -39.0 5054.0 -90.0 5054.0 -200.0V-534.0H4995.0V-193.0C4995.0 -55.0 5047.0 13.0 5157.0 13.0Z M5633.0 0.0H5691.0V-534.0H5633.0ZM5663.0 -658.0C5689.0 -658.0 5709.0 -676.0 5709.0 -707.0C5709.0 -735.0 5689.0 -754.0 5663.0 -754.0C5636.0 -754.0 5617.0 -735.0 5617.0 -707.0C5617.0 -676.0 5636.0 -658.0 5663.0 -658.0Z M6080.0 13.0C6104.0 13.0 6138.0 4.0 6169.0 -7.0L6155.0 -53.0C6137.0 -44.0 6110.0 -37.0 6090.0 -37.0C6019.0 -37.0 6001.0 -80.0 6001.0 -147.0V-484.0H6154.0V-534.0H6001.0V-687.0H5952.0L5945.0 -534.0L5861.0 -528.0V-484.0H5943.0V-151.0C5943.0 -53.0 5975.0 13.0 6080.0 13.0Z M6440.0 13.0C6509.0 13.0 6572.0 -24.0 6625.0 -68.0H6629.0L6635.0 0.0H6683.0V-338.0C6683.0 -456.0 6638.0 -547.0 6510.0 -547.0C6424.0 -547.0 6350.0 -505.0 6310.0 -478.0L6335.0 -435.0C6373.0 -462.0 6433.0 -496.0 6503.0 -496.0C6604.0 -496.0 6626.0 -414.0 6624.0 -335.0C6390.0 -309.0 6285.0 -252.0 6285.0 -135.0C6285.0 -35.0 6354.0 13.0 6440.0 13.0ZM6452.0 -37.0C6392.0 -37.0 6343.0 -64.0 6343.0 -138.0C6343.0 -219.0 6414.0 -269.0 6624.0 -292.0V-119.0C6562.0 -65.0 6511.0 -37.0 6452.0 -37.0Z M6909.0 0.0H6967.0V-358.0C7007.0 -457.0 7063.0 -493.0 7110.0 -493.0C7131.0 -493.0 7142.0 -490.0 7159.0 -484.0L7171.0 -536.0C7154.0 -544.0 7138.0 -547.0 7117.0 -547.0C7055.0 -547.0 7003.0 -501.0 6966.0 -435.0H6964.0L6957.0 -534.0H6909.0Z M7439.0 13.0C7557.0 13.0 7621.0 -57.0 7621.0 -139.0C7621.0 -242.0 7532.0 -271.0 7450.0 -302.0C7388.0 -325.0 7330.0 -348.0 7330.0 -406.0C7330.0 -454.0 7367.0 -498.0 7446.0 -498.0C7498.0 -498.0 7536.0 -477.0 7572.0 -450.0L7602.0 -490.0C7563.0 -523.0 7506.0 -547.0 7447.0 -547.0C7334.0 -547.0 7272.0 -481.0 7272.0 -403.0C7272.0 -311.0 7357.0 -279.0 7435.0 -250.0C7496.0 -228.0 7564.0 -199.0 7564.0 -136.0C7564.0 -81.0 7523.0 -36.0 7441.0 -36.0C7369.0 -36.0 7320.0 -64.0 7275.0 -102.0L7243.0 -60.0C7292.0 -20.0 7361.0 13.0 7439.0 13.0Z"/>
+    </g>
+    <g transform="translate(0,1280.0) scale(0.40000)">
+      <path d="M304.0 13.0C457.0 13.0 553.0 -79.0 553.0 -195.0C553.0 -304.0 487.0 -354.0 402.0 -391.0L298.0 -436.0C241.0 -460.0 176.0 -487.0 176.0 -559.0C176.0 -624.0 230.0 -665.0 313.0 -665.0C381.0 -665.0 435.0 -639.0 480.0 -597.0L528.0 -656.0C477.0 -709.0 400.0 -746.0 313.0 -746.0C180.0 -746.0 82.0 -665.0 82.0 -552.0C82.0 -445.0 163.0 -393.0 231.0 -364.0L336.0 -318.0C406.0 -287.0 459.0 -263.0 459.0 -187.0C459.0 -116.0 402.0 -68.0 305.0 -68.0C229.0 -68.0 155.0 -104.0 103.0 -159.0L48.0 -95.0C111.0 -29.0 200.0 13.0 304.0 13.0Z M913.2 0.0H1346.2V-79.0H1005.2V-346.0H1283.2V-425.0H1005.2V-655.0H1335.2V-733.0H913.2Z M1718.5 0.0H2131.5V-79.0H1810.5V-733.0H1718.5Z M2477.8 0.0H2910.8V-79.0H2569.8V-346.0H2847.8V-425.0H2569.8V-655.0H2899.8V-733.0H2477.8Z M3559.0 13.0C3654.0 13.0 3726.0 -25.0 3784.0 -92.0L3733.0 -151.0C3686.0 -99.0 3633.0 -68.0 3563.0 -68.0C3423.0 -68.0 3335.0 -184.0 3335.0 -369.0C3335.0 -552.0 3428.0 -665.0 3566.0 -665.0C3629.0 -665.0 3677.0 -637.0 3716.0 -596.0L3766.0 -656.0C3724.0 -703.0 3654.0 -746.0 3565.0 -746.0C3379.0 -746.0 3240.0 -603.0 3240.0 -366.0C3240.0 -128.0 3376.0 13.0 3559.0 13.0Z M4289.2 0.0H4382.2V-655.0H4604.2V-733.0H4067.2V-655.0H4289.2Z M4952.5 0.0H5385.5V-79.0H5044.5V-346.0H5322.5V-425.0H5044.5V-655.0H5374.5V-733.0H4952.5Z M5757.8 0.0H5944.8C6165.8 0.0 6285.8 -137.0 6285.8 -369.0C6285.8 -603.0 6165.8 -733.0 5940.8 -733.0H5757.8ZM5849.8 -76.0V-658.0H5932.8C6105.8 -658.0 6190.8 -555.0 6190.8 -369.0C6190.8 -184.0 6105.8 -76.0 5932.8 -76.0Z M7277.2 -293.0C7313.2 -293.0 7344.2 -323.0 7344.2 -363.0C7344.2 -405.0 7313.2 -434.0 7277.2 -434.0C7241.2 -434.0 7212.2 -405.0 7212.2 -363.0C7212.2 -323.0 7241.2 -293.0 7277.2 -293.0Z M8319.8 0.0H8411.8V-292.0H8532.8C8693.8 -292.0 8802.8 -363.0 8802.8 -518.0C8802.8 -678.0 8692.8 -733.0 8528.8 -733.0H8319.8ZM8411.8 -367.0V-658.0H8516.8C8645.8 -658.0 8710.8 -625.0 8710.8 -518.0C8710.8 -413.0 8649.8 -367.0 8520.8 -367.0Z M9169.0 0.0H9582.0V-79.0H9261.0V-733.0H9169.0Z M9928.2 0.0H10361.2V-79.0H10020.2V-346.0H10298.2V-425.0H10020.2V-655.0H10350.2V-733.0H9928.2Z M10733.5 0.0H10825.5V-232.0L10951.5 -382.0L11171.5 0.0H11274.5L11009.5 -455.0L11239.5 -733.0H11134.5L10827.5 -365.0H10825.5V-733.0H10733.5Z M12306.0 13.0C12490.0 13.0 12619.0 -134.0 12619.0 -369.0C12619.0 -604.0 12490.0 -746.0 12306.0 -746.0C12122.0 -746.0 11993.0 -604.0 11993.0 -369.0C11993.0 -134.0 12122.0 13.0 12306.0 13.0ZM12306.0 -68.0C12174.0 -68.0 12088.0 -186.0 12088.0 -369.0C12088.0 -552.0 12174.0 -665.0 12306.0 -665.0C12438.0 -665.0 12524.0 -552.0 12524.0 -369.0C12524.0 -186.0 12438.0 -68.0 12306.0 -68.0Z M12994.2 0.0H13086.2V-292.0H13207.2C13368.2 -292.0 13477.2 -363.0 13477.2 -518.0C13477.2 -678.0 13367.2 -733.0 13203.2 -733.0H12994.2ZM13086.2 -367.0V-658.0H13191.2C13320.2 -658.0 13385.2 -625.0 13385.2 -518.0C13385.2 -413.0 13324.2 -367.0 13195.2 -367.0Z M13995.5 0.0H14088.5V-655.0H14310.5V-733.0H13773.5V-655.0H13995.5Z M14658.8 0.0H14750.8V-733.0H14658.8Z M15168.0 0.0H15251.0V-406.0C15251.0 -469.0 15245.0 -558.0 15239.0 -622.0H15243.0L15302.0 -455.0L15441.0 -74.0H15503.0L15641.0 -455.0L15700.0 -622.0H15704.0C15699.0 -558.0 15692.0 -469.0 15692.0 -406.0V0.0H15778.0V-733.0H15667.0L15527.0 -341.0C15510.0 -291.0 15495.0 -239.0 15476.0 -188.0H15472.0C15454.0 -239.0 15438.0 -291.0 15419.0 -341.0L15279.0 -733.0H15168.0Z M16196.2 0.0H16288.2V-733.0H16196.2Z M16654.5 0.0H17160.5V-79.0H16768.5L17155.5 -678.0V-733.0H16689.5V-655.0H17041.5L16654.5 -56.0Z M17524.8 0.0H17957.8V-79.0H17616.8V-346.0H17894.8V-425.0H17616.8V-655.0H17946.8V-733.0H17524.8Z M18330.0 0.0H18517.0C18738.0 0.0 18858.0 -137.0 18858.0 -369.0C18858.0 -603.0 18738.0 -733.0 18513.0 -733.0H18330.0ZM18422.0 -76.0V-658.0H18505.0C18678.0 -658.0 18763.0 -555.0 18763.0 -369.0C18763.0 -184.0 18678.0 -76.0 18505.0 -76.0Z" transform="translate(-48.0,746.0)"/>
+    </g>
+  </g></svg></a>
+    <div class="f-spalten">
+      <div class="f-besuch">
+        <h2>Besuch</h2>
+        <address>Bigfoot Guitars<br>Residenzstraße 3<br>33104 Paderborn-Schloß Neuhaus</address>
+        <p class="f-zeiten"><strong>Kein Laden. Ein Termin.</strong><br>Meist sind wir Mo–Fr 10–18 und Sa 10–16 Uhr da. Verbindlich ist immer der vereinbarte Termin.</p>
+        <div class="f-kontakt">
+          <a href="tel:+4952549273057">05254 9273057</a>
+          <a href="mailto:info@bigfoot-guitars.de">info@bigfoot-guitars.de</a>
+        </div>
+        <a class="f-pill" href="/kontakt/?anlass=termin">Termin vereinbaren</a>
+      </div>
+      <div class="f-linkgruppen">
+        <div>
+          <h2>Instrumente</h2>
+          <ul>
+            <li><a href="/instrumente/">Alle Instrumente</a></li>
+            <li><a href="/eine-bleibt/">Eine bleibt.</a></li>
+            <li><a href="/sammlungen/">Sammlungen</a></li>
+            <li><a href="/sold/">Sold Gallery</a></li>
+            <li><a href="/instrument-verkaufen/">Instrument verkaufen</a></li>
+            <li><a href="/seriennummern/">Seriennummern-Decoder</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Werkstatt</h2>
+          <ul>
+            <li><a href="/werkstatt/">Werkstattleistungen</a></li>
+            <li><a href="/plek/">PLEK</a></li>
+            <li><a href="/plek/was-die-plek-kann/">Was die PLEK kann</a></li>
+            <li><a href="/plek/scan-lesen/">PLEK-Scan lesen</a></li>
+            <li><a href="/neck-relief-tool/">Neck Relief Tool</a></li>
+            <li><a href="/schwarz-guitarparts/">Schwarz Guitarparts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Prüfen &amp; Bewerten</h2>
+          <ul>
+            <li><a href="/verified/">Bigfoot Verified</a></li>
+            <li><a href="/expertise/">Expertise</a></li>
+            <li><a href="/brazilian-rosewood/">Brazilian Rosewood</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Bigfoot</h2>
+          <ul>
+            <li><a href="/ueber-uns/">Über uns</a></li>
+            <li><a href="/ueber-uns/#jobs">Jobs</a></li>
+            <li><a href="/kontakt/">Kontakt</a></li>
+            <li><a href="/bildlizenzen/">Bildlizenzen</a></li>
+            <li><a href="https://reverb.com/de/shop/bigfoot-guitars" target="_blank" rel="noopener">Reverb</a></li>
+            <li><a href="https://www.instagram.com/bigfootguitars" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/Bigfoot-Guitars" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-schluss">
+      <span>© <span class="f-jahr">2026</span> Bigfoot Guitars</span>
+      <nav class="f-recht" aria-label="Rechtliches">
+        <a href="/impressum/">Impressum</a>
+        <a href="/datenschutz/">Datenschutz</a>
+        <a href="/agb/">AGB</a>
+        <a href="/widerruf/">Widerruf</a>
+        <!-- Borlabs Cookie 3: die Klasse borlabs-cookie-open-dialog-preferences öffnet den Einstellungsdialog -->
+        <button class="f-cookie borlabs-cookie-open-dialog-preferences" type="button">Cookie-Einstellungen</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var j = document.querySelector('#bf-fuss .f-jahr');
+  if (j) { j.textContent = String(new Date().getFullYear()); }
+})();
+</script>
+<script>document.addEventListener("submit",function(e){e.preventDefault();
+var f=e.target,w=f.closest(".wpcf7")||f.parentNode,b=w.querySelector(".bf-vorschau-hinweis");
+if(!b){b=document.createElement("div");b.className="bf-vorschau-hinweis";b.setAttribute("role","status");
+b.style.cssText="margin:18px 0 0;padding:14px 16px;border-radius:10px;background:#FFF4D6;color:#3D2E00;font-size:15px;line-height:1.5";w.appendChild(b);}
+var codes={};try{codes=JSON.parse(w.getAttribute("data-test-codes")||"{}");}catch(x){}
+var tpl=(w.querySelector(".bf-test-mail")||{}).textContent||"",fd=new FormData(f);
+function val(n,raw){var v=fd.getAll(n).concat(fd.getAll(n+"[]")).filter(function(x){return typeof x==="string"&&x!=="";});
+return v.map(function(x){return raw?x:((codes[n]||{})[x]||x);}).join(", ");}
+var txt=tpl.replace(/\[(_raw_)?(\w+)\]/g,function(m,r,n){if(n==="_bbb_kennung")return "BV-TEST-0001";if(n==="_bbb_bestaetigen_url")return "(Link kommt aus Backstage)";return val(n,!!r);});
+var fotos=[];fd.forEach(function(v){if(v&&typeof v==="object"&&v.name)fotos.push(v.name+" ("+Math.round(v.size/1024)+" KB)");});
+b.innerHTML="";var h=document.createElement("b");h.textContent="Test: Die Anfrage wäre jetzt abgeschickt. Es wurde nichts versendet.";b.appendChild(h);
+if(txt){var p=document.createElement("p");p.style.margin="8px 0 4px";p.textContent="So käme sie bei Bigfoot an (Mail 1):";b.appendChild(p);
+var pre=document.createElement("pre");pre.style.cssText="white-space:pre-wrap;margin:0;padding:10px 12px;background:#fff;border-radius:8px;font:13px/1.45 ui-monospace,Menlo,monospace;color:#222";
+pre.textContent=txt+(fotos.length?"\nAnhänge: "+fotos.join(", "):"");b.appendChild(pre);}
+b.scrollIntoView({block:"nearest",behavior:"smooth"});});</script></body>
+</html>
