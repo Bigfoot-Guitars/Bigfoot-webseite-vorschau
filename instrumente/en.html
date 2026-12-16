@@ -1,1 +1,897 @@
-<!doctype html><html lang="en"><head><meta name="robots" content="noindex"><title>All instruments (preview) · Bigfoot Guitars</title><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="background:#111"><div style="background:#F5D76E;color:#1D1D1F;font:600 15px/1.4 system-ui,sans-serif;padding:12px 20px;text-align:center">Preview with 36 invented instruments and colour blocks instead of photos. On the website, data and photos come from the real stock.</div>
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex"><title>All instruments (preview) · Bigfoot Guitars</title><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="background:#111"><div style="background:#F5D76E;color:#1D1D1F;font:600 14px/1.4 system-ui,sans-serif;padding:10px 20px;text-align:center">Preview of plugin 1.3.0 with 36 invented instruments. Photos are assigned at random and do not match the names.</div><div id="bf-bestand" lang="en" data-sprache="en" data-sammlungen="[]" data-typen="{&quot;e-gitarre&quot;:&quot;Electric guitars&quot;,&quot;akustikgitarre&quot;:&quot;Acoustic guitars&quot;,&quot;e-bass&quot;:&quot;Electric basses&quot;,&quot;akustikbass&quot;:&quot;Acoustic basses&quot;,&quot;sonstige&quot;:&quot;Other&quot;}" data-fixtyp="" data-fixsammlung="">
+<style>#bf-bestand{
+  --kopfhoehe:calc(var(--bf-header,0px) + var(--bf-adminbar,0px)); /* Avada-Header: --bf-header im eigenen CSS setzen */ /* beim Avada-Einbau auf Headerhoehe setzen */
+  --max:1180px;
+  --grund:#171918;--dsoft:#1E2220;--bf-dunkel:#2A3433;
+  --ink:#F5F5F7;--muted:#A9A9AE;--kartentext:#c7c7cc;--line:rgba(245,245,247,.14);
+  --kontur:rgba(245,245,247,.35);
+  --hell:#F5F5F7;--hell-ink:#1D1D1F;--hell-muted:#6E6E73;--hell-line:#D2D2D7;--grau:#3A3A3C;
+  --r-pill:999px;--r-control:12px;--r-field:14px;--r-card:18px;--r-small:10px;
+  background:var(--grund);color:var(--ink);
+  font-family:-apple-system,'SF Pro Text','SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.47;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;
+}
+body.admin-bar #bf-bestand{--bf-adminbar:32px}
+@media(max-width:782px){body.admin-bar #bf-bestand{--bf-adminbar:46px}}
+@media(max-width:600px){body.admin-bar #bf-bestand{--bf-adminbar:0px}}
+#bf-bestand *{box-sizing:border-box;margin:0;padding:0}
+/* Avada setzt Schrift, Höhe und Zeilenhöhe direkt auf p, span, button, select usw. — hier mit ID-Gewicht zurücksetzen */
+#bf-bestand :where(h1,h2,h3,p,span,a,b,li,ul,div,section,header,nav,aside,label,summary,details,button,select,option,input){font-family:-apple-system,'SF Pro Text','SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:none}
+#bf-bestand h1,#bf-bestand h2{font-family:-apple-system,'SF Pro Display','SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif}
+#bf-bestand select.sort{height:44px;min-height:44px;line-height:1.2;padding-top:0;padding-bottom:0;box-shadow:none;font-size:15px}
+#bf-bestand .schalter input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:18px;height:18px;margin:0;border:0;background:none;box-shadow:none}
+#bf-bestand button{box-shadow:none;text-shadow:none;line-height:1.3}
+#bf-bestand .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+@media(max-width:560px){#bf-bestand .wrap{padding:0 14px}}
+#bf-bestand a:focus-visible,#bf-bestand button:focus-visible,#bf-bestand select:focus-visible,#bf-bestand input:focus-visible{outline:2.5px solid #fff;outline-offset:3px}
+#bf-bestand .hell a:focus-visible,#bf-bestand .hell button:focus-visible{outline-color:var(--bf-dunkel)}
+#bf-bestand img{max-width:100%}
+#bf-bestand [hidden]{display:none!important}
+
+/* Navigation (aus v7) */
+#bf-bestand nav.top{position:sticky;top:var(--kopfhoehe);z-index:30;height:52px;background:rgba(23,25,24,.72);
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#bf-bestand nav.top .wrap{height:52px;display:flex;align-items:center;gap:22px}
+#bf-bestand nav.top .marke{font-weight:650;letter-spacing:-.03em;font-size:17px;color:var(--ink);text-decoration:none}
+#bf-bestand nav.top .links{display:flex;gap:18px;flex:1;justify-content:center}
+#bf-bestand nav.top .links a{font-size:14px;color:var(--muted);text-decoration:none}
+#bf-bestand nav.top .links a:hover{color:var(--ink)}
+@media(max-width:560px){#bf-bestand nav.top .marke{display:none}#bf-bestand nav.top .links{justify-content:flex-start}}
+
+/* Pills (aus v7) */
+#bf-bestand .pill{display:inline-block;border-radius:var(--r-pill);padding:11px 22px;font-size:15px;font-weight:600;font-family:inherit;
+letter-spacing:-.01em;text-decoration:none;cursor:pointer;border:0;transition:background .15s ease,color .15s ease}
+#bf-bestand .pill.gross{padding:14px 28px;font-size:17px}
+#bf-bestand .pill.p1{background:#fff;color:var(--bf-dunkel)}
+#bf-bestand .pill.p1:hover{background:#E8E8ED}
+#bf-bestand .pill.p2{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65)}
+#bf-bestand .pill.p2:hover{background:rgba(255,255,255,.14)}
+#bf-bestand .hell .pill.p1{background:var(--bf-dunkel);color:#fff}
+#bf-bestand .hell .pill.p1:hover{background:#1E2625}
+#bf-bestand .hell .pill.p2{color:var(--bf-dunkel);border-color:var(--bf-dunkel)}
+#bf-bestand .hell .pill.p2:hover{background:var(--bf-dunkel);color:#fff}
+
+/* Typo (aus v7) */
+#bf-bestand .eyebrow{font-size:19px;font-weight:600;letter-spacing:.011em;color:var(--muted)}
+#bf-bestand .hell .eyebrow{color:var(--grau)}
+#bf-bestand h1{font-size:clamp(44px,7vw,84px);font-weight:650;letter-spacing:-.045em;line-height:.95;margin:14px 0 22px;color:#fff}
+#bf-bestand h2.kt{font-size:clamp(40px,6vw,72px);font-weight:650;letter-spacing:-.045em;line-height:.98;margin:12px 0 18px;color:var(--ink)}
+#bf-bestand .hell h2.kt{color:var(--hell-ink)}
+#bf-bestand .lead{font-size:clamp(20px,2.4vw,25px);font-weight:600;letter-spacing:.006em;line-height:1.28;max-width:30em;color:var(--ink)}
+#bf-bestand .hell .lead{color:var(--hell-ink)}
+#bf-bestand p.mut{font-size:17px;color:var(--muted);max-width:64ch;margin-top:14px}
+#bf-bestand .hell p.mut{color:var(--hell-muted)}
+#bf-bestand .hinweis{font-size:15px;color:var(--muted);max-width:70ch}
+#bf-bestand .hell .hinweis{color:var(--hell-muted)}
+#bf-bestand section{padding:96px 0;scroll-margin-top:calc(var(--kopfhoehe) + 64px)}
+@media(max-width:560px){#bf-bestand section{padding:76px 0}}
+#bf-bestand section.hell{background:var(--hell);color:var(--hell-ink)}
+#bf-bestand .hinweis a,#bf-bestand p.mut a{color:var(--ink);text-underline-offset:3px}
+#bf-bestand .hell .hinweis a{color:var(--hell-ink)}
+
+/* Hero C: reine Textfläche */
+#bf-bestand .hero{background:var(--grund)}
+#bf-bestand .hero .inhalt{padding:110px 0 64px;max-width:700px}
+#bf-bestand .hero p.klein{color:#c7c7cc;margin-top:18px;max-width:60ch}
+@media(max-width:900px){#bf-bestand .hero .inhalt{padding:72px 0 44px}}
+
+/* Bestand: Werkzeugzeile */
+#bf-bestand #bestand{padding:0 0 96px}
+#bf-bestand .werkzeug{position:sticky;top:calc(var(--kopfhoehe) + 52px);z-index:20;background:rgba(23,25,24,.86);
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#bf-bestand .werkzeug .wrap{display:flex;align-items:center;gap:14px;min-height:64px;padding-top:10px;padding-bottom:10px}
+#bf-bestand .typen{display:flex;gap:8px;flex:1;overflow-x:auto;scrollbar-width:none;padding:3px}
+#bf-bestand .typen::-webkit-scrollbar{display:none}
+#bf-bestand .chip.filterknopf{display:none}
+#bf-bestand .sort{appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A9A9AE' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;
+color:var(--ink);border:1.5px solid var(--kontur);border-radius:var(--r-field);font:inherit;font-size:15px;padding:9px 38px 9px 14px;cursor:pointer}
+#bf-bestand .sort option{background:var(--grund);color:var(--ink)}
+@media(max-width:999px){
+  #bf-bestand .werkzeug .wrap{flex-wrap:wrap;gap:10px}
+  #bf-bestand .typen{flex:1 1 100%;order:1}
+  #bf-bestand .chip.filterknopf{display:inline-flex;order:2}
+  #bf-bestand .sort{order:3;margin-left:auto}
+}
+
+/* Auswahlchip dunkel (NEU, Übersetzung Referenz 4) */
+#bf-bestand .chip{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;background:transparent;color:var(--ink);
+border:1.5px solid var(--kontur);border-radius:var(--r-control);padding:8px 14px;font:inherit;font-size:15px;font-weight:500;letter-spacing:-.01em;cursor:pointer;
+transition:background .15s ease,color .15s ease,border-color .15s ease}
+#bf-bestand .chip:hover{border-color:rgba(245,245,247,.7)}
+#bf-bestand .chip[aria-pressed="true"]{background:#fff;color:var(--bf-dunkel);border-color:#fff}
+#bf-bestand .chip .z{font-size:13px;color:var(--muted);font-weight:500}
+#bf-bestand .chip[aria-pressed="true"] .z{color:#5d6766}
+#bf-bestand .chip.ab{border-style:dashed}
+@media(prefers-reduced-motion:reduce){#bf-bestand .chip,#bf-bestand .pill{transition:none}}
+
+/* Layout Seitenleiste + Raster */
+#bf-bestand .bestand-raster{display:grid;grid-template-columns:268px minmax(0,1fr);gap:40px;padding-top:34px}
+@media(max-width:999px){#bf-bestand .bestand-raster{grid-template-columns:1fr;padding-top:24px}}
+
+/* Filterbereich (NEU) */
+#bf-bestand .filter{position:sticky;top:calc(var(--kopfhoehe) + 52px + 64px + 18px);align-self:start;max-height:calc(100vh - var(--kopfhoehe) - 150px);overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--bf-dunkel) transparent}
+#bf-bestand .filter-kopf,#bf-bestand .filter-fuss{display:none}
+#bf-bestand .filter,#bf-bestand #bfAnzahl{scroll-margin-top:calc(var(--kopfhoehe) + 180px)}
+#bf-bestand .fg{border-bottom:1px solid var(--line)}
+#bf-bestand .fg summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:15px 0;font-size:16px;font-weight:650;letter-spacing:-.02em}
+#bf-bestand .fg summary::-webkit-details-marker{display:none}
+#bf-bestand .fg summary::after{content:"+";font-weight:400;font-size:20px;color:var(--muted);transition:transform .2s ease}
+#bf-bestand .fg[open] summary::after{transform:rotate(45deg)}
+#bf-bestand .fg summary .aktiv{font-size:13px;font-weight:500;color:var(--muted);margin-left:auto;margin-right:12px}
+#bf-bestand .fg .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 18px}
+#bf-bestand .fg .chip{font-size:14px;padding:7px 12px}
+#bf-bestand .fhinweis{font-size:14px;color:var(--muted);padding:16px 0;border-bottom:1px solid var(--line);line-height:1.45}
+#bf-bestand .schalter{display:flex;gap:12px;align-items:center;padding:16px 0;font-size:15px;color:var(--kartentext);cursor:pointer;border-bottom:1px solid var(--line)}
+#bf-bestand .schalter input{width:18px;height:18px;accent-color:#fff;flex:none}
+@media(prefers-reduced-motion:reduce){#bf-bestand .fg summary::after{transition:none}}
+@media(max-width:999px){
+  #bf-bestand .filter{display:none;position:static;max-height:none;overflow:visible;padding:0 0 8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  #bf-bestand .filter.offen{display:block}
+  #bf-bestand .filter-kopf{display:flex;justify-content:space-between;align-items:center;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+  #bf-bestand .filter-kopf b{font-size:20px;font-weight:650;letter-spacing:-.03em}
+  #bf-bestand .filter-fuss{display:flex;gap:10px;align-items:center;padding:18px 0 10px}
+  #bf-bestand .filter-fuss .p1{flex:1;text-align:center}
+  #bf-bestand .rund{width:44px;height:44px;border-radius:var(--r-pill);border:1.5px solid rgba(255,255,255,.5);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+}
+
+
+/* Ergebniszeile */
+#bf-bestand .ergebnis{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:40px}
+#bf-bestand .ergebnis .anzahl{font-size:17px;font-weight:650;letter-spacing:-.02em;margin-right:6px}
+#bf-bestand .ergebnis .chip{font-size:14px;padding:6px 11px;background:var(--bf-dunkel);border-color:var(--bf-dunkel)}
+#bf-bestand .ergebnis .chip:hover{border-color:var(--kontur)}
+#bf-bestand .textknopf{background:none;border:0;color:var(--ink);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 4px}
+
+/* Instrumentkarte (NEU, Erweiterung der Fotokarte kompakt) */
+#bf-bestand ul.raster{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}
+@media(max-width:1180px) and (min-width:1000px){#bf-bestand ul.raster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:999px){#bf-bestand ul.raster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#bf-bestand ul.raster{grid-template-columns:1fr;gap:16px}}
+#bf-bestand .ik{background:var(--bf-dunkel);border-radius:var(--r-card);overflow:hidden}
+#bf-bestand .ik[hidden]{display:none}
+#bf-bestand .ik a{display:block;color:inherit;text-decoration:none;height:100%}
+#bf-bestand .ik img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:#2a2a2a;height:auto}
+#bf-bestand .ik-text{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 18px 17px}
+#bf-bestand .ik-name{font-size:16px;font-weight:650;letter-spacing:-.02em;color:#fff;grid-column:1}
+#bf-bestand .ik-unter{font-size:14px;color:var(--kartentext);grid-column:1;line-height:1.4}
+#bf-bestand .ik-preis{grid-column:2;grid-row:1;font-size:16px;font-weight:650;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+#bf-bestand .ik.res .ik-preis{color:var(--muted);font-weight:600}
+#bf-bestand .ik.verk img{filter:grayscale(.55) brightness(.8)}
+#bf-bestand .ik a:hover .ik-name{text-decoration:underline;text-underline-offset:3px}
+#bf-bestand .mehr{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:40px}
+#bf-bestand .leer{margin-top:40px;max-width:560px}
+#bf-bestand .leer b{display:block;font-size:22px;font-weight:650;letter-spacing:-.03em;color:#fff}
+#bf-bestand .leer p{color:var(--muted);margin:8px 0 18px}
+
+/* Zufallsfund: Bildkarte 16:9 aus der Referenz, Unterschrift als Datenzeile */
+#bf-bestand section.dsoft{background:var(--dsoft)}
+#bf-bestand .zf-start{margin-top:28px}
+#bf-bestand .zf-buehne{margin-top:34px;max-width:760px}
+#bf-bestand .bildkarte{border-radius:var(--r-card);overflow:hidden;background:var(--bf-dunkel);transition:opacity .25s ease}
+#bf-bestand .bildkarte.wechsel{opacity:0}
+#bf-bestand .bildkarte img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:#2a2a2a}
+#bf-bestand .bildkarte .unterschrift{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:18px 22px 20px}
+#bf-bestand .zf-name{font-size:21px;font-weight:650;letter-spacing:-.03em;color:#fff}
+#bf-bestand .zf-unter{font-size:15px;color:var(--kartentext);grid-column:1}
+#bf-bestand .zf-preis{grid-column:2;grid-row:1;font-size:21px;font-weight:650;letter-spacing:-.03em;color:#fff;white-space:nowrap}
+#bf-bestand .zf-preis.res{color:var(--muted);font-size:17px}
+#bf-bestand .zf-aktionen{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+@media(prefers-reduced-motion:reduce){#bf-bestand .bildkarte{transition:none}}
+#bf-bestand footer{border-top:1px solid var(--line);padding:26px 0 60px}
+#bf-bestand footer .wrap{font-size:14px;color:var(--muted)}
+
+/* ---- Freitextsuche (NEU) ---- */
+#bf-bestand .suche{position:relative;margin-bottom:18px}
+#bf-bestand .suche input{width:100%;height:50px;min-height:50px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23A9A9AE' stroke-width='1.8'%3E%3Ccircle cx='7.5' cy='7.5' r='6'/%3E%3Cpath d='M12 12l5 5'/%3E%3C/svg%3E") no-repeat 16px center;
+  color:var(--ink);border:1.5px solid var(--kontur);border-radius:var(--r-field);padding:0 16px 0 44px;font-size:16px;line-height:1.2;box-shadow:none;outline-offset:2px;-webkit-appearance:none;appearance:none}
+#bf-bestand .suche input::placeholder{color:var(--muted);opacity:1}
+#bf-bestand .suche input:focus{border-color:rgba(245,245,247,.75)}
+
+/* ---- Ergebniszeile: Ansicht rechts ---- */
+#bf-bestand .ansicht{display:flex;gap:6px;margin-left:auto}
+#bf-bestand .ansicht .chip{font-size:14px;padding:6px 12px;background:transparent;border-color:var(--kontur)}
+#bf-bestand .ansicht .chip[aria-pressed="true"]{background:#fff;color:var(--bf-dunkel);border-color:#fff}
+
+/* ---- Kennzahlenzeile im Hero (NEU) ---- */
+#bf-bestand .kennz{display:flex;flex-wrap:wrap;gap:18px 44px;margin:34px 0 4px}
+#bf-bestand .kennz div{min-width:0;display:flex;flex-direction:column-reverse}
+#bf-bestand .kennz dd{font-size:clamp(24px,3vw,32px);font-weight:650;letter-spacing:-.035em;color:#fff;line-height:1.1;margin:0}
+#bf-bestand .kennz dt{font-size:14px;color:var(--muted);margin-top:6px}
+
+/* ---- Gewichtsregler mit Verteilung (NEU) ---- */
+#bf-bestand .kgbox{padding:2px 0 18px}
+#bf-bestand .kghist{display:flex;align-items:flex-end;gap:2px;height:44px;margin-bottom:6px}
+#bf-bestand .kghist i{flex:1;background:rgba(245,245,247,.16);border-radius:2px 2px 0 0;min-height:0}
+#bf-bestand .kghist i.an{background:rgba(245,245,247,.7)}
+#bf-bestand .kgrng{position:relative;height:28px}
+#bf-bestand .kgspur,#bf-bestand .kgfill{position:absolute;top:13px;height:2px;border-radius:2px}
+#bf-bestand .kgspur{left:0;right:0;background:var(--line)}
+#bf-bestand .kgfill{background:#fff}
+#bf-bestand .kgrng input[type=range]{position:absolute;left:0;top:0;width:100%;height:28px;margin:0;padding:0;background:transparent;border:0;box-shadow:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+#bf-bestand .kgrng input[type=range]::-webkit-slider-runnable-track{background:transparent;height:28px}
+#bf-bestand .kgrng input[type=range]::-moz-range-track{background:transparent;height:28px}
+#bf-bestand .kgrng input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:22px;height:22px;margin-top:3px;border-radius:50%;background:#fff;border:0;cursor:pointer;box-shadow:0 0 0 4px rgba(23,25,24,.6)}
+#bf-bestand .kgrng input[type=range]::-moz-range-thumb{pointer-events:auto;width:22px;height:22px;border-radius:50%;background:#fff;border:0;cursor:pointer}
+#bf-bestand .kgrng input[type=range]:focus-visible::-webkit-slider-thumb{outline:2.5px solid #fff;outline-offset:3px}
+#bf-bestand .kgout{font-size:15px;font-weight:600;color:var(--ink);margin-top:8px}
+#bf-bestand .kghinweis{font-size:13px;color:var(--muted);line-height:1.45;margin-top:8px;max-width:30ch}
+
+/* ---- Lange Facettenlisten ---- */
+#bf-bestand .gsuche{width:100%;height:40px;min-height:40px;margin:0 0 12px;background:transparent;color:var(--ink);border:1.5px solid var(--kontur);border-radius:var(--r-field);padding:0 12px;font-size:14px;box-shadow:none;-webkit-appearance:none;appearance:none}
+#bf-bestand .gsuche::placeholder{color:var(--muted);opacity:1}
+#bf-bestand .mehrknopf{display:block;margin:-6px 0 16px;padding:4px 0}
+
+/* ---- Listenansicht (NEU) ---- */
+#bf-bestand ul.raster.liste{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+#bf-bestand .liste .ik{background:transparent;border-radius:0;border-bottom:1px solid var(--line)}
+#bf-bestand .liste .ik a{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;padding:12px 0}
+#bf-bestand .liste .ik img{border-radius:var(--r-small)}
+#bf-bestand .liste .ik-text{padding:0}
+/* 1.2.0: Hinweis „Ähnliche Instrumente“, Spannen-Eingaben (Preis, Sattel) */
+#bf-bestand .aehnlich{background:var(--dsoft);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 20px;margin:0 0 20px;font-size:16px;color:var(--ink)}
+#bf-bestand .aehnlich b{display:block;margin-bottom:4px}
+#bf-bestand .aehnlich p{color:var(--kartentext);font-size:15px}
+#bf-bestand .aehnlich .wege{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#bf-bestand .spanne{display:flex;gap:10px;align-items:center;padding:2px 0 16px}
+#bf-bestand .spanne input{width:100%;height:40px;min-height:40px;background:transparent;color:var(--ink);border:1.5px solid var(--kontur);border-radius:var(--r-field);padding:0 12px;font-size:15px;box-shadow:none;-webkit-appearance:none;appearance:none}
+#bf-bestand .spanne input::placeholder{color:var(--muted);opacity:1}
+#bf-bestand .spanne span{color:var(--muted);font-size:14px;flex:none}
+@media(max-width:560px){#bf-bestand .liste .ik a{grid-template-columns:96px minmax(0,1fr);gap:14px}#bf-bestand .liste .ik-name,#bf-bestand .liste .ik-preis{font-size:15px}}
+/* ---- 1.3.0: kompakter Kopf mit Bild, Suche oben, Typen umbrechend, Schnellfilter, Leiste unten ---- */
+#bf-bestand .hero .inhalt{padding:64px 0 36px;max-width:640px}
+#bf-bestand .hero .hero-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+#bf-bestand .hero.mitbild .hero-raster{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;padding:40px 0}
+#bf-bestand .hero.mitbild .inhalt{padding:0}
+#bf-bestand .hero h1{font-size:clamp(40px,5.4vw,68px)}
+#bf-bestand .kennz{gap:6px 28px;margin:22px 0 0}
+#bf-bestand .kennz dd{font-size:18px;letter-spacing:-.02em}
+#bf-bestand .kennz dt{font-size:13px;margin-top:2px}
+#bf-bestand .heldbild{position:relative;display:block;border-radius:var(--r-card);overflow:hidden;aspect-ratio:3/2;background:var(--dsoft);color:#fff;text-decoration:none}
+#bf-bestand .heldbild img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+#bf-bestand .heldbild:hover img{transform:scale(1.02)}
+#bf-bestand .heldtext{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:40px 18px 14px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.66))}
+#bf-bestand .heldname{font-size:15px;font-weight:600;line-height:1.3}
+#bf-bestand .heldzum{font-size:14px;white-space:nowrap;opacity:.9}
+#bf-bestand .heldbild:focus-visible{outline:2.5px solid #fff;outline-offset:3px}
+#bf-bestand p.klein.unten{color:var(--muted);font-size:15px;margin:36px 0 0}
+#bf-bestand .werkzeug{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--grund)}
+#bf-bestand .werkzeug .wrap{flex-wrap:wrap}
+#bf-bestand .werkzeug .suche{flex:1 1 100%;order:0;margin:0}
+#bf-bestand .typen{flex-wrap:wrap;overflow:visible}
+#bf-bestand .schnell{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%;order:1}
+#bf-bestand .schnell:empty{display:none}
+#bf-bestand .schnell .chip{background:transparent}
+#bf-bestand .schnell .chip[aria-pressed="true"]{background:var(--ink);color:var(--grund);border-color:var(--ink)}
+#bf-bestand .filter{top:calc(var(--kopfhoehe) + 76px)}
+#bf-bestand .leiste{display:none}
+@media(max-width:1000px){#bf-bestand .hero.mitbild .hero-raster{grid-template-columns:minmax(0,1fr);gap:22px;padding:0 0 8px}
+  #bf-bestand .hero.mitbild .heldbild{order:-1;margin:0 -22px;border-radius:0;aspect-ratio:auto;height:min(38vh,320px)}
+  #bf-bestand .hero.mitbild .inhalt{padding:0 0 8px}}
+@media(max-width:560px){#bf-bestand .hero.mitbild .heldbild{margin:0 -14px}}
+@media(max-width:999px){
+  #bf-bestand .typen{order:1}
+  #bf-bestand .schnell{order:2}
+  #bf-bestand.js-leiste .werkzeug .chip.filterknopf,#bf-bestand.js-leiste .werkzeug .sort{display:none}
+  #bf-bestand.js-leiste .leiste:not([hidden]){display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(23,25,24,.92);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-top:1px solid var(--line)}
+  #bf-bestand .leiste .pill{flex:1;justify-content:center;min-height:48px;display:inline-flex;align-items:center;gap:8px}
+  #bf-bestand .leiste .z{font-size:13px;font-weight:700;background:var(--grund);color:var(--ink);border-radius:999px;padding:1px 8px}
+  #bf-bestand .leiste .z:empty{display:none}
+  #bf-bestand .leiste-sort{position:relative;overflow:hidden}
+  #bf-bestand .leiste-sort select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+  #bf-bestand.js-leiste #bestand{padding-bottom:96px}
+}
+</style>
+
+<header class="hero mitbild"><div class="wrap"><div class="hero-raster"><div class="inhalt">
+  <span class="eyebrow">Bigfoot inventory</span>
+  <h1>All instruments.</h1>
+  <p class="lead">Every guitar and bass here has been measured, optimised on the PLEK station and documented in its own photo series.</p>
+  <dl class="kennz">
+    <div><dt>Instruments</dt><dd id="bfK1">32</dd></div>
+    <div><dt>Price range</dt><dd id="bfK2">€1,237 to €6,695</dd></div>
+    <div><dt>Weight, weighed by us</dt><dd id="bfK3">3.07 to 4.26 kg</dd></div>
+  </dl>
+</div>
+  <a class="heldbild" id="bfHeld" href="/en/instrument/104/" data-bilder="[{&quot;u&quot;:&quot;bilder\/09.jpg&quot;,&quot;n&quot;:&quot;Fender Precision Bass 4&quot;,&quot;l&quot;:&quot;\/en\/instrument\/104\/&quot;},{&quot;u&quot;:&quot;bilder\/09.jpg&quot;,&quot;n&quot;:&quot;Fender Precision Bass 28&quot;,&quot;l&quot;:&quot;\/en\/instrument\/128\/&quot;},{&quot;u&quot;:&quot;bilder\/26.jpg&quot;,&quot;n&quot;:&quot;Gibson Les Paul Standard 1&quot;,&quot;l&quot;:&quot;\/en\/instrument\/101\/&quot;},{&quot;u&quot;:&quot;bilder\/10.jpg&quot;,&quot;n&quot;:&quot;Larrivée OM-03 32&quot;,&quot;l&quot;:&quot;\/en\/instrument\/132\/&quot;},{&quot;u&quot;:&quot;bilder\/11.jpg&quot;,&quot;n&quot;:&quot;Fender Telecaster 10&quot;,&quot;l&quot;:&quot;\/en\/instrument\/110\/&quot;},{&quot;u&quot;:&quot;bilder\/29.jpg&quot;,&quot;n&quot;:&quot;Fender Telecaster 34&quot;,&quot;l&quot;:&quot;\/en\/instrument\/134\/&quot;},{&quot;u&quot;:&quot;bilder\/24.jpg&quot;,&quot;n&quot;:&quot;Warwick Alien 33&quot;,&quot;l&quot;:&quot;\/en\/instrument\/133\/&quot;},{&quot;u&quot;:&quot;bilder\/18.jpg&quot;,&quot;n&quot;:&quot;Music Man StingRay 5&quot;,&quot;l&quot;:&quot;\/en\/instrument\/105\/&quot;},{&quot;u&quot;:&quot;bilder\/09.jpg&quot;,&quot;n&quot;:&quot;Fender Precision Bass 16&quot;,&quot;l&quot;:&quot;\/en\/instrument\/116\/&quot;},{&quot;u&quot;:&quot;bilder\/11.jpg&quot;,&quot;n&quot;:&quot;Gibson Les Paul Standard 25&quot;,&quot;l&quot;:&quot;\/en\/instrument\/125\/&quot;},{&quot;u&quot;:&quot;bilder\/18.jpg&quot;,&quot;n&quot;:&quot;Music Man StingRay 29&quot;,&quot;l&quot;:&quot;\/en\/instrument\/129\/&quot;},{&quot;u&quot;:&quot;bilder\/10.jpg&quot;,&quot;n&quot;:&quot;Larrivée OM-03 20&quot;,&quot;l&quot;:&quot;\/en\/instrument\/120\/&quot;}]">
+    <img id="bfHeldBild" src="bilder/09.jpg" alt="" width="1200" height="800" fetchpriority="high">
+    <span class="heldtext"><span class="heldname" id="bfHeldName">Fender Precision Bass 4</span><span class="heldzum">View →</span></span>
+  </a>
+</div></div></header>
+
+<section id="bestand" aria-label="Inventory">
+  <div class="werkzeug"><div class="wrap">
+    <div class="suche" role="search"><label for="bfSuche" style="position:absolute;left:-9999px">Search the inventory</label><input type="search" id="bfSuche" placeholder="Search, e.g. Strat 1962 or koa" autocomplete="off" enterkeyhint="search" maxlength="80"></div>
+    <div class="typen" role="group" aria-label="Instrument type" id="bfTypen"></div>
+    <div class="schnell" role="group" aria-label="Quick filters" id="bfSchnell"></div>
+    <button class="chip filterknopf" type="button" id="bfFilterAuf" aria-controls="bfFilter" aria-expanded="false">Filters<span class="z" id="bfFilterZahl"></span></button>
+    <label for="bfSort" style="position:absolute;left:-9999px">Sort order</label>
+    <select class="sort" id="bfSort">
+      <option value="mix">Mixed</option>
+      <option value="neu">Newest first</option>
+      <option value="preis-auf">Price, low to high</option>
+      <option value="preis-ab">Price, high to low</option>
+      <option value="jahr-alt">Year, oldest first</option>
+      <option value="jahr-neu">Year, newest first</option>
+      <option value="gewicht">Weight, lightest first</option>
+      <option value="zufall">Discover at random</option>
+    </select>
+  </div></div>
+  <div class="wrap"><div class="bestand-raster">
+    <aside class="filter" id="bfFilter" aria-label="Filters">
+      <div class="filter-kopf"><b>Filters</b><button class="rund" type="button" id="bfFilterZu" aria-label="Close filters">✕</button></div>
+      <div class="filter-innen" id="bfFacetten"></div>
+      <div class="filter-fuss"><button class="textknopf" type="button" data-reset>Reset</button><button class="pill p1" type="button" id="bfFilterFertig">Show instruments</button></div>
+    </aside>
+    <div>
+      <div class="ergebnis"><span class="anzahl" id="bfAnzahl" aria-live="polite">32 instruments</span><span id="bfAktiv" style="display:contents"></span>
+        <span class="ansicht" role="group" aria-label="View"><button class="chip" type="button" data-ansicht="raster" aria-pressed="true">Grid</button><button class="chip" type="button" data-ansicht="liste" aria-pressed="false">List</button></span></div>
+      <div class="aehnlich" id="bfAehnlich" hidden aria-live="polite"></div>
+      <ul class="raster" id="bfRaster">
+<li class="ik" data-id="101" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="bis-1500" data-jahr="vor-1970" data-gewicht="3-3.5" data-korpus="Singlecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="gibson les paul standard 1 1969 · 3,07 kg gibson usa singlecut sss e-gitarren gibson les paul standard 1" data-p="1237" data-j="1969" data-kg="3.07" data-sb="41.6" data-neu="1"><a href="/en/instrument/101/">
+<img src="bilder/26.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson Les Paul Standard 1</span><span class="ik-unter">1969 · 3.07 kg</span><span class="ik-preis">€1,237</span></div></a></li>
+<li class="ik" data-id="102" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="1500-3000" data-jahr="1970" data-gewicht="3-3.5" data-korpus="Semi-Hollow" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="gibson es-335 2 1976 · 3,24 kg gibson japan semi-hollow hh e-gitarren gibson es-335 2" data-p="1574" data-j="1976" data-kg="3.24" data-sb="42.2" data-neu="2"><a href="/en/instrument/102/">
+<img src="bilder/27.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson ES-335 2</span><span class="ik-unter">1976 · 3.24 kg</span><span class="ik-preis">€1,574</span></div></a></li>
+<li class="ik" data-id="103" data-typ="e-gitarre" data-marke="Nik Huber" data-status="verfuegbar" data-preis="1500-3000" data-jahr="1980" data-gewicht="3-3.5" data-korpus="Doublecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Neuwertig" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="nik huber dolphin 3 1983 · 3,41 kg nik huber usa doublecut sss e-gitarren nik huber dolphin 3" data-p="1911" data-j="1983" data-kg="3.41" data-sb="42.8" data-neu="3"><a href="/en/instrument/103/">
+<img src="bilder/28.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Nik Huber Dolphin 3</span><span class="ik-unter">1983 · 3.41 kg</span><span class="ik-preis">€1,911</span></div></a></li>
+<li class="ik" data-id="104" data-typ="e-bass" data-marke="Fender" data-status="verfuegbar" data-preis="1500-3000" data-jahr="1990" data-gewicht="3.5-4" data-korpus="P-Bass" data-saiten="4" data-hand="rechts" data-herkunft="Japan" data-zustand="Sehr gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender precision bass 4 1990 · 3,58 kg fender japan p-bass hh e-bässe fender precision bass 4" data-p="2248" data-j="1990" data-kg="3.58" data-sb="43.4" data-neu="4"><a href="/en/instrument/104/">
+<img src="bilder/09.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Precision Bass 4</span><span class="ik-unter">1990 · 3.58 kg</span><span class="ik-preis">€2,248</span></div></a></li>
+<li class="ik" data-id="105" data-typ="e-bass" data-marke="Music Man" data-status="verfuegbar" data-preis="1500-3000" data-jahr="1990" data-gewicht="3.5-4" data-korpus="Singlecut" data-saiten="4" data-hand="rechts" data-herkunft="USA" data-zustand="Gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="music man stingray 5 1997 · 3,75 kg music man usa singlecut sss e-bässe music man stingray 5" data-p="2585" data-j="1997" data-kg="3.75" data-sb="0" data-neu="5"><a href="/en/instrument/105/">
+<img src="bilder/18.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Music Man StingRay 5</span><span class="ik-unter">1997 · 3.75 kg</span><span class="ik-preis">€2,585</span></div></a></li>
+<li class="ik res" data-id="106" data-typ="akustikgitarre" data-marke="Martin" data-status="reserviert" data-preis="1500-3000" data-jahr="2000" data-gewicht="3.5-4" data-korpus="Dreadnought" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Neuwertig" data-sammlung="" data-cutaway="Ohne Cutaway" data-decke="Sitka Spruce" data-bodenzargen="Mahogany" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="martin d-28 6 2004 · 3,92 kg martin japan dreadnought sitka spruce mahogany akustikgitarren martin d-28 6" data-p="2922" data-j="2004" data-kg="3.92" data-sb="41" data-neu="6"><a href="/en/instrument/106/">
+<img src="bilder/24.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Martin D-28 6</span><span class="ik-unter">2004 · 3.92 kg</span><span class="ik-preis">Reserved</span></div></a></li>
+<li class="ik" data-id="107" data-typ="akustikgitarre" data-marke="Taylor" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2010" data-gewicht="" data-korpus="Grand Auditorium" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="" data-cutaway="Mit Cutaway" data-decke="Sitka Spruce" data-bodenzargen="East Indian Rosewood" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="taylor 814ce 7 2011 taylor usa grand auditorium sitka spruce east indian rosewood akustikgitarren taylor 814ce 7" data-p="3259" data-j="2011" data-kg="0" data-sb="41.6" data-neu="7"><a href="/en/instrument/107/">
+<img src="bilder/13.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Taylor 814ce 7</span><span class="ik-unter">2011</span><span class="ik-preis">€3,259</span></div></a></li>
+<li class="ik" data-id="108" data-typ="akustikgitarre" data-marke="Larrivée" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2010" data-gewicht="ueber-4" data-korpus="OM" data-saiten="6" data-hand="links" data-herkunft="Japan" data-zustand="Gut" data-sammlung="" data-cutaway="Ohne Cutaway" data-decke="Sitka Spruce" data-bodenzargen="Mahogany" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="larrivée om-03 8 2018 · 4,26 kg larrivée japan om sitka spruce mahogany akustikgitarren larrivée om-03 8" data-p="3596" data-j="2018" data-kg="4.26" data-sb="42.2" data-neu="8"><a href="/en/instrument/108/">
+<img src="bilder/10.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Larrivée OM-03 8</span><span class="ik-unter">2018 · 4.26 kg</span><span class="ik-preis">€3,596</span></div></a></li>
+<li class="ik" data-id="110" data-typ="e-gitarre" data-marke="Fender" data-status="verfuegbar" data-preis="3000-5000" data-jahr="1970" data-gewicht="3-3.5" data-korpus="Tele" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Sehr gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender telecaster 10 1972 · 3,07 kg fender japan tele hh e-gitarren fender telecaster 10" data-p="4270" data-j="1972" data-kg="3.07" data-sb="0" data-neu="9"><a href="/en/instrument/110/">
+<img src="bilder/11.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Telecaster 10</span><span class="ik-unter">1972 · 3.07 kg</span><span class="ik-preis">€4,270</span></div></a></li>
+<li class="ik" data-id="111" data-typ="e-gitarre" data-marke="PRS" data-status="verfuegbar" data-preis="3000-5000" data-jahr="1970" data-gewicht="3-3.5" data-korpus="Doublecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="prs custom 24 11 1979 · 3,24 kg prs usa doublecut sss e-gitarren prs custom 24 11" data-p="4607" data-j="1979" data-kg="3.24" data-sb="44" data-neu="10"><a href="/en/instrument/111/">
+<img src="bilder/15.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">PRS Custom 24 11</span><span class="ik-unter">1979 · 3.24 kg</span><span class="ik-preis">€4,607</span></div></a></li>
+<li class="ik res" data-id="112" data-typ="e-gitarre" data-marke="Fender" data-status="reserviert" data-preis="3000-5000" data-jahr="1980" data-gewicht="3-3.5" data-korpus="Strat" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Neuwertig" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender stratocaster 12 1986 · 3,41 kg fender japan strat hh e-gitarren fender stratocaster 12" data-p="4944" data-j="1986" data-kg="3.41" data-sb="41" data-neu="11"><a href="/en/instrument/112/">
+<img src="bilder/19.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Stratocaster 12</span><span class="ik-unter">1986 · 3.41 kg</span><span class="ik-preis">Reserved</span></div></a></li>
+<li class="ik" data-id="113" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="1990" data-gewicht="3.5-4" data-korpus="Singlecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="gibson les paul standard 13 1993 · 3,58 kg gibson usa singlecut sss e-gitarren gibson les paul standard 13" data-p="5281" data-j="1993" data-kg="3.58" data-sb="41.6" data-neu="12"><a href="/en/instrument/113/">
+<img src="bilder/20.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson Les Paul Standard 13</span><span class="ik-unter">1993 · 3.58 kg</span><span class="ik-preis">€5,281</span></div></a></li>
+<li class="ik" data-id="114" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2000" data-gewicht="" data-korpus="Semi-Hollow" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="gibson es-335 14 2000 gibson japan semi-hollow hh e-gitarren gibson es-335 14" data-p="5618" data-j="2000" data-kg="0" data-sb="42.2" data-neu="13"><a href="/en/instrument/114/">
+<img src="bilder/21.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson ES-335 14</span><span class="ik-unter">2000</span><span class="ik-preis">€5,618</span></div></a></li>
+<li class="ik" data-id="115" data-typ="e-gitarre" data-marke="Nik Huber" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2000" data-gewicht="3.5-4" data-korpus="Doublecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Neuwertig" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="nik huber dolphin 15 2007 · 3,92 kg nik huber usa doublecut sss e-gitarren nik huber dolphin 15" data-p="5955" data-j="2007" data-kg="3.92" data-sb="0" data-neu="14"><a href="/en/instrument/115/">
+<img src="bilder/25.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Nik Huber Dolphin 15</span><span class="ik-unter">2007 · 3.92 kg</span><span class="ik-preis">€5,955</span></div></a></li>
+<li class="ik" data-id="116" data-typ="e-bass" data-marke="Fender" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2010" data-gewicht="ueber-4" data-korpus="P-Bass" data-saiten="4" data-hand="links" data-herkunft="Japan" data-zustand="Sehr gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender precision bass 16 2014 · 4,09 kg fender japan p-bass hh e-bässe fender precision bass 16" data-p="6292" data-j="2014" data-kg="4.09" data-sb="43.4" data-neu="15"><a href="/en/instrument/116/">
+<img src="bilder/09.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Precision Bass 16</span><span class="ik-unter">2014 · 4.09 kg</span><span class="ik-preis">€6,292</span></div></a></li>
+<li class="ik" data-id="117" data-typ="e-bass" data-marke="Music Man" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2020" data-gewicht="ueber-4" data-korpus="Singlecut" data-saiten="4" data-hand="rechts" data-herkunft="USA" data-zustand="Gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="music man stingray 17 2021 · 4,26 kg music man usa singlecut sss e-bässe music man stingray 17" data-p="6629" data-j="2021" data-kg="4.26" data-sb="44" data-neu="16"><a href="/en/instrument/117/">
+<img src="bilder/18.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Music Man StingRay 17</span><span class="ik-unter">2021 · 4.26 kg</span><span class="ik-preis">€6,629</span></div></a></li>
+<li class="ik" data-id="119" data-typ="akustikgitarre" data-marke="Taylor" data-status="verfuegbar" data-preis="bis-1500" data-jahr="1970" data-gewicht="3-3.5" data-korpus="Grand Auditorium" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="" data-cutaway="Mit Cutaway" data-decke="Sitka Spruce" data-bodenzargen="East Indian Rosewood" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="taylor 814ce 19 1975 · 3,07 kg taylor usa grand auditorium sitka spruce east indian rosewood akustikgitarren taylor 814ce 19" data-p="1303" data-j="1975" data-kg="3.07" data-sb="41.6" data-neu="17"><a href="/en/instrument/119/">
+<img src="bilder/13.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Taylor 814ce 19</span><span class="ik-unter">1975 · 3.07 kg</span><span class="ik-preis">€1,303</span></div></a></li>
+<li class="ik" data-id="120" data-typ="akustikgitarre" data-marke="Larrivée" data-status="verfuegbar" data-preis="1500-3000" data-jahr="1980" data-gewicht="3-3.5" data-korpus="OM" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Gut" data-sammlung="" data-cutaway="Ohne Cutaway" data-decke="Sitka Spruce" data-bodenzargen="Mahogany" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="larrivée om-03 20 1982 · 3,24 kg larrivée japan om sitka spruce mahogany akustikgitarren larrivée om-03 20" data-p="1640" data-j="1982" data-kg="3.24" data-sb="0" data-neu="18"><a href="/en/instrument/120/">
+<img src="bilder/10.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Larrivée OM-03 20</span><span class="ik-unter">1982 · 3.24 kg</span><span class="ik-preis">€1,640</span></div></a></li>
+<li class="ik" data-id="121" data-typ="akustikbass" data-marke="Warwick" data-status="verfuegbar" data-preis="1500-3000" data-jahr="1980" data-gewicht="" data-korpus="Jumbo" data-saiten="4" data-hand="rechts" data-herkunft="USA" data-zustand="Neuwertig" data-sammlung="" data-cutaway="Mit Cutaway" data-decke="Sitka Spruce" data-bodenzargen="East Indian Rosewood" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="warwick alien 21 1989 warwick usa jumbo sitka spruce east indian rosewood akustikbässe warwick alien 21" data-p="1977" data-j="1989" data-kg="0" data-sb="42.8" data-neu="19"><a href="/en/instrument/121/">
+<img src="bilder/24.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Warwick Alien 21</span><span class="ik-unter">1989</span><span class="ik-preis">€1,977</span></div></a></li>
+<li class="ik" data-id="122" data-typ="e-gitarre" data-marke="Fender" data-status="verfuegbar" data-preis="1500-3000" data-jahr="1990" data-gewicht="3.5-4" data-korpus="Tele" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Sehr gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender telecaster 22 1996 · 3,58 kg fender japan tele hh e-gitarren fender telecaster 22" data-p="2314" data-j="1996" data-kg="3.58" data-sb="43.4" data-neu="20"><a href="/en/instrument/122/">
+<img src="bilder/06.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Telecaster 22</span><span class="ik-unter">1996 · 3.58 kg</span><span class="ik-preis">€2,314</span></div></a></li>
+<li class="ik" data-id="123" data-typ="e-gitarre" data-marke="PRS" data-status="verfuegbar" data-preis="1500-3000" data-jahr="2000" data-gewicht="3.5-4" data-korpus="Doublecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="prs custom 24 23 2003 · 3,75 kg prs usa doublecut sss e-gitarren prs custom 24 23" data-p="2651" data-j="2003" data-kg="3.75" data-sb="44" data-neu="21"><a href="/en/instrument/123/">
+<img src="bilder/07.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">PRS Custom 24 23</span><span class="ik-unter">2003 · 3.75 kg</span><span class="ik-preis">€2,651</span></div></a></li>
+<li class="ik res" data-id="124" data-typ="e-gitarre" data-marke="Fender" data-status="reserviert" data-preis="1500-3000" data-jahr="2010" data-gewicht="3.5-4" data-korpus="Strat" data-saiten="6" data-hand="links" data-herkunft="Japan" data-zustand="Neuwertig" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender stratocaster 24 2010 · 3,92 kg fender japan strat hh e-gitarren fender stratocaster 24" data-p="2988" data-j="2010" data-kg="3.92" data-sb="41" data-neu="22"><a href="/en/instrument/124/">
+<img src="bilder/08.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Stratocaster 24</span><span class="ik-unter">2010 · 3.92 kg</span><span class="ik-preis">Reserved</span></div></a></li>
+<li class="ik" data-id="125" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2010" data-gewicht="ueber-4" data-korpus="Singlecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="gibson les paul standard 25 2017 · 4,09 kg gibson usa singlecut sss e-gitarren gibson les paul standard 25" data-p="3325" data-j="2017" data-kg="4.09" data-sb="0" data-neu="23"><a href="/en/instrument/125/">
+<img src="bilder/11.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson Les Paul Standard 25</span><span class="ik-unter">2017 · 4.09 kg</span><span class="ik-preis">€3,325</span></div></a></li>
+<li class="ik" data-id="126" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="3000-5000" data-jahr="vor-1970" data-gewicht="ueber-4" data-korpus="Semi-Hollow" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="gibson es-335 26 1964 · 4,26 kg gibson japan semi-hollow hh e-gitarren gibson es-335 26" data-p="3662" data-j="1964" data-kg="4.26" data-sb="42.2" data-neu="24"><a href="/en/instrument/126/">
+<img src="bilder/15.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson ES-335 26</span><span class="ik-unter">1964 · 4.26 kg</span><span class="ik-preis">€3,662</span></div></a></li>
+<li class="ik" data-id="128" data-typ="e-bass" data-marke="Fender" data-status="verfuegbar" data-preis="3000-5000" data-jahr="1970" data-gewicht="" data-korpus="P-Bass" data-saiten="4" data-hand="rechts" data-herkunft="Japan" data-zustand="Sehr gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender precision bass 28 1978 fender japan p-bass hh e-bässe fender precision bass 28" data-p="4336" data-j="1978" data-kg="0" data-sb="43.4" data-neu="25"><a href="/en/instrument/128/">
+<img src="bilder/09.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Precision Bass 28</span><span class="ik-unter">1978</span><span class="ik-preis">€4,336</span></div></a></li>
+<li class="ik" data-id="129" data-typ="e-bass" data-marke="Music Man" data-status="verfuegbar" data-preis="3000-5000" data-jahr="1980" data-gewicht="3-3.5" data-korpus="Singlecut" data-saiten="4" data-hand="rechts" data-herkunft="USA" data-zustand="Gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="music man stingray 29 1985 · 3,24 kg music man usa singlecut sss e-bässe music man stingray 29" data-p="4673" data-j="1985" data-kg="3.24" data-sb="44" data-neu="26"><a href="/en/instrument/129/">
+<img src="bilder/18.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Music Man StingRay 29</span><span class="ik-unter">1985 · 3.24 kg</span><span class="ik-preis">€4,673</span></div></a></li>
+<li class="ik res" data-id="130" data-typ="akustikgitarre" data-marke="Martin" data-status="reserviert" data-preis="ueber-5000" data-jahr="1990" data-gewicht="3-3.5" data-korpus="Dreadnought" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Neuwertig" data-sammlung="" data-cutaway="Ohne Cutaway" data-decke="Sitka Spruce" data-bodenzargen="Mahogany" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="martin d-28 30 1992 · 3,41 kg martin japan dreadnought sitka spruce mahogany akustikgitarren martin d-28 30" data-p="5010" data-j="1992" data-kg="3.41" data-sb="0" data-neu="27"><a href="/en/instrument/130/">
+<img src="bilder/24.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Martin D-28 30</span><span class="ik-unter">1992 · 3.41 kg</span><span class="ik-preis">Reserved</span></div></a></li>
+<li class="ik" data-id="131" data-typ="akustikgitarre" data-marke="Taylor" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="1990" data-gewicht="3.5-4" data-korpus="Grand Auditorium" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="" data-cutaway="Mit Cutaway" data-decke="Sitka Spruce" data-bodenzargen="East Indian Rosewood" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="taylor 814ce 31 1999 · 3,58 kg taylor usa grand auditorium sitka spruce east indian rosewood akustikgitarren taylor 814ce 31" data-p="5347" data-j="1999" data-kg="3.58" data-sb="41.6" data-neu="28"><a href="/en/instrument/131/">
+<img src="bilder/13.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Taylor 814ce 31</span><span class="ik-unter">1999 · 3.58 kg</span><span class="ik-preis">€5,347</span></div></a></li>
+<li class="ik" data-id="132" data-typ="akustikgitarre" data-marke="Larrivée" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2000" data-gewicht="3.5-4" data-korpus="OM" data-saiten="6" data-hand="links" data-herkunft="Japan" data-zustand="Gut" data-sammlung="" data-cutaway="Ohne Cutaway" data-decke="Sitka Spruce" data-bodenzargen="Mahogany" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="larrivée om-03 32 2006 · 3,75 kg larrivée japan om sitka spruce mahogany akustikgitarren larrivée om-03 32" data-p="5684" data-j="2006" data-kg="3.75" data-sb="42.2" data-neu="29"><a href="/en/instrument/132/">
+<img src="bilder/10.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Larrivée OM-03 32</span><span class="ik-unter">2006 · 3.75 kg</span><span class="ik-preis">€5,684</span></div></a></li>
+<li class="ik" data-id="133" data-typ="akustikbass" data-marke="Warwick" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2010" data-gewicht="3.5-4" data-korpus="Jumbo" data-saiten="4" data-hand="rechts" data-herkunft="USA" data-zustand="Neuwertig" data-sammlung="" data-cutaway="Mit Cutaway" data-decke="Sitka Spruce" data-bodenzargen="East Indian Rosewood" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="warwick alien 33 2013 · 3,92 kg warwick usa jumbo sitka spruce east indian rosewood akustikbässe warwick alien 33" data-p="6021" data-j="2013" data-kg="3.92" data-sb="42.8" data-neu="30"><a href="/en/instrument/133/">
+<img src="bilder/24.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Warwick Alien 33</span><span class="ik-unter">2013 · 3.92 kg</span><span class="ik-preis">€6,021</span></div></a></li>
+<li class="ik" data-id="134" data-typ="e-gitarre" data-marke="Fender" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2020" data-gewicht="ueber-4" data-korpus="Tele" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Sehr gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender telecaster 34 2020 · 4,09 kg fender japan tele hh e-gitarren fender telecaster 34" data-p="6358" data-j="2020" data-kg="4.09" data-sb="43.4" data-neu="31"><a href="/en/instrument/134/">
+<img src="bilder/29.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Telecaster 34</span><span class="ik-unter">2020 · 4.09 kg</span><span class="ik-preis">€6,358</span></div></a></li>
+<li class="ik" data-id="135" data-typ="e-gitarre" data-marke="PRS" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="vor-1970" data-gewicht="" data-korpus="Doublecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="prs custom 24 35 1967 prs usa doublecut sss e-gitarren prs custom 24 35" data-p="6695" data-j="1967" data-kg="0" data-sb="0" data-neu="32"><a href="/en/instrument/135/">
+<img src="bilder/04.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">PRS Custom 24 35</span><span class="ik-unter">1967</span><span class="ik-preis">€6,695</span></div></a></li>
+      </ul>
+      <div class="leer" id="bfLeer" hidden>
+        <b>Our inventory is empty right now.</b>
+        <p>Check back soon or have a look at the Sold Gallery.</p>
+        <a class="pill p2" href="/sold/">Go to the Sold Gallery</a>
+      </div>
+      <div class="mehr" id="bfMehr" hidden><span class="hinweis" id="bfMehrText"></span><button class="pill p2" type="button" id="bfMehrKnopf">Load more instruments</button></div>
+      <p class="klein unten">Collection from our showroom in Paderborn-Schloß Neuhaus or insured shipping.</p>
+    </div>
+  </div></div>
+  <div class="leiste" id="bfLeiste" hidden>
+    <button class="pill p1" type="button" id="bfLeisteFilter" aria-controls="bfFilter">Filters<span class="z" id="bfLeisteZahl"></span></button>
+    <label class="pill p2 leiste-sort"><span>Sort</span><select id="bfSort2" aria-label="Sort order">
+      <option value="mix">Mixed</option>
+      <option value="neu">Newest first</option>
+      <option value="preis-auf">Price, low to high</option>
+      <option value="preis-ab">Price, high to low</option>
+      <option value="jahr-alt">Year, oldest first</option>
+      <option value="jahr-neu">Year, newest first</option>
+      <option value="gewicht">Weight, lightest first</option>
+      <option value="zufall">Discover at random</option>
+    </select></label>
+  </div>
+</section>
+
+<section class="dsoft" id="zufall"><div class="wrap">
+  <span class="eyebrow">Random find</span>
+  <h2 class="kt">Let us surprise you.</h2>
+  <p class="lead">One click, one instrument. No filters, just any one from our inventory.</p>
+  <p class="mut">Often it’s exactly the guitar you would never have searched for.</p>
+  <div class="zf-start" id="bfZfStart"><button class="pill p1 gross" type="button" data-zufall>Show a random find</button></div>
+  <div class="zf-buehne" id="bfZf" hidden aria-live="polite">
+    <a class="bildkarte" id="bfZfKarte" href="#" style="display:block;color:inherit;text-decoration:none">
+      <img id="bfZfBild" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="640" height="360">
+      <div class="unterschrift"><span class="zf-name" id="bfZfName"></span><span class="zf-unter" id="bfZfUnter"></span><span class="zf-preis" id="bfZfPreis"></span></div>
+    </a>
+    <div class="zf-aktionen"><a class="pill p1" id="bfZfLink" href="#">View instrument</a><button class="pill p2" type="button" data-zufall>Another random find</button></div>
+  </div>
+</div></section>
+<script>(function(){
+  "use strict";
+  var root=document.getElementById('bf-bestand');
+  var raster=document.getElementById('bfRaster');
+  if(!root||!raster){return;}
+  var EN=root.getAttribute('data-sprache')==='en';
+  var karten=[].slice.call(raster.children);
+  var lies=function(n){try{return JSON.parse(root.getAttribute(n)||'{}');}catch(e){return {};}};
+  var SAMML=lies('data-sammlungen');
+  var TYP=lies('data-typen');
+  var FIXTYP=root.getAttribute('data-fixtyp')||'';
+  var FIXSAMML=root.getAttribute('data-fixsammlung')||'';
+  var T=EN?{
+    alle:'All',sammlungen:'Collections',marke:'Brand',preis:'Price',hand:'Orientation',jahr:'Year',form:'Body shape',pickups:'Pickups',hals:'Neck joint',
+    elektronik:'Electronics',cutaway:'Cutaway',decke:'Top',korpus:'Back & sides',bauweise:'Construction',preamp:'Pickup & preamp',saiten:'Strings',
+    herkunft:'Origin',zustand:'Condition',gewicht:'Weight',sattel:'Nut width',von:'from',bis:'to',
+    kgHinweis:'Weighed by us: with strings on, without strap, always on the same scale. Not a catalogue figure.',
+    gewaehlt:' selected',suchen:' search …',inListe:' search in the list',weniger:'Show fewer',alleN:function(n){return 'Show all '+n;},
+    typHinweis:'More filters such as pickups, top, back & sides or cutaway appear as soon as you choose an instrument type above.',
+    verfuegbar:'Available now only (no reserved or sold instruments)',verfChip:'available now',entfernen:' remove',zuruecksetzen:'Reset all',
+    instr:function(n){return n===1?'1 instrument':n+' instruments';},zeigen:function(n){return n===1?'Show 1 instrument':'Show '+n+' instruments';},
+    vonN:function(a,b){return a+' of '+b+' instruments';},
+    keine:function(s){return 'No exact matches for '+s+'. Similar instruments:';},keineKurz:'No exact matches. Similar instruments:',ohne:function(s){return 'Not taken into account here: '+s+'.';},keinHart:function(s){return 'Nothing in stock right now for: '+s+'.';},ohneKnopf:function(s){return 'Search without "'+s+'"';},
+    kopieren:'Copy link to this selection',kopiert:'Link copied',suche:'Search',schnellVerf:'Available now',schnellLinks:'Lefthand',schnellPreis:'Price',
+    eur:function(v){return '€'+Math.round(v).toLocaleString('en-GB');},zahl:function(v,d){return v.toFixed(d);}
+  }:{
+    alle:'Alle',sammlungen:'Sammlungen',marke:'Marke',preis:'Preis',hand:'Ausrichtung',jahr:'Baujahr',form:'Korpusform',pickups:'Pickups',hals:'Halsbefestigung',
+    elektronik:'Elektronik',cutaway:'Cutaway',decke:'Decke',korpus:'Boden & Zargen',bauweise:'Bauweise',preamp:'Tonabnehmer & Preamp',saiten:'Saiten',
+    herkunft:'Herkunft',zustand:'Zustand',gewicht:'Gewicht',sattel:'Sattelbreite',von:'von',bis:'bis',
+    kgHinweis:'Selbst gewogen: mit aufgezogenen Saiten, ohne Gurt, immer auf derselben Waage. Kein Katalogwert.',
+    gewaehlt:' gewählt',suchen:' suchen …',inListe:' in der Liste suchen',weniger:'Weniger anzeigen',alleN:function(n){return 'Alle '+n+' anzeigen';},
+    typHinweis:'Weitere Filter wie Pickups, Decke, Boden & Zargen oder Cutaway erscheinen, sobald Du oben einen Instrumententyp wählst.',
+    verfuegbar:'Nur sofort verfügbare (ohne reservierte und verkaufte)',verfChip:'sofort verfügbar',entfernen:' entfernen',zuruecksetzen:'Alle zurücksetzen',
+    instr:function(n){return n===1?'1 Instrument':n+' Instrumente';},zeigen:function(n){return n===1?'1 Instrument anzeigen':n+' Instrumente anzeigen';},
+    vonN:function(a,b){return a+' von '+b+' Instrumenten';},
+    keine:function(s){return 'Keine genauen Treffer für '+s+'. Ähnliche Instrumente:';},keineKurz:'Keine genauen Treffer. Ähnliche Instrumente:',ohne:function(s){return 'Dabei nicht berücksichtigt: '+s+'.';},keinHart:function(s){return 'Gerade nichts im Bestand für: '+s+'.';},ohneKnopf:function(s){return 'Ohne „'+s+'“ suchen';},
+    kopieren:'Link zu dieser Auswahl kopieren',kopiert:'Link kopiert',suche:'Suche',schnellVerf:'Sofort verfügbar',schnellLinks:'Lefthand',schnellPreis:'Preis',
+    eur:function(v){return Math.round(v).toLocaleString('de-DE')+' €';},zahl:function(v,d){return v.toFixed(d).replace('.',',');}
+  };
+  var L_EN={
+    hand:{links:'Lefthand',rechts:'Righthand'},
+    jahr:EN?{'vor-1970':'before 1970','1970':'1970s','1980':'1980s','1990':'1990s','2000':'2000s','2010':'2010s','2020':'2020 and later'}
+           :{'vor-1970':'vor 1970','1970':'1970er','1980':'1980er','1990':'1990er','2000':'2000er','2010':'2010er','2020':'ab 2020'},
+    cutaway:EN?{'Mit Cutaway':'With cutaway','Ohne Cutaway':'Without cutaway'}:null,
+    bauweise:EN?{'Vollmassiv':'All solid','Massive Decke':'Solid top','Laminiert':'Laminated'}:null,
+    tonabnehmer:EN?{'Ohne Tonabnehmer':'No pickup','Passiv':'Passive','Mit Preamp':'With preamp'}:null,
+    elektronik:EN?{'Passiv':'Passive','Aktiv':'Active'}:null,
+    zustand:EN?{'Neuwertig':'Like new','Sehr gut':'Very good','Gut':'Good','Gebrauchsspuren':'Signs of wear'}:null
+  };
+  var AKU=['akustikgitarre','akustikbass'],ELE=['e-gitarre','e-bass'],SAITIG=['e-gitarre','e-bass','akustikgitarre','akustikbass'];
+  /* Facetten: k = data-Attribut der Karte, u = Name in der Adresse (doku/filter-adressen.md). Reihenfolge = Anzeige.
+     Einträge mit s: Spannen (Preis, Sattel, Gewicht) – eigene Bausteine, an dieser Stelle eingehängt. */
+  var FAC=[
+    {k:'sammlung',u:'sammlung',t:T.sammlungen,labels:SAMML,ordnung:Object.keys(SAMML),mehrfachwert:true,offen:true},
+    {k:'marke',u:'marke',t:T.marke,offen:true,grenze:8},
+    {s:'preis'},
+    {k:'hand',u:'hand',t:T.hand,labels:L_EN.hand,ordnung:['rechts','links'],offen:true},
+    {s:'sattel'},
+    {k:'jahr',u:'jahr',t:T.jahr,labels:L_EN.jahr,ordnung:['vor-1970','1970','1980','1990','2000','2010','2020']},
+    {k:'korpus',u:'form',t:T.form,typen:SAITIG,offen:true},
+    {k:'pickups',u:'pickups',t:T.pickups,typen:ELE},
+    {k:'hals',u:'hals',t:T.hals,typen:ELE},
+    {k:'elektronik',u:'elektronik',t:T.elektronik,typen:ELE,labels:L_EN.elektronik,ordnung:['Passiv','Aktiv']},
+    {k:'cutaway',u:'cutaway',t:T.cutaway,typen:AKU,labels:L_EN.cutaway,ordnung:['Mit Cutaway','Ohne Cutaway'],offen:true},
+    {k:'decke',u:'decke',t:T.decke,typen:AKU,offen:true},
+    {k:'bodenzargen',u:'korpus',t:T.korpus,typen:AKU,offen:true},
+    {k:'bauweise',u:'bauweise',t:T.bauweise,typen:AKU,labels:L_EN.bauweise,ordnung:['Vollmassiv','Massive Decke','Laminiert']},
+    {k:'tonabnehmer',u:'preamp',t:T.preamp,typen:AKU,labels:L_EN.tonabnehmer,ordnung:['Ohne Tonabnehmer','Passiv','Mit Preamp']},
+    {s:'gewicht'},
+    {k:'saiten',u:'saiten',t:T.saiten,ordnung:['4','5','6','7','8','12']},
+    {k:'herkunft',u:'herkunft',t:T.herkunft},
+    {k:'zustand',u:'zustand',t:T.zustand,labels:L_EN.zustand,ordnung:['Neuwertig','Sehr gut','Gut','Gebrauchsspuren']}
+  ];
+  var FF=FAC.filter(function(x){return !x.s;});
+  /* Feste Reihenfolge der Adresse: wie bfs_filter_reihenfolge() im Plugin „Bigfoot Seiten“, Facetten davor eingereiht */
+  var REIHE=['typ','marke','preis','hand','sattel','verfuegbar','gewicht','form','herkunft','pickups','bruecke','buende','saiten','cutaway','decke','korpus','preamp',
+    'sammlung','jahr','hals','elektronik','bauweise','zustand','q','sort','ansicht','seite'];
+  var EIGENE=REIHE.concat(['ohne']);
+  function lbl(x,w){return x.labels&&x.labels[w]?x.labels[w]:w;}
+
+  var zustand={typ:FIXTYP?[FIXTYP]:[],f:{},fremd:{},q:'',verf:false,preis:{von:null,bis:null},sattel:{von:null,bis:null},kg:{von:null,bis:null}};
+  FF.forEach(function(x){zustand.f[x.k]=[];zustand.fremd[x.k]=[];});
+  function gilt(x){
+    if(x.k==='sammlung'&&FIXSAMML){return false;}
+    if(!x.typen){return true;}
+    return zustand.typ.length>0&&zustand.typ.every(function(t){return x.typen.indexOf(t)>-1;});
+  }
+  /* 1.2.7 (C): Sammlungen nur mit Namen in dieser Sprache – im Englischen nie ein Slug als Auswahl, auch nicht aus der Adresse */
+  function werte(karte,k){var v=karte.getAttribute('data-'+k)||'';return v===''?[]:(k==='sammlung'?v.split(' ').filter(function(w){return eigen(SAMML,w);}):[v]);}
+  function zahl(karte,a){return parseFloat(karte.getAttribute('data-'+a))||0;}
+  /* Gleiche Regel wie bfbe_slug()/bfs_slug() in PHP */
+  var SLUGTAB={'ä':'ae','ö':'oe','ü':'ue','ß':'ss','æ':'ae','œ':'oe','ø':'o','å':'a','&':'','á':'a','à':'a','â':'a','ã':'a','é':'e','è':'e','ê':'e','ë':'e',
+    'í':'i','ì':'i','î':'i','ï':'i','ó':'o','ò':'o','ô':'o','õ':'o','ú':'u','ù':'u','û':'u','ñ':'n','ç':'c','ý':'y','š':'s','ž':'z','č':'c','ř':'r','ł':'l'};
+  function slug(t){t=String(t||'').trim().toLowerCase();var o='';for(var i=0;i<t.length;i++){var c=t.charAt(i);o+=Object.prototype.hasOwnProperty.call(SLUGTAB,c)?SLUGTAB[c]:c;}
+    return o.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+  function eigen(o,k){return !!o&&Object.prototype.hasOwnProperty.call(o,k);}
+  function norm(t){t=String(t||'').toLowerCase().replace(/[’'`´]/g,'');try{t=t.normalize('NFD').replace(/[̀-ͯ]/g,'');}catch(e){}return t;}
+  karten.forEach(function(k){k._such=norm(k.getAttribute('data-such')||k.textContent);});
+  var suchWorte=[];
+
+  /* Spannen: Grenzen aus dem Bestand; null = offene Seite */
+  var SP={
+    preis:{a:'p',t:T.preis,schritt:1,dez:0},
+    sattel:{a:'sb',t:T.sattel,schritt:0.1,dez:1,einheit:'mm'},
+    kg:{a:'kg',t:T.gewicht,schritt:0.05,dez:2,einheit:'kg'}
+  };
+  Object.keys(SP).forEach(function(n){var v=karten.map(function(k){return zahl(k,SP[n].a);}).filter(function(x){return x>0;});
+    SP[n].lo=v.length?Math.min.apply(null,v):0;SP[n].hi=v.length?Math.max.apply(null,v):0;SP[n].da=v.length>1&&SP[n].hi>SP[n].lo;});
+  SP.kg.lo=Math.floor(SP.kg.lo*10)/10;SP.kg.hi=Math.ceil(SP.kg.hi*10)/10;
+  function spAktiv(n){return zustand[n].von!==null||zustand[n].bis!==null;}
+  function spPasst(karte,n){if(!spAktiv(n)){return true;}var g=zahl(karte,SP[n].a);if(!g){return false;} /* unbekannt ist nie 0 */
+    var r=zustand[n];return (r.von===null||g>=r.von-0.0001)&&(r.bis===null||g<=r.bis+0.0001);}
+  function spTxt(n){var r=zustand[n],f=function(v){return n==='preis'?T.eur(v):T.zahl(v,n==='kg'?2:1)+' '+SP[n].einheit;};
+    if(r.von!==null&&r.bis!==null){return f(r.von)+' '+T.bis+' '+f(r.bis);}return r.von!==null?T.von+' '+f(r.von):T.bis+' '+f(r.bis);}
+
+  /* Stufen der Lockerung, falls nichts passt (Felix 6.12.): 1 Preis, 2 Sattel/Gewicht, 3 übrige Filter, 4 Marke, 5 Suche, 6 Typ.
+     „sofort verfügbar“ und die Ausrichtung (Lefthand/Righthand) werden nie gelockert. */
+  function passt(karte,ausser,stufe){
+    stufe=stufe||0;
+    if(stufe<6&&zustand.typ.length&&zustand.typ.indexOf(karte.getAttribute('data-typ'))<0){return false;}
+    if(stufe<5){for(var w=0;w<suchWorte.length;w++){if(karte._such.indexOf(suchWorte[w])<0){return false;}}}
+    if(zustand.verf&&karte.getAttribute('data-status')!=='verfuegbar'){return false;}   /* 1.2.7: auch gerade verkaufte */
+    if(stufe<1&&ausser!=='preis'&&!spPasst(karte,'preis')){return false;}
+    if(stufe<2&&ausser!=='sattel'&&!spPasst(karte,'sattel')){return false;}
+    if(stufe<2&&ausser!=='kg'&&!spPasst(karte,'kg')){return false;}
+    for(var i=0;i<FF.length;i++){var x=FF[i],k=x.k;if(k===ausser||!gilt(x)){continue;}
+      if(k==='marke'?stufe>=4:(k==='hand'?false:stufe>=3)){continue;}
+      var gew=zustand.f[k];if(!gew.length&&!zustand.fremd[k].length){continue;}
+      var wk=werte(karte,k),treffer=false;for(var j=0;j<gew.length;j++){if(wk.indexOf(gew[j])>-1){treffer=true;break;}}if(!treffer){return false;}}
+    return true;
+  }
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls){e.className=cls;}if(txt!=null){e.textContent=txt;}return e;}
+  function chip(label,zahl_,an,fn){var b=el('button','chip');b.type='button';b.setAttribute('aria-pressed',an?'true':'false');b.appendChild(document.createTextNode(label));
+    if(zahl_!=null){b.appendChild(el('span','z',String(zahl_)));}b.addEventListener('click',fn);return b;}
+
+  /* Typzeile: ein Klick wählt genau diesen Typ, ein zweiter hebt ihn auf. Aus der Adresse dürfen es mehrere sein (typ=bass). */
+  function typZeile(){
+    var box=document.getElementById('bfTypen');box.innerHTML='';
+    if(FIXTYP){box.hidden=true;return;}
+    var zaehl={};karten.forEach(function(k){var t=k.getAttribute('data-typ');zaehl[t]=(zaehl[t]||0)+1;});
+    box.appendChild(chip(T.alle,null,!zustand.typ.length,function(){setzeTyp([]);}));
+    Object.keys(TYP).forEach(function(t){if(!zaehl[t]){return;}var an=zustand.typ.indexOf(t)>-1;
+      box.appendChild(chip(TYP[t],zaehl[t],an,function(){setzeTyp(an&&zustand.typ.length===1?[]:[t]);}));});
+  }
+  /* N2: die Ausrichtung ist eine harte Bedingung und bleibt beim Typwechsel stehen; nur ihr eigener Knopf entfernt sie */
+  function setzeTyp(t){zustand.typ=t;FF.forEach(function(x){if(!gilt(x)&&x.k!=='hand'){zustand.fremd[x.k]=[];}});
+    FF.forEach(function(x){if(x.k==='hand'){return;}if(!gilt(x)){zustand.f[x.k]=[];return;}zustand.f[x.k]=zustand.f[x.k].filter(function(w){return karten.some(function(k){return (!t.length||t.indexOf(k.getAttribute('data-typ'))>-1)&&werte(k,x.k).indexOf(w)>-1;});});});
+    neu();}
+
+  /* Spannen-Bausteine werden einmal gebaut und bei jedem Neuaufbau nur umgehängt (Fokus und Schieber bleiben erhalten) */
+  var BAU={};
+  function baueEingabe(n){
+    var cfg=SP[n],d=el('details','fg');d.setAttribute('data-k',n);d.open=true;
+    var s=el('summary');s.appendChild(document.createTextNode(cfg.t+(n==='preis'?' (€)':' ('+cfg.einheit+')')));d.appendChild(s);
+    var box=el('div','spanne');
+    var mk=function(seite){var x=document.createElement('input');x.type='number';x.inputMode=cfg.dez?'decimal':'numeric';x.step=String(cfg.schritt);
+      x.min=String(Math.floor(cfg.lo));x.max=String(Math.ceil(cfg.hi));x.placeholder=(seite==='von'?T.von:T.bis)+' '+(cfg.dez?T.zahl(seite==='von'?cfg.lo:cfg.hi,cfg.dez):Math.round(seite==='von'?cfg.lo:cfg.hi));
+      x.setAttribute('aria-label',cfg.t+' '+(seite==='von'?T.von:T.bis));return x;};
+    var a=mk('von'),b=mk('bis');box.appendChild(a);box.appendChild(el('span',null,'–'));box.appendChild(b);d.appendChild(box);
+    var lies_=function(x){var v=parseFloat(String(x.value).replace(',','.'));return isFinite(v)&&v>0&&v<=1000000?v:null;};
+    var setze=function(){var v=lies_(a),w=lies_(b);if(v!==null&&w!==null&&v>w){var h=v;v=w;w=h;}zustand[n]={von:v,bis:w};neu();};
+    a.addEventListener('change',setze);b.addEventListener('change',setze);
+    BAU[n]={box:d,mal:function(){var r=zustand[n];
+      if(document.activeElement!==a){a.value=r.von===null?'':String(r.von);}if(document.activeElement!==b){b.value=r.bis===null?'':String(r.bis);}}};
+  }
+  var kgVon,kgBis,kgFill,kgHist,kgOut,BINS=20;
+  function baueKg(){
+    var c=SP.kg,d=el('details','fg');d.setAttribute('data-k','kg');d.open=true;
+    var s=el('summary');s.appendChild(document.createTextNode(c.t));d.appendChild(s);
+    var b=el('div','kgbox');
+    kgHist=el('div','kghist');kgHist.setAttribute('aria-hidden','true');for(var i=0;i<BINS;i++){kgHist.appendChild(el('i'));}
+    var rng=el('div','kgrng');rng.appendChild(el('div','kgspur'));kgFill=el('div','kgfill');rng.appendChild(kgFill);
+    var mk=function(lab,v){var x=document.createElement('input');x.type='range';x.min=String(c.lo);x.max=String(c.hi);x.step='0.05';x.value=String(v);x.setAttribute('aria-label',lab);return x;};
+    kgVon=mk(c.t+' '+T.von,c.lo);kgBis=mk(c.t+' '+T.bis,c.hi);rng.appendChild(kgVon);rng.appendChild(kgBis);
+    kgOut=el('div','kgout');
+    b.appendChild(kgHist);b.appendChild(rng);b.appendChild(kgOut);b.appendChild(el('p','kghinweis',T.kgHinweis));d.appendChild(b);
+    /* Ganz am Rand = offene Seite (null), damit die Adresse nur die echte Grenze trägt (gewicht=-3.6) */
+    var schieb=function(e){var v=parseFloat(kgVon.value),w=parseFloat(kgBis.value);
+      if(v>w){if(e.target===kgVon){v=w;kgVon.value=String(w);}else{w=v;kgBis.value=String(v);}}
+      zustand.kg={von:v<=c.lo+0.001?null:v,bis:w>=c.hi-0.001?null:w};seite=1;kgMal();zeige();aktiv();};
+    kgVon.addEventListener('input',schieb);kgBis.addEventListener('input',schieb);
+    kgVon.addEventListener('change',neu);kgBis.addEventListener('change',neu);
+    BAU.kg={box:d,mal:kgMal};
+  }
+  function kgMal(){
+    var c=SP.kg,von=zustand.kg.von===null?c.lo:zustand.kg.von,bis=zustand.kg.bis===null?c.hi:zustand.kg.bis,sp=(c.hi-c.lo)||1;
+    kgVon.value=String(von);kgBis.value=String(bis);
+    kgFill.style.left=Math.max(0,(von-c.lo)/sp*100)+'%';kgFill.style.width=Math.max(0,(Math.min(bis,c.hi)-Math.max(von,c.lo))/sp*100)+'%';
+    kgOut.textContent=T.zahl(von,2)+' '+T.bis+' '+T.zahl(bis,2)+' kg';
+    var z=[],max=1,i;for(i=0;i<BINS;i++){z.push(0);}
+    karten.forEach(function(k){if(!passt(k,'kg')){return;}var g=zahl(k,'kg');if(!g){return;}
+      var b=Math.min(BINS-1,Math.max(0,Math.floor((g-c.lo)/sp*BINS)));z[b]++;if(z[b]>max){max=z[b];}});
+    var bars=kgHist.children;for(i=0;i<BINS;i++){var mitte=c.lo+(i+0.5)*sp/BINS;bars[i].style.height=(z[i]?Math.max(8,z[i]/max*100):0)+'%';
+      bars[i].className=(mitte>=von&&mitte<=bis)?'an':'';}
+  }
+  function haenge(box,n){if(n==='gewicht'){n='kg';}
+    if(!SP[n].da&&!spAktiv(n)){return;}
+    if(!BAU[n]){if(n==='kg'){baueKg();}else{baueEingabe(n);}}
+    box.appendChild(BAU[n].box);BAU[n].mal();}
+
+  var offenMerk={},alleMerk={},suchMerk={};
+  function facetten(){
+    var box=document.getElementById('bfFacetten');
+    box.querySelectorAll('details').forEach(function(d){offenMerk[d.getAttribute('data-k')]=d.open;});
+    Object.keys(BAU).forEach(function(n){if(BAU[n].box.parentNode===box){box.removeChild(BAU[n].box);}});
+    box.innerHTML='';
+    FAC.forEach(function(x){
+      if(x.s){haenge(box,x.s);return;}
+      if(!gilt(x)){return;}
+      var zaehl={};karten.forEach(function(k){if(!passt(k,x.k)){return;}werte(k,x.k).forEach(function(w){zaehl[w]=(zaehl[w]||0)+1;});});
+      var gew=zustand.f[x.k];
+      var opts=Object.keys(zaehl);gew.forEach(function(w){if(opts.indexOf(w)<0){opts.push(w);}});
+      if(x.ordnung){opts.sort(function(a,b){var ia=x.ordnung.indexOf(a),ib=x.ordnung.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b,'de');});}
+      else{opts.sort(function(a,b){return a.localeCompare(b,'de');});}
+      if(opts.length<2&&!gew.length){return;}
+      var d=el('details','fg');d.setAttribute('data-k',x.k);
+      d.open=(x.k in offenMerk)?offenMerk[x.k]:(!!x.offen||gew.length>0);
+      var s=el('summary');s.appendChild(document.createTextNode(x.t));if(gew.length){s.appendChild(el('span','aktiv',gew.length+T.gewaehlt));}d.appendChild(s);
+      var c=el('div','chips');
+      var zeigeAlle=!x.grenze||opts.length<=x.grenze||alleMerk[x.k];
+      var sichtbarOpts=opts;
+      if(!zeigeAlle){var top=opts.slice().sort(function(a,b){return (zaehl[b]||0)-(zaehl[a]||0)||a.localeCompare(b,'de');}).slice(0,x.grenze);
+        sichtbarOpts=opts.filter(function(w){return top.indexOf(w)>-1||gew.indexOf(w)>-1;});}
+      if(zeigeAlle&&x.grenze&&opts.length>12){
+        var fs=document.createElement('input');fs.type='search';fs.className='gsuche';fs.placeholder=x.t+T.suchen;fs.setAttribute('aria-label',x.t+T.inListe);fs.autocomplete='off';fs.value=suchMerk[x.k]||'';
+        var filtere=function(){var q=norm(fs.value.trim());suchMerk[x.k]=fs.value;[].forEach.call(c.querySelectorAll('.chip'),function(b){b.hidden=q?norm(b.firstChild.textContent).indexOf(q)<0:false;});};
+        fs.addEventListener('input',filtere);d.appendChild(fs);setTimeout(filtere,0);}
+      sichtbarOpts.forEach(function(w){var an=gew.indexOf(w)>-1;
+        c.appendChild(chip(lbl(x,w),zaehl[w]||0,an,function(){var i=gew.indexOf(w);if(i>-1){gew.splice(i,1);}else{gew.push(w);}neu();}));});
+      d.appendChild(c);
+      if(x.grenze&&opts.length>x.grenze){var mb=el('button','textknopf mehrknopf',alleMerk[x.k]?T.weniger:T.alleN(opts.length));mb.type='button';
+        mb.addEventListener('click',function(){alleMerk[x.k]=!alleMerk[x.k];facetten();});d.appendChild(mb);}
+      box.appendChild(d);
+    });
+    if(!zustand.typ.length&&!FIXTYP){box.appendChild(el('p','fhinweis',T.typHinweis));}
+    var l=el('label','schalter');var cb=document.createElement('input');cb.type='checkbox';cb.checked=zustand.verf;
+    cb.addEventListener('change',function(){zustand.verf=cb.checked;neu();});
+    l.appendChild(cb);l.appendChild(document.createTextNode(T.verfuegbar));box.appendChild(l);
+  }
+
+  /* Aktive Filter als Chips zum Entfernen; dieselbe Liste beschreibt den Hinweis „Keine genauen Treffer für …“ */
+  function aktiveListe(){
+    var a=[];
+    if(zustand.typ.length&&!FIXTYP){a.push({t:zustand.typ.map(function(t){return TYP[t]||t;}).join(', '),typ:true,st:6,weg:function(){setzeTyp([]);}});}
+    FF.forEach(function(x){if(!gilt(x)){return;}zustand.f[x.k].forEach(function(w){a.push({t:lbl(x,w),g:x.t,st:x.k==='marke'?4:(x.k==='hand'?0:3),weg:function(){var g=zustand.f[x.k];g.splice(g.indexOf(w),1);neu();}});});});
+    /* Marken aus dem Lesezeichen, die gerade nicht im Bestand sind: bleiben stehen, damit das Lesezeichen wieder greift */
+    /* F05: Werte aus dem Lesezeichen, die gerade nicht im Bestand sind, bleiben stehen (Nulltreffer, dann Lockerung) */
+    FF.forEach(function(x){if(!gilt(x)){return;}zustand.fremd[x.k].forEach(function(s){a.push({t:eigen(x.labels,s)?x.labels[s]:s.split('-').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join(' '),g:x.t,st:x.k==='marke'?4:(x.k==='hand'?0:3),weg:function(){var f=zustand.fremd[x.k];f.splice(f.indexOf(s),1);neu();}});});});
+    ['preis','sattel','kg'].forEach(function(n){if(spAktiv(n)){a.push({t:spTxt(n),g:SP[n].t,st:n==='preis'?1:2,weg:function(){zustand[n]={von:null,bis:null};neu();}});}});
+    if(zustand.verf){a.push({t:T.verfChip,st:0,weg:function(){zustand.verf=false;neu();}});}
+    if(zustand.q){a.push({t:'„'+zustand.q+'“',g:T.suche,st:5,weg:function(){zustand.q='';suchWorte=[];document.getElementById('bfSuche').value='';neu();}});}
+    return a;
+  }
+  function aktiv(){
+    var box=document.getElementById('bfAktiv');box.innerHTML='';
+    var a=aktiveListe(),n=0;
+    a.forEach(function(e){if(e.typ){return;} /* Typ steht schon in der Typzeile */
+      n++;var b=chip(e.t+' ×',null,false,e.weg);b.removeAttribute('aria-pressed');b.setAttribute('aria-label',(e.g?e.g+': ':'')+e.t+T.entfernen);box.appendChild(b);});
+    if(n>1||(n&&zustand.typ.length&&!FIXTYP)){var t=el('button','textknopf',T.zuruecksetzen);t.type='button';t.addEventListener('click',reset);box.appendChild(t);}
+    document.getElementById('bfFilterZahl').textContent=n?String(n):'';
+  }
+
+  /* Sortierung */
+  var zufall={};karten.forEach(function(k,i){zufall[i]=Math.random();k._i=i;});
+  /* „Bunt gemischt“: NEU_OBEN neueste fest oben, Rest je Besuch gleich gemischt (Zurück-Taste findet dieselbe Reihenfolge) */
+  var NEU_OBEN=3, mixSeed;
+  try{mixSeed=sessionStorage.getItem('bfMix');if(!mixSeed){mixSeed=String(Math.floor(Math.random()*1e9));sessionStorage.setItem('bfMix',mixSeed);}}
+  catch(e){mixSeed=String(Math.floor(Math.random()*1e9));}
+  function hash(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+  var obenIds=karten.slice().sort(function(a,b){return zahl(a,'neu')-zahl(b,'neu');})
+    .slice(0,NEU_OBEN).map(function(k){return k.getAttribute('data-id')||k.getAttribute('data-neu');});
+  function mixWert(k){var id=k.getAttribute('data-id')||k.getAttribute('data-neu');var o=obenIds.indexOf(id);return o>-1?o-NEU_OBEN:hash(mixSeed+':'+id)/4294967296;}
+  function sortiere(){
+    var s=document.getElementById('bfSort').value;
+    /* Unbekannte Werte (0) immer ans Ende, auch bei absteigender Sortierung */
+    var auf=function(a){return function(x,y){var u=zahl(x,a),v=zahl(y,a);if(!u!==!v){return u?-1:1;}return u-v;};};
+    var ab=function(a){return function(x,y){var u=zahl(x,a),v=zahl(y,a);if(!u!==!v){return u?-1:1;}return v-u;};};
+    var f={'mix':function(a,b){return mixWert(a)-mixWert(b);},'neu':function(a,b){return zahl(a,'neu')-zahl(b,'neu');},'preis-auf':auf('p'),'preis-ab':ab('p'),
+      'jahr-alt':auf('j'),'jahr-neu':ab('j'),'gewicht':auf('kg'),'zufall':function(a,b){return zufall[a._i]-zufall[b._i];}}[s]||null;
+    if(f){karten.slice().sort(f).forEach(function(k){raster.appendChild(k);});}
+  }
+
+  /* Anzeigen; Seite = wie viele Blöcke geladen sind */
+  var ansicht='raster',seite=1;
+  function proSeite(){return ansicht==='liste'?24:12;}
+  var stufeJetzt=0;
+  function zeige(){
+    var alle=[].slice.call(raster.children),treffer=[],stufe=0;
+    for(;stufe<=6;stufe++){treffer=alle.filter(function(k){return passt(k,null,stufe);});if(treffer.length||!alle.length){break;}}
+    if(stufe>6){stufe=6;}
+    stufeJetzt=treffer.length?stufe:0;
+    var gesamt=treffer.length,sichtbar=seite*proSeite();
+    kennzahlen(treffer);
+    alle.forEach(function(k){k.hidden=true;});
+    treffer.forEach(function(k,i){k.hidden=i>=sichtbar;});
+    var hin=document.getElementById('bfAehnlich');
+    if(stufeJetzt>0){var al=aktiveListe(),b=al.map(function(e){return e.t;}).join(' · '),ohne=al.filter(function(e){return e.st&&e.st<=stufeJetzt;}).map(function(e){return e.t;}).join(' · ');hin.innerHTML='';
+      hin.appendChild(el('b',null,b?T.keine(b):T.keineKurz));if(ohne){hin.appendChild(el('p',null,T.ohne(ohne)));}hin.hidden=false;}
+    else{hin.hidden=true;}
+    /* Nichts gefunden, obwohl es Instrumente gibt: Grund ist eine harte Bedingung (sofort verfügbar, Ausrichtung) */
+    if(!treffer.length&&alle.length){var hart=[];
+      if(zustand.verf){hart.push({t:T.verfChip,weg:function(){zustand.verf=false;neu();}});}
+      var hx=FF.filter(function(x){return x.k==='hand';})[0];
+      zustand.f.hand.concat(zustand.fremd.hand).forEach(function(w){hart.push({t:lbl(hx,w),weg:function(){zustand.f.hand=[];zustand.fremd.hand=[];neu();}});});
+      hin.innerHTML='';hin.appendChild(el('b',null,T.keinHart(hart.map(function(h){return h.t;}).join(' · '))));
+      var zeile=el('div','wege');hart.forEach(function(h){var kn=el('button','pill p2',T.ohneKnopf(h.t));kn.type='button';kn.addEventListener('click',h.weg);zeile.appendChild(kn);});
+      hin.appendChild(zeile);hin.hidden=false;}
+    document.getElementById('bfAnzahl').textContent=T.instr(gesamt);
+    document.getElementById('bfFilterFertig').textContent=T.zeigen(gesamt);
+    document.getElementById('bfLeer').hidden=alle.length>0; /* „Bestand leer“ nur, wenn wirklich nichts im Bestand ist */
+    var rest=gesamt-Math.min(sichtbar,gesamt);
+    document.getElementById('bfMehr').hidden=rest<=0;
+    document.getElementById('bfMehrText').textContent=T.vonN(Math.min(sichtbar,gesamt),gesamt);
+  }
+  function kennzahlen(t){
+    var k1=document.getElementById('bfK1'),k2=document.getElementById('bfK2'),k3=document.getElementById('bfK3');if(!k1){return;}
+    k1.textContent=String(t.length);
+    var pr=t.map(function(k){return zahl(k,'p');}).filter(function(v){return v>0;});
+    var gw=t.map(function(k){return zahl(k,'kg');}).filter(function(v){return v>0;});
+    var mi=function(a){return Math.min.apply(null,a);},ma=function(a){return Math.max.apply(null,a);};
+    k2.textContent=pr.length?(pr.length>1&&mi(pr)!==ma(pr)?T.eur(mi(pr))+' '+T.bis+' '+T.eur(ma(pr)):T.eur(pr[0])):'–';
+    k3.textContent=gw.length?(gw.length>1?T.zahl(mi(gw),2)+' '+T.bis+' '+T.zahl(ma(gw),2)+' kg':T.zahl(gw[0],2)+' kg'):'–';
+  }
+
+  /* Ansicht Raster/Liste */
+  try{ansicht=sessionStorage.getItem('bfAnsicht')||'raster';}catch(e){}
+  function setzeAnsicht(a,schreiben){ansicht=a==='liste'?'liste':'raster';raster.classList.toggle('liste',ansicht==='liste');
+    [].forEach.call(root.querySelectorAll('[data-ansicht]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-ansicht')===ansicht?'true':'false');});
+    try{sessionStorage.setItem('bfAnsicht',ansicht);}catch(e){}
+    if(schreiben){zeige();schreibeUrl();}}
+  [].forEach.call(root.querySelectorAll('[data-ansicht]'),function(b){b.addEventListener('click',function(){setzeAnsicht(b.getAttribute('data-ansicht'),true);});});
+
+  /* Adresse (doku/filter-adressen.md): Standardwerte nie, feste Reihenfolge, Werte sortiert, Komma unkodiert.
+     Fremde Parameter (utm_* usw.) bleiben hinten erhalten. Die Adresse bleibt die des Kunden, auch wenn gelockert wird. */
+  function zahlTxt(v){return String(Math.round(v*100)/100);}
+  function spanneTxt(r){return (r.von===null?'':zahlTxt(r.von))+'-'+(r.bis===null?'':zahlTxt(r.bis));}
+  function adresse(){
+    var w={};
+    if(!FIXTYP&&zustand.typ.length){var ty=zustand.typ.slice().sort();w.typ=(ty.join(',')==='akustikbass,e-bass')?'bass':ty.join(',');}
+    FF.forEach(function(x){var fr=zustand.fremd[x.k]||[];if(gilt(x)&&(zustand.f[x.k].length||fr.length)){w[x.u]=zustand.f[x.k].concat(fr).map(function(v){return x.k==='saiten'||x.k==='hand'||x.k==='jahr'||x.k==='sammlung'?v:slug(v);})
+      .filter(function(v,i,a){return v&&a.indexOf(v)===i;}).sort().join(',');}});
+    if(spAktiv('preis')){w.preis=spanneTxt({von:zustand.preis.von===null?null:Math.round(zustand.preis.von),bis:zustand.preis.bis===null?null:Math.round(zustand.preis.bis)});}
+    if(spAktiv('sattel')){w.sattel=spanneTxt(zustand.sattel);}
+    if(spAktiv('kg')){w.gewicht=spanneTxt(zustand.kg);}
+    if(zustand.verf){w.verfuegbar='1';}
+    if(zustand.q){w.q=zustand.q;}
+    var s=document.getElementById('bfSort').value;if(s!=='mix'){w.sort=s;}
+    if(ansicht==='liste'){w.ansicht='liste';}
+    if(seite>1){w.seite=String(seite);}
+    var teile=[];
+    REIHE.forEach(function(k){if(w[k]){teile.push(k+'='+encodeURIComponent(w[k]).replace(/%2C/gi,',').replace(/%20/g,'+'));}});
+    try{var fremd=new URLSearchParams(location.search);EIGENE.forEach(function(k){fremd.delete(k);});var r=fremd.toString();if(r){teile.push(r);}}catch(e){}
+    return location.pathname+(teile.length?'?'+teile.join('&'):'')+location.hash;
+  }
+  function schreibeUrl(){try{history.replaceState(null,'',adresse());}catch(e){}
+    /* Sprachumschalter („Bigfoot Seiten“, Klasse bf-sprache) nimmt die aktuelle Auswahl mit; gleiche Parameter in beiden Sprachen */
+    var qs=adresse().split('#')[0].split('?')[1]||'';
+    [].forEach.call(document.querySelectorAll('a.bf-sprache[hreflang]'),function(l){var h=l.getAttribute('href')||'';l.setAttribute('href',h.split('?')[0].split('#')[0]+(qs?'?'+qs:''));});}
+  function leseSpanne(v,n){
+    if(!v){return;}var m=String(v).match(/^\s*([0-9]+(?:[.,][0-9]+)?)?\s*-\s*([0-9]+(?:[.,][0-9]+)?)?\s*$/);if(!m||(!m[1]&&!m[2])){return;}
+    if(String(v).length>24){return;}
+    var a=m[1]?parseFloat(m[1].replace(',','.')):null,b=m[2]?parseFloat(m[2].replace(',','.')):null;
+    var ok=function(z){return z===null||(isFinite(z)&&z>=0&&z<=1000000);};if(!ok(a)||!ok(b)){return;}
+    if(a!==null&&b!==null&&a>b){var h=a;a=b;b=h;}if(a===0){a=null;}
+    zustand[n]={von:a,bis:b};
+  }
+  function leseUrl(){
+    var p;try{p=new URLSearchParams(location.search);}catch(e){return;}
+    if(!FIXTYP&&p.get('typ')){var ty=[];p.get('typ').split(',').forEach(function(t){t=t.trim();
+      if(t==='bass'){ty.push('e-bass','akustikbass');}else if(eigen(TYP,t)){ty.push(t);}});
+      zustand.typ=ty.filter(function(t,i,a){return a.indexOf(t)===i&&eigen(TYP,t);});}
+    FF.forEach(function(x){var v=p.get(x.u);if(!v||!gilt(x)){return;}
+      var gesucht=v.split(',').map(function(s){return s.trim();}).filter(Boolean);
+      /* Werte der Adresse (Slug) auf die Werte der Karten abbilden; Unbekanntes fällt still weg */
+      var bekannt=Object.create(null);karten.forEach(function(k){werte(k,x.k).forEach(function(w){bekannt[x.k==='saiten'||x.k==='hand'||x.k==='jahr'||x.k==='sammlung'?w:slug(w)]=w;});});
+      zustand.f[x.k]=gesucht.map(function(s){var key=(x.k==='saiten'||x.k==='hand'||x.k==='jahr'||x.k==='sammlung'?s:slug(s));return eigen(bekannt,key)?bekannt[key]:'';}).filter(function(w,i,a){return w&&a.indexOf(w)===i;});
+      var gueltig=function(v){if(x.k==='hand'){return v==='links'||v==='rechts';}if(x.k==='jahr'||x.k==='sammlung'){return eigen(x.labels,v);}if(x.k==='saiten'){return /^[0-9]{1,2}$/.test(v);}return /^[a-z0-9-]{1,40}$/.test(v);};
+      zustand.fremd[x.k]=gesucht.map(function(v){return x.k==='saiten'||x.k==='hand'||x.k==='jahr'||x.k==='sammlung'?v:slug(v);}).filter(function(v,i,a){return v&&!eigen(bekannt,v)&&gueltig(v)&&a.indexOf(v)===i;}).slice(0,5);});
+    leseSpanne(p.get('preis'),'preis');leseSpanne(p.get('sattel'),'sattel');leseSpanne(p.get('gewicht'),'kg');
+    zustand.verf=p.get('verfuegbar')==='1'||p.get('ohne')==='reserviert';
+    if(p.get('q')){zustand.q=p.get('q').trim().slice(0,80);document.getElementById('bfSuche').value=zustand.q;}
+    var eigene=EIGENE.some(function(k){return p.has(k);});if(p.get('ansicht')==='liste'){ansicht='liste';}else if(eigene){ansicht='raster';} /* Lesezeichen ohne ansicht = Raster */
+    var s=p.get('sort');var sel=document.getElementById('bfSort');if(s){for(var oi=0;oi<sel.options.length;oi++){if(sel.options[oi].value===s){sel.value=s;break;}}}
+    var sv=parseInt(p.get('seite'),10);seite=sv>1&&sv<1000?sv:1;
+  }
+
+  function neu(){seite=1;typZeile();facetten();aktiv();zeige();schreibeUrl();schnell();}
+  /* 1.3.0: Schnellfilter und Leiste unten */
+  function schnell(){
+    var box=document.getElementById('bfSchnell');if(!box){return;}box.innerHTML='';
+    box.appendChild(chip(T.schnellVerf,null,zustand.verf,function(){zustand.verf=!zustand.verf;neu();}));
+    var hatLinks=karten.some(function(k){return k.getAttribute('data-hand')==='links';}),h=zustand.f.hand||[];
+    if(hatLinks||h.indexOf('links')>-1){box.appendChild(chip(T.schnellLinks,null,h.indexOf('links')>-1,function(){var g=zustand.f.hand,i=g.indexOf('links');if(i>-1){g.splice(i,1);}else{g.push('links');}neu();}));}
+    if(SP.preis&&(SP.preis.da||spAktiv('preis'))){box.appendChild(chip(T.schnellPreis,null,spAktiv('preis'),function(){oeffne();var pb=BAU.preis&&BAU.preis.box;if(pb){setTimeout(function(){pb.scrollIntoView({block:'center'});var inp=pb.querySelector('input');if(inp){inp.focus({preventScroll:true});}},60);}}));}
+    var lz=document.getElementById('bfLeisteZahl');if(lz){lz.textContent=document.getElementById('bfFilterZahl').textContent;}
+    var s2=document.getElementById('bfSort2');if(s2){s2.value=document.getElementById('bfSort').value;}
+  }
+  function reset(){zustand.typ=FIXTYP?[FIXTYP]:[];zustand.verf=false;zustand.q='';suchWorte=[];
+    zustand.preis={von:null,bis:null};zustand.sattel={von:null,bis:null};zustand.kg={von:null,bis:null};
+    document.getElementById('bfSuche').value='';FF.forEach(function(x){zustand.f[x.k]=[];zustand.fremd[x.k]=[];});neu();}
+
+  /* Ereignisse */
+  document.getElementById('bfSort').addEventListener('change',function(){sortiere();neu();});
+  document.getElementById('bfMehrKnopf').addEventListener('click',function(){seite++;zeige();schreibeUrl();});
+  var suchFeld=document.getElementById('bfSuche'),suchT=null;
+  function setzeSuche(){zustand.q=suchFeld.value.trim().slice(0,80);suchWorte=norm(zustand.q).split(/\s+/).filter(Boolean);neu();}
+  suchFeld.addEventListener('input',function(){clearTimeout(suchT);suchT=setTimeout(setzeSuche,180);});
+  suchFeld.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();clearTimeout(suchT);setzeSuche();}});
+  root.querySelectorAll('[data-reset]').forEach(function(b){b.addEventListener('click',reset);});
+  var panel=document.getElementById('bfFilter'),auf=document.getElementById('bfFilterAuf');
+  function oeffne(){panel.classList.add('offen');auf.setAttribute('aria-expanded','true');panel.scrollIntoView({block:'start'});}
+  function schliesse(){panel.classList.remove('offen');auf.setAttribute('aria-expanded','false');}
+  auf.addEventListener('click',function(){if(panel.classList.contains('offen')){schliesse();}else{oeffne();}});
+  document.getElementById('bfFilterZu').addEventListener('click',function(){schliesse();auf.focus();});
+  document.getElementById('bfFilterFertig').addEventListener('click',function(){schliesse();document.getElementById('bfAnzahl').scrollIntoView({block:'center'});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('offen')){schliesse();}});
+  /* 1.3.0: Leiste unten (Handy) – nur solange der Bestand im Bild ist */
+  (function(){var lst=document.getElementById('bfLeiste'),sek=document.getElementById('bestand');if(!lst||!sek){return;}
+    root.classList.add('js-leiste');
+    document.getElementById('bfLeisteFilter').addEventListener('click',function(){if(panel.classList.contains('offen')){schliesse();document.getElementById('bfAnzahl').scrollIntoView({block:'center'});}else{oeffne();}});
+    var s1=document.getElementById('bfSort'),s2=document.getElementById('bfSort2');
+    s2.addEventListener('change',function(){s1.value=s2.value;s1.dispatchEvent(new Event('change'));});
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){lst.hidden=!e.isIntersecting;});},{rootMargin:'-40% 0px 0px 0px'}).observe(sek);}else{lst.hidden=false;}
+  })();
+  /* 1.3.0: zufälliges Instrument im Kopf */
+  (function(){var a=document.getElementById('bfHeld');if(!a){return;}var L;try{L=JSON.parse(a.getAttribute('data-bilder'))||[];}catch(e){return;}
+    if(L.length<2){return;}var x=L[Math.floor(Math.random()*L.length)];
+    document.getElementById('bfHeldBild').src=x.u;a.href=x.l;document.getElementById('bfHeldName').textContent=x.n;})();
+  /* Teilen: Link zu dieser Auswahl */
+  (function(){var erg=root.querySelector('.ergebnis'),an=root.querySelector('.ergebnis .ansicht');if(!erg){return;}
+    var b=el('button','textknopf teilen',T.kopieren);b.type='button';b.id='bfTeilen';
+    b.addEventListener('click',function(){var url=location.origin+adresse(),ok=function(){b.textContent=T.kopiert;setTimeout(function(){b.textContent=T.kopieren;},2000);};
+      try{navigator.clipboard.writeText(url).then(ok,function(){window.prompt(T.kopieren,url);});}catch(e){window.prompt(T.kopieren,url);}});
+    erg.insertBefore(b,an);})();
+
+  /* Zufallsfund: ganzer Bestand ohne reservierte, nie zweimal hintereinander dasselbe */
+  var zfLetzter=-1,reduziert=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function zufallsfund(){
+    var pool=karten.filter(function(x){return x.getAttribute('data-status')==='verfuegbar';});   /* 1.2.7: ohne gerade verkaufte */
+    if(!pool.length){var zs=document.getElementById('zufall');if(zs){zs.hidden=true;}return;}   /* 1.2.8 (E1): nie Rückfall auf verkaufte oder reservierte */
+    var i;do{i=Math.floor(Math.random()*pool.length);}while(pool.length>1&&i===zfLetzter);
+    zfLetzter=i;var k=pool[i],a=k.querySelector('a'),img=k.querySelector('img');
+    var karte=document.getElementById('bfZfKarte'),buehne=document.getElementById('bfZf');
+    var fuelle=function(){
+      document.getElementById('bfZfBild').src=img.currentSrc||img.src;
+      document.getElementById('bfZfBild').alt=img.alt;
+      document.getElementById('bfZfName').textContent=k.querySelector('.ik-name').textContent;
+      document.getElementById('bfZfUnter').textContent=k.querySelector('.ik-unter').textContent;
+      var p=document.getElementById('bfZfPreis');p.textContent=k.querySelector('.ik-preis').textContent;
+      p.className='zf-preis'+(k.getAttribute('data-status')==='reserviert'?' res':'');
+      karte.href=a.getAttribute('href');document.getElementById('bfZfLink').href=a.getAttribute('href');
+      karte.classList.remove('wechsel');
+    };
+    if(buehne.hidden){fuelle();buehne.hidden=false;document.getElementById('bfZfStart').hidden=true;}
+    else if(reduziert){fuelle();}
+    else{karte.classList.add('wechsel');setTimeout(fuelle,220);}
+  }
+  root.querySelectorAll('[data-zufall]').forEach(function(b){b.addEventListener('click',zufallsfund);});
+
+  leseUrl();suchWorte=norm(zustand.q).split(/\s+/).filter(Boolean);
+  setzeAnsicht(ansicht,false);sortiere();typZeile();facetten();aktiv();zeige();schreibeUrl();schnell();
+  window.bfBestand={adresse:adresse,zustand:zustand,stufe:function(){return stufeJetzt;}};
+})();</script>
+</div>
+</body></html>
