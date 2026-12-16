@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta name="robots" content="noindex"><title>Alle Instrumente (Vorschau) · Bigfoot Guitars</title><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="background:#111"><div style="background:#F5D76E;color:#1D1D1F;font:600 14px/1.4 system-ui,sans-serif;padding:10px 20px;text-align:center">Vorschau Plugin 1.3.0 mit 36 erfundenen Instrumenten. Die Fotos sind zufällig verteilt und passen nicht zu den Namen.</div><div id="bf-bestand" lang="de" data-sprache="de" data-sammlungen="{&quot;vintage&quot;:&quot;Vintage&quot;,&quot;boutique&quot;:&quot;Boutique&quot;,&quot;unter-3kg&quot;:&quot;Unter 3 kg&quot;}" data-typen="{&quot;e-gitarre&quot;:&quot;E-Gitarren&quot;,&quot;akustikgitarre&quot;:&quot;Akustikgitarren&quot;,&quot;e-bass&quot;:&quot;E-Bässe&quot;,&quot;akustikbass&quot;:&quot;Akustikbässe&quot;,&quot;sonstige&quot;:&quot;Sonstige&quot;}" data-fixtyp="" data-fixsammlung="">
+<!doctype html><html><head><meta name="robots" content="noindex"><title>Alle Instrumente (Vorschau) · Bigfoot Guitars</title><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="background:#111"><div style="background:#F5D76E;color:#1D1D1F;font:600 14px/1.4 system-ui,sans-serif;padding:10px 20px;text-align:center">Vorschau Plugin 1.3.1 mit 36 erfundenen Instrumenten. Die Fotos sind zufällig verteilt und passen nicht zu den Namen.</div><div id="bf-bestand" lang="de" data-sprache="de" data-sammlungen="{&quot;vintage&quot;:&quot;Vintage&quot;,&quot;boutique&quot;:&quot;Boutique&quot;,&quot;unter-3kg&quot;:&quot;Unter 3 kg&quot;}" data-typen="{&quot;e-gitarre&quot;:&quot;E-Gitarren&quot;,&quot;akustikgitarre&quot;:&quot;Akustikgitarren&quot;,&quot;e-bass&quot;:&quot;E-Bässe&quot;,&quot;akustikbass&quot;:&quot;Akustikbässe&quot;,&quot;sonstige&quot;:&quot;Sonstige&quot;}" data-fixtyp="" data-fixsammlung="">
 <style>#bf-bestand{
   --kopfhoehe:calc(var(--bf-header,0px) + var(--bf-adminbar,0px)); /* Avada-Header: --bf-header im eigenen CSS setzen */ /* beim Avada-Einbau auf Headerhoehe setzen */
   --max:1180px;
@@ -264,6 +264,8 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
 #bf-bestand .schnell .chip[aria-pressed="true"]{background:var(--ink);color:var(--grund);border-color:var(--ink)}
 #bf-bestand .filter{top:calc(var(--kopfhoehe) + 76px)}
 #bf-bestand .leiste{display:none}
+#bf-bestand #zufall[hidden],#bf-bestand nav.top a[hidden],#bf-bestand .schnell .chip[hidden]{display:none}
+#bf-bestand .ergebnis .anzahl:focus{outline:none}#bf-bestand .ergebnis .anzahl:focus-visible{outline:2.5px solid var(--ink);outline-offset:4px}
 @media(max-width:1000px){#bf-bestand .hero.mitbild .hero-raster{grid-template-columns:minmax(0,1fr);gap:22px;padding:0 0 8px}
   #bf-bestand .hero.mitbild .heldbild{order:-1;margin:0 -22px;border-radius:0;aspect-ratio:auto;height:min(38vh,320px)}
   #bf-bestand .hero.mitbild .inhalt{padding:0 0 8px}}
@@ -285,16 +287,16 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
 <header class="hero mitbild"><div class="wrap"><div class="hero-raster"><div class="inhalt">
   <span class="eyebrow">Bigfoot Bestand</span>
   <h1>Alle Instrumente.</h1>
-  <p class="lead">Jede Gitarre und jeder Bass hier ist vermessen, auf der PLEK-Station optimiert und in einer eigenen Fotoserie dokumentiert.</p>
+  <p class="lead">Jede Gitarre und jeder Bass hier ist vermessen, auf einer unserer PLEK-Stations Setup-optimiert und in einer eigenen Fotoserie dokumentiert.</p>
   <dl class="kennz">
     <div><dt>Instrumente</dt><dd id="bfK1">36</dd></div>
     <div><dt>Preisspanne</dt><dd id="bfK2">966 € bis 6.695 €</dd></div>
     <div><dt>Gewicht, selbst gewogen</dt><dd id="bfK3">2,90 bis 4,26 kg</dd></div>
   </dl>
 </div>
-  <a class="heldbild" id="bfHeld" href="/instrument/105/" data-bilder="[{&quot;u&quot;:&quot;bilder\/18.jpg&quot;,&quot;n&quot;:&quot;Music Man StingRay 5&quot;,&quot;l&quot;:&quot;\/instrument\/105\/&quot;},{&quot;u&quot;:&quot;bilder\/11.jpg&quot;,&quot;n&quot;:&quot;Fender Telecaster 10&quot;,&quot;l&quot;:&quot;\/instrument\/110\/&quot;},{&quot;u&quot;:&quot;bilder\/24.jpg&quot;,&quot;n&quot;:&quot;Warwick Alien 21&quot;,&quot;l&quot;:&quot;\/instrument\/121\/&quot;},{&quot;u&quot;:&quot;bilder\/06.jpg&quot;,&quot;n&quot;:&quot;Fender Telecaster 22&quot;,&quot;l&quot;:&quot;\/instrument\/122\/&quot;},{&quot;u&quot;:&quot;bilder\/27.jpg&quot;,&quot;n&quot;:&quot;Gibson ES-335 2&quot;,&quot;l&quot;:&quot;\/instrument\/102\/&quot;},{&quot;u&quot;:&quot;bilder\/09.jpg&quot;,&quot;n&quot;:&quot;Fender Precision Bass 16&quot;,&quot;l&quot;:&quot;\/instrument\/116\/&quot;},{&quot;u&quot;:&quot;bilder\/09.jpg&quot;,&quot;n&quot;:&quot;Fender Precision Bass 28&quot;,&quot;l&quot;:&quot;\/instrument\/128\/&quot;},{&quot;u&quot;:&quot;bilder\/10.jpg&quot;,&quot;n&quot;:&quot;Larrivée OM-03 20&quot;,&quot;l&quot;:&quot;\/instrument\/120\/&quot;},{&quot;u&quot;:&quot;bilder\/18.jpg&quot;,&quot;n&quot;:&quot;Music Man StingRay 29&quot;,&quot;l&quot;:&quot;\/instrument\/129\/&quot;},{&quot;u&quot;:&quot;bilder\/11.jpg&quot;,&quot;n&quot;:&quot;Gibson Les Paul Standard 25&quot;,&quot;l&quot;:&quot;\/instrument\/125\/&quot;},{&quot;u&quot;:&quot;bilder\/24.jpg&quot;,&quot;n&quot;:&quot;Warwick Alien 9&quot;,&quot;l&quot;:&quot;\/instrument\/109\/&quot;},{&quot;u&quot;:&quot;bilder\/28.jpg&quot;,&quot;n&quot;:&quot;Nik Huber Dolphin 3&quot;,&quot;l&quot;:&quot;\/instrument\/103\/&quot;}]">
-    <img id="bfHeldBild" src="bilder/18.jpg" alt="" width="1200" height="800" fetchpriority="high">
-    <span class="heldtext"><span class="heldname" id="bfHeldName">Music Man StingRay 5</span><span class="heldzum">Ansehen →</span></span>
+  <a class="heldbild" id="bfHeld" href="/instrument/126/" data-bilder="[{&quot;u&quot;:&quot;bilder\/15.jpg?bild=10&quot;,&quot;n&quot;:&quot;Gibson ES-335 26&quot;,&quot;l&quot;:&quot;\/instrument\/126\/&quot;},{&quot;u&quot;:&quot;bilder\/10.jpg?bild=1&quot;,&quot;n&quot;:&quot;Larrivée OM-03 32&quot;,&quot;l&quot;:&quot;\/instrument\/132\/&quot;},{&quot;u&quot;:&quot;bilder\/19.jpg?bild=10&quot;,&quot;n&quot;:&quot;Nik Huber Dolphin 27&quot;,&quot;l&quot;:&quot;\/instrument\/127\/&quot;},{&quot;u&quot;:&quot;bilder\/15.jpg?bild=9&quot;,&quot;n&quot;:&quot;PRS Custom 24 11&quot;,&quot;l&quot;:&quot;\/instrument\/111\/&quot;},{&quot;u&quot;:&quot;bilder\/21.jpg?bild=6&quot;,&quot;n&quot;:&quot;Gibson ES-335 14&quot;,&quot;l&quot;:&quot;\/instrument\/114\/&quot;},{&quot;u&quot;:&quot;bilder\/09.jpg?bild=1&quot;,&quot;n&quot;:&quot;Fender Precision Bass 28&quot;,&quot;l&quot;:&quot;\/instrument\/128\/&quot;},{&quot;u&quot;:&quot;bilder\/11.jpg?bild=3&quot;,&quot;n&quot;:&quot;Gibson Les Paul Standard 25&quot;,&quot;l&quot;:&quot;\/instrument\/125\/&quot;},{&quot;u&quot;:&quot;bilder\/10.jpg?bild=1&quot;,&quot;n&quot;:&quot;Larrivée OM-03 20&quot;,&quot;l&quot;:&quot;\/instrument\/120\/&quot;},{&quot;u&quot;:&quot;bilder\/24.jpg?bild=3&quot;,&quot;n&quot;:&quot;Warwick Alien 21&quot;,&quot;l&quot;:&quot;\/instrument\/121\/&quot;},{&quot;u&quot;:&quot;bilder\/09.jpg?bild=1&quot;,&quot;n&quot;:&quot;Fender Precision Bass 4&quot;,&quot;l&quot;:&quot;\/instrument\/104\/&quot;},{&quot;u&quot;:&quot;bilder\/29.jpg?bild=8&quot;,&quot;n&quot;:&quot;Fender Telecaster 34&quot;,&quot;l&quot;:&quot;\/instrument\/134\/&quot;},{&quot;u&quot;:&quot;bilder\/18.jpg?bild=3&quot;,&quot;n&quot;:&quot;Music Man StingRay 29&quot;,&quot;l&quot;:&quot;\/instrument\/129\/&quot;}]">
+    <img id="bfHeldBild" src="bilder/15.jpg?bild=10" alt="" width="1200" height="800" fetchpriority="high">
+    <span class="heldtext"><span class="heldname" id="bfHeldName">Gibson ES-335 26</span><span class="heldzum">Ansehen →</span></span>
   </a>
 </div></div></header>
 
@@ -323,7 +325,7 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
       <div class="filter-fuss"><button class="textknopf" type="button" data-reset>Zurücksetzen</button><button class="pill p1" type="button" id="bfFilterFertig">Instrumente anzeigen</button></div>
     </aside>
     <div>
-      <div class="ergebnis"><span class="anzahl" id="bfAnzahl" aria-live="polite">36 Instrumente</span><span id="bfAktiv" style="display:contents"></span>
+      <div class="ergebnis"><span class="anzahl" id="bfAnzahl" aria-live="polite" tabindex="-1">36 Instrumente</span><span id="bfAktiv" style="display:contents"></span>
         <span class="ansicht" role="group" aria-label="Ansicht"><button class="chip" type="button" data-ansicht="raster" aria-pressed="true">Raster</button><button class="chip" type="button" data-ansicht="liste" aria-pressed="false">Liste</button></span></div>
       <div class="aehnlich" id="bfAehnlich" hidden aria-live="polite"></div>
       <ul class="raster" id="bfRaster">
@@ -403,14 +405,14 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
       <div class="leer" id="bfLeer" hidden>
         <b>Gerade ist unser Bestand leer.</b>
         <p>Schau bald wieder vorbei oder wirf einen Blick in die Sold Gallery.</p>
-        <a class="pill p2" href="/sold/">Zur Sold Gallery</a>
+        <a class="pill p2" href="http://localhost:8765/sold/">Zur Sold Gallery</a>
       </div>
       <div class="mehr" id="bfMehr" hidden><span class="hinweis" id="bfMehrText"></span><button class="pill p2" type="button" id="bfMehrKnopf">Weitere Instrumente laden</button></div>
       <p class="klein unten">Abholung im Showroom in Paderborn-Schloß Neuhaus oder versicherter Versand.</p>
     </div>
   </div></div>
   <div class="leiste" id="bfLeiste" hidden>
-    <button class="pill p1" type="button" id="bfLeisteFilter" aria-controls="bfFilter">Filter<span class="z" id="bfLeisteZahl"></span></button>
+    <button class="pill p1" type="button" id="bfLeisteFilter" aria-controls="bfFilter" aria-expanded="false">Filter<span class="z" id="bfLeisteZahl"></span></button>
     <label class="pill p2 leiste-sort"><span>Sortieren</span><select id="bfSort2" aria-label="Sortierung">
       <option value="mix">Bunt gemischt</option>
       <option value="neu">Neueste zuerst</option>
@@ -424,7 +426,7 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
   </div>
 </section>
 
-<section class="dsoft" id="zufall"><div class="wrap">
+<section class="dsoft" id="zufall" hidden><div class="wrap">
   <span class="eyebrow">Zufallsfund</span>
   <h2 class="kt">Lass Dich überraschen.</h2>
   <p class="lead">Ein Klick, ein Instrument. Ganz ohne Filter, einfach irgendeines aus unserem Bestand.</p>
@@ -461,7 +463,7 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
     instr:function(n){return n===1?'1 instrument':n+' instruments';},zeigen:function(n){return n===1?'Show 1 instrument':'Show '+n+' instruments';},
     vonN:function(a,b){return a+' of '+b+' instruments';},
     keine:function(s){return 'No exact matches for '+s+'. Similar instruments:';},keineKurz:'No exact matches. Similar instruments:',ohne:function(s){return 'Not taken into account here: '+s+'.';},keinHart:function(s){return 'Nothing in stock right now for: '+s+'.';},ohneKnopf:function(s){return 'Search without "'+s+'"';},
-    kopieren:'Copy link to this selection',kopiert:'Link copied',suche:'Search',schnellVerf:'Available now',schnellLinks:'Lefthand',schnellPreis:'Price',
+    suche:'Search',schnellVerf:'Available now',schnellLinks:'Lefthand',schnellPreis:'Price',
     eur:function(v){return '€'+Math.round(v).toLocaleString('en-GB');},zahl:function(v,d){return v.toFixed(d);}
   }:{
     alle:'Alle',sammlungen:'Sammlungen',marke:'Marke',preis:'Preis',hand:'Ausrichtung',jahr:'Baujahr',form:'Korpusform',pickups:'Pickups',hals:'Halsbefestigung',
@@ -474,7 +476,7 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
     instr:function(n){return n===1?'1 Instrument':n+' Instrumente';},zeigen:function(n){return n===1?'1 Instrument anzeigen':n+' Instrumente anzeigen';},
     vonN:function(a,b){return a+' von '+b+' Instrumenten';},
     keine:function(s){return 'Keine genauen Treffer für '+s+'. Ähnliche Instrumente:';},keineKurz:'Keine genauen Treffer. Ähnliche Instrumente:',ohne:function(s){return 'Dabei nicht berücksichtigt: '+s+'.';},keinHart:function(s){return 'Gerade nichts im Bestand für: '+s+'.';},ohneKnopf:function(s){return 'Ohne „'+s+'“ suchen';},
-    kopieren:'Link zu dieser Auswahl kopieren',kopiert:'Link kopiert',suche:'Suche',schnellVerf:'Sofort verfügbar',schnellLinks:'Lefthand',schnellPreis:'Preis',
+    suche:'Suche',schnellVerf:'Sofort verfügbar',schnellLinks:'Lefthand',schnellPreis:'Preis',
     eur:function(v){return Math.round(v).toLocaleString('de-DE')+' €';},zahl:function(v,d){return v.toFixed(d).replace('.',',');}
   };
   var L_EN={
@@ -589,6 +591,16 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
 
   /* Spannen-Bausteine werden einmal gebaut und bei jedem Neuaufbau nur umgehängt (Fokus und Schieber bleiben erhalten) */
   var BAU={};
+  /* 1.3.1 (N13-01): Verlässt man ein Eingabefeld mit einem Klick oder Fingertipp, wartet der Neuaufbau, bis dieser Klick
+     angekommen ist. Sonst ersetzt der Neuaufbau den gedrückten Knopf und der erste Klick geht verloren. */
+  var druck=false,nachDruck=false,druckUhr=null;
+  function druckEnde(){clearTimeout(druckUhr);setTimeout(function(){druck=false;if(nachDruck){nachDruck=false;neu();}},0);}
+  document.addEventListener('pointerdown',function(){druck=true;},true);
+  document.addEventListener('mousedown',function(){druck=true;},true);
+  document.addEventListener('click',druckEnde,true);
+  document.addEventListener('pointercancel',druckEnde,true);
+  ['pointerup','mouseup','touchend'].forEach(function(t){document.addEventListener(t,function(){clearTimeout(druckUhr);druckUhr=setTimeout(druckEnde,500);},true);});
+  function neuSicher(){if(druck){nachDruck=true;}else{neu();}}
   function baueEingabe(n){
     var cfg=SP[n],d=el('details','fg');d.setAttribute('data-k',n);d.open=true;
     var s=el('summary');s.appendChild(document.createTextNode(cfg.t+(n==='preis'?' (€)':' ('+cfg.einheit+')')));d.appendChild(s);
@@ -598,7 +610,7 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
       x.setAttribute('aria-label',cfg.t+' '+(seite==='von'?T.von:T.bis));return x;};
     var a=mk('von'),b=mk('bis');box.appendChild(a);box.appendChild(el('span',null,'–'));box.appendChild(b);d.appendChild(box);
     var lies_=function(x){var v=parseFloat(String(x.value).replace(',','.'));return isFinite(v)&&v>0&&v<=1000000?v:null;};
-    var setze=function(){var v=lies_(a),w=lies_(b);if(v!==null&&w!==null&&v>w){var h=v;v=w;w=h;}zustand[n]={von:v,bis:w};neu();};
+    var setze=function(){var v=lies_(a),w=lies_(b);if(v!==null&&w!==null&&v>w){var h=v;v=w;w=h;}zustand[n]={von:v,bis:w};neuSicher();};
     a.addEventListener('change',setze);b.addEventListener('change',setze);
     BAU[n]={box:d,mal:function(){var r=zustand[n];
       if(document.activeElement!==a){a.value=r.von===null?'':String(r.von);}if(document.activeElement!==b){b.value=r.bis===null?'':String(r.bis);}}};
@@ -619,7 +631,7 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
       if(v>w){if(e.target===kgVon){v=w;kgVon.value=String(w);}else{w=v;kgBis.value=String(v);}}
       zustand.kg={von:v<=c.lo+0.001?null:v,bis:w>=c.hi-0.001?null:w};seite=1;kgMal();zeige();aktiv();};
     kgVon.addEventListener('input',schieb);kgBis.addEventListener('input',schieb);
-    kgVon.addEventListener('change',neu);kgBis.addEventListener('change',neu);
+    kgVon.addEventListener('change',neuSicher);kgBis.addEventListener('change',neuSicher);
     BAU.kg={box:d,mal:kgMal};
   }
   function kgMal(){
@@ -826,12 +838,18 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
 
   function neu(){seite=1;typZeile();facetten();aktiv();zeige();schreibeUrl();schnell();}
   /* 1.3.0: Schnellfilter und Leiste unten */
+  var SCH=null;   /* 1.3.1 (N13-01): einmal angelegt, danach nur Zustand und Sichtbarkeit nachgeführt */
   function schnell(){
-    var box=document.getElementById('bfSchnell');if(!box){return;}box.innerHTML='';
-    box.appendChild(chip(T.schnellVerf,null,zustand.verf,function(){zustand.verf=!zustand.verf;neu();}));
+    var box=document.getElementById('bfSchnell');if(!box){return;}
+    if(!SCH){SCH={
+      verf:chip(T.schnellVerf,null,false,function(){zustand.verf=!zustand.verf;neu();}),
+      links:chip(T.schnellLinks,null,false,function(){var g=zustand.f.hand,i=g.indexOf('links');if(i>-1){g.splice(i,1);}else{g.push('links');}neu();}),
+      preis:chip(T.schnellPreis,null,false,function(){oeffne(null,'preis');})};
+      box.innerHTML='';box.appendChild(SCH.verf);box.appendChild(SCH.links);box.appendChild(SCH.preis);}
     var hatLinks=karten.some(function(k){return k.getAttribute('data-hand')==='links';}),h=zustand.f.hand||[];
-    if(hatLinks||h.indexOf('links')>-1){box.appendChild(chip(T.schnellLinks,null,h.indexOf('links')>-1,function(){var g=zustand.f.hand,i=g.indexOf('links');if(i>-1){g.splice(i,1);}else{g.push('links');}neu();}));}
-    if(SP.preis&&(SP.preis.da||spAktiv('preis'))){box.appendChild(chip(T.schnellPreis,null,spAktiv('preis'),function(){oeffne();var pb=BAU.preis&&BAU.preis.box;if(pb){setTimeout(function(){pb.scrollIntoView({block:'center'});var inp=pb.querySelector('input');if(inp){inp.focus({preventScroll:true});}},60);}}));}
+    SCH.verf.setAttribute('aria-pressed',zustand.verf?'true':'false');
+    SCH.links.hidden=!(hatLinks||h.indexOf('links')>-1);SCH.links.setAttribute('aria-pressed',h.indexOf('links')>-1?'true':'false');
+    SCH.preis.hidden=!(SP.preis&&(SP.preis.da||spAktiv('preis')));SCH.preis.setAttribute('aria-pressed',spAktiv('preis')?'true':'false');
     var lz=document.getElementById('bfLeisteZahl');if(lz){lz.textContent=document.getElementById('bfFilterZahl').textContent;}
     var s2=document.getElementById('bfSort2');if(s2){s2.value=document.getElementById('bfSort').value;}
   }
@@ -843,21 +861,29 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
   document.getElementById('bfSort').addEventListener('change',function(){sortiere();neu();});
   document.getElementById('bfMehrKnopf').addEventListener('click',function(){seite++;zeige();schreibeUrl();});
   var suchFeld=document.getElementById('bfSuche'),suchT=null;
-  function setzeSuche(){zustand.q=suchFeld.value.trim().slice(0,80);suchWorte=norm(zustand.q).split(/\s+/).filter(Boolean);neu();}
+  function setzeSuche(){zustand.q=suchFeld.value.trim().slice(0,80);suchWorte=norm(zustand.q).split(/\s+/).filter(Boolean);neuSicher();}
   suchFeld.addEventListener('input',function(){clearTimeout(suchT);suchT=setTimeout(setzeSuche,180);});
   suchFeld.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();clearTimeout(suchT);setzeSuche();}});
   root.querySelectorAll('[data-reset]').forEach(function(b){b.addEventListener('click',reset);});
-  var panel=document.getElementById('bfFilter'),auf=document.getElementById('bfFilterAuf');
-  function oeffne(){panel.classList.add('offen');auf.setAttribute('aria-expanded','true');panel.scrollIntoView({block:'start'});}
-  function schliesse(){panel.classList.remove('offen');auf.setAttribute('aria-expanded','false');}
-  auf.addEventListener('click',function(){if(panel.classList.contains('offen')){schliesse();}else{oeffne();}});
-  document.getElementById('bfFilterZu').addEventListener('click',function(){schliesse();auf.focus();});
-  document.getElementById('bfFilterFertig').addEventListener('click',function(){schliesse();document.getElementById('bfAnzahl').scrollIntoView({block:'center'});});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('offen')){schliesse();}});
+  var panel=document.getElementById('bfFilter'),auf=document.getElementById('bfFilterAuf'),lfk=document.getElementById('bfLeisteFilter'),ausloeser=null;
+  /* 1.3.1 (N13-03): beide Auslöser tragen den Zustand; Fokus in den Filterbereich und danach zurück zum sichtbaren Auslöser */
+  function sichtbar(x){return !!(x&&x.getClientRects().length&&!x.closest('[hidden]'));}   /* getClientRects: auch für die feste Leiste */
+  function oeffne(von,ziel){panel.classList.add('offen');[auf,lfk].forEach(function(b){if(b){b.setAttribute('aria-expanded','true');}});
+    ausloeser=von||null;
+    if(ziel==='preis'){var pb=BAU.preis&&BAU.preis.box;if(pb){pb.open=true;   /* 1.3.1 (N13-02): zugeklappten Preisbereich wieder öffnen */
+        setTimeout(function(){pb.scrollIntoView({block:'center'});var inp=pb.querySelector('input');if(inp){inp.focus({preventScroll:true});}},60);return;}}
+    panel.scrollIntoView({block:'start'});var zu=document.getElementById('bfFilterZu');if(sichtbar(zu)){zu.focus({preventScroll:true});}}
+  function schliesse(){panel.classList.remove('offen');[auf,lfk].forEach(function(b){if(b){b.setAttribute('aria-expanded','false');}});}
+  function zurueck(){var z=[ausloeser,lfk,auf].filter(sichtbar)[0];if(z){z.focus();}ausloeser=null;}
+  function zuTreffern(){var an=document.getElementById('bfAnzahl');an.scrollIntoView({block:'center'});an.focus({preventScroll:true});ausloeser=null;}
+  auf.addEventListener('click',function(){if(panel.classList.contains('offen')){schliesse();}else{oeffne(auf);}});
+  document.getElementById('bfFilterZu').addEventListener('click',function(){schliesse();zurueck();});
+  document.getElementById('bfFilterFertig').addEventListener('click',function(){schliesse();zuTreffern();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('offen')){schliesse();zurueck();}});
   /* 1.3.0: Leiste unten (Handy) – nur solange der Bestand im Bild ist */
   (function(){var lst=document.getElementById('bfLeiste'),sek=document.getElementById('bestand');if(!lst||!sek){return;}
     root.classList.add('js-leiste');
-    document.getElementById('bfLeisteFilter').addEventListener('click',function(){if(panel.classList.contains('offen')){schliesse();document.getElementById('bfAnzahl').scrollIntoView({block:'center'});}else{oeffne();}});
+    lfk.addEventListener('click',function(){if(panel.classList.contains('offen')){schliesse();zuTreffern();}else{oeffne(lfk);}});
     var s1=document.getElementById('bfSort'),s2=document.getElementById('bfSort2');
     s2.addEventListener('change',function(){s1.value=s2.value;s1.dispatchEvent(new Event('change'));});
     if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){lst.hidden=!e.isIntersecting;});},{rootMargin:'-40% 0px 0px 0px'}).observe(sek);}else{lst.hidden=false;}
@@ -866,13 +892,6 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
   (function(){var a=document.getElementById('bfHeld');if(!a){return;}var L;try{L=JSON.parse(a.getAttribute('data-bilder'))||[];}catch(e){return;}
     if(L.length<2){return;}var x=L[Math.floor(Math.random()*L.length)];
     document.getElementById('bfHeldBild').src=x.u;a.href=x.l;document.getElementById('bfHeldName').textContent=x.n;})();
-  /* Teilen: Link zu dieser Auswahl */
-  (function(){var erg=root.querySelector('.ergebnis'),an=root.querySelector('.ergebnis .ansicht');if(!erg){return;}
-    var b=el('button','textknopf teilen',T.kopieren);b.type='button';b.id='bfTeilen';
-    b.addEventListener('click',function(){var url=location.origin+adresse(),ok=function(){b.textContent=T.kopiert;setTimeout(function(){b.textContent=T.kopieren;},2000);};
-      try{navigator.clipboard.writeText(url).then(ok,function(){window.prompt(T.kopieren,url);});}catch(e){window.prompt(T.kopieren,url);}});
-    erg.insertBefore(b,an);})();
-
   /* Zufallsfund: ganzer Bestand ohne reservierte, nie zweimal hintereinander dasselbe */
   var zfLetzter=-1,reduziert=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function zufallsfund(){
@@ -896,6 +915,9 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
     else{karte.classList.add('wechsel');setTimeout(fuelle,220);}
   }
   root.querySelectorAll('[data-zufall]').forEach(function(b){b.addEventListener('click',zufallsfund);});
+  /* 1.3.1: Zufallsfund und sein Navigationslink erst zeigen, wenn das JavaScript läuft (ohne JS wäre der Knopf wirkungslos) */
+  (function(){var zs=document.getElementById('zufall');if(!zs){return;}
+    if(karten.some(function(x){return x.getAttribute('data-status')==='verfuegbar';})){zs.hidden=false;[].forEach.call(root.querySelectorAll('[data-zf-nav]'),function(l){l.hidden=false;});}})();
 
   leseUrl();suchWorte=norm(zustand.q).split(/\s+/).filter(Boolean);
   setzeAnsicht(ansicht,false);sortiere();typZeile();facetten();aktiv();zeige();schreibeUrl();schnell();
