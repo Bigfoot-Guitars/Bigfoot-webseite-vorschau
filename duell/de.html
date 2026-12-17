@@ -1307,7 +1307,7 @@ function entscheide(seite){
   Z.verlauf.push({platz:Z.platz.slice(),offen:Z.offen.slice(),siege:JSON.parse(JSON.stringify(Z.siege)),raus:Z.raus.length});
   Z.siege[sieger.id]=(Z.siege[sieger.id]||0)+1;
   Z.raus.push({i:verlierer,gegen:sieger,runde:Z.raus.length+1,siege:Z.siege[verlierer.id]||0});
-  melde('Wahl',voll(sieger)+' ('+sieger.jahr+') schlägt '+voll(verlierer)+' ('+verlierer.jahr+')',Z.raus.length);
+  /* v6 (Felix 17.12.): Wahlen nicht mehr einzeln an Matomo; die Rangfolge geht am Ende als ein Ereignis */
   var karten=$('paar').children;
   karten[seite].classList.add('bleibt');karten[1-seite].classList.add('raus');
   $('balken').style.width=(Z.raus.length/(Z.reihe.length-1)*100)+'%';
@@ -1371,6 +1371,13 @@ function ergebnis(s){
   var weg=false, demo=!s.link;
   if(modus==='marathon')loescheStand();
   melde('Ergebnis',voll(s)+' ('+s.jahr+')',n);
+  /* v6 (Felix 17.12.): Rangfolge der Runde als ein Ereignis: Sieger, dann die Ausgeschiedenen nach Siegen, bei Gleichstand
+     die später ausgeschiedenen zuerst. Ab 13 Instrumenten nur die ersten 5 und die letzten 5. */
+  (function(){var aus=Z.raus.map(function(r,k){return {i:typeof r.i==='number'?NACH_ID[r.i]:r.i,s:r.siege||0,k:k};}).filter(function(x){return x.i;});
+    aus.sort(function(a,b){return b.s-a.s||b.k-a.k;});
+    var liste=[s].concat(aus.map(function(x){return x.i;})).map(function(i){return voll(i)+(i.jahr?' ('+i.jahr+')':'');});
+    if(liste.length>12){liste=liste.slice(0,5).concat(['…'],liste.slice(-5));}
+    melde('Rangfolge',liste.join(' > '),n);})();
   var zweit={blind:'Ohne Marke, ohne Preis gewählt.',sold:'Leider schon verkauft.',marathon:'Alle dieses Typs aus dem Bestand.'}[modus]||('Aus '+n+' Instrumenten.');
   if(weg)zweit='Inzwischen leider verkauft.';
   $('ergebnis-kopf').innerHTML='Deine Wahl. <span class="zweit">'+zweit+'</span>';
