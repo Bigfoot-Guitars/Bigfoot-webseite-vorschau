@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Linienfarbe – Vergleich (Annika, 17.12.2026)</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;font-family:system-ui,-apple-system,sans-serif;background:#1D1D1F}
+.leiste{flex:none;background:#1D1D1F;color:#F5F5F7;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.leiste b{font-size:14px;margin-right:4px}
+.gruppe{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #6E6E73;background:#2C2C2E;color:#F5F5F7;font:inherit;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px}
+button[aria-pressed="true"]{background:#F5F5F7;color:#1D1D1F;border-color:#F5F5F7}
+.probe{width:22px;height:0;border-top:2px solid;display:inline-block}
+.info{font-size:13px;color:#C7C7CC;flex-basis:100%}
+iframe{display:block;width:100%;flex:1;min-height:0;border:0;background:#fff}
+</style>
+</head>
+<body>
+<div class="leiste">
+  <div class="gruppe" role="group" aria-label="Seite"><b>Seite</b>
+    <button data-seite="../verified-kaeufer/de.html#kosten" data-root="bf-verified-kaeufer" aria-pressed="true">Verified Käufer</button>
+    <button data-seite="../werkstatt/de.html" data-root="bf-werkstatt" aria-pressed="false">Werkstatt</button>
+  </div>
+  <div class="gruppe" role="group" aria-label="Linienfarbe"><b>Linien</b>
+    <button data-farbe="heute" aria-pressed="true"><span class="probe" style="color:#D2D2D7"></span>Heute</button>
+    <button data-farbe="#C4C4C9" aria-pressed="false"><span class="probe" style="color:#C4C4C9"></span>A leicht</button>
+    <button data-farbe="#A8A8AE" aria-pressed="false"><span class="probe" style="color:#A8A8AE"></span>B mittel</button>
+    <button data-farbe="#949499" aria-pressed="false"><span class="probe" style="color:#949499"></span>C deutlich</button>
+  </div>
+  <div class="info" id="info"></div>
+</div>
+<iframe id="seite" src="../verified-kaeufer/de.html#kosten" title="Vorschau"></iframe>
+<script>
+(function(){
+var STUFEN={'heute':{t:'Heute: Kästen #E2E4E1, Linien #D2D2D7 · Kontrast zu Weiß 1,3 bzw. 1,5 : 1'},
+'#C4C4C9':{t:'A leicht: Kästen und Linien #C4C4C9 · Kontrast zu Weiß 1,7 : 1'},
+'#A8A8AE':{t:'B mittel: Kästen und Linien #A8A8AE · Kontrast zu Weiß 2,4 : 1'},
+'#949499':{t:'C deutlich: Kästen und Linien #949499 · Kontrast zu Weiß 3,0 : 1'}};
+var ALT=['rgb(226, 228, 225)','rgb(210, 210, 215)'],SEITEN=['Top','Right','Bottom','Left'];
+var farbe='heute',root='bf-verified-kaeufer',f=document.getElementById('seite'),info=document.getElementById('info'),treffer=null;
+function sammle(d,r){treffer=[];[].forEach.call(r.querySelectorAll('*'),function(el){var cs=d.defaultView.getComputedStyle(el);
+  SEITEN.forEach(function(s){if(parseFloat(cs['border'+s+'Width'])>0&&ALT.indexOf(cs['border'+s+'Color'])>=0)treffer.push([el,'border'+s+'Color']);});});}
+function setze(){try{var d=f.contentDocument,r=d&&d.getElementById(root);if(r){
+  if(!treffer){r.style.removeProperty('--line');sammle(d,r);}
+  if(farbe==='heute'){r.style.removeProperty('--line');treffer.forEach(function(t){t[0].style[t[1]]='';});}
+  else{r.style.setProperty('--line',farbe);treffer.forEach(function(t){t[0].style[t[1]]=farbe;});}}}catch(e){}
+  info.textContent=STUFEN[farbe].t;}
+function druecke(gruppe,b){[].forEach.call(document.querySelectorAll('['+gruppe+']'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});}
+[].forEach.call(document.querySelectorAll('[data-farbe]'),function(b){b.addEventListener('click',function(){farbe=b.getAttribute('data-farbe');druecke('data-farbe',b);setze();});});
+[].forEach.call(document.querySelectorAll('[data-seite]'),function(b){b.addEventListener('click',function(){root=b.getAttribute('data-root');druecke('data-seite',b);treffer=null;f.src=b.getAttribute('data-seite');});});
+f.addEventListener('load',function(){treffer=null;setze();});setze();
+})();
+</script>
+</body>
+</html>
