@@ -26,6 +26,7 @@
      ind-v15 (19.12.2026): Nachprüfung 24 – N24-20 der Hinweis erkennt auch gekürzte Reste des Kauftexts (je drei Wörter).
      ind-v16 (19.12.2026): Nachprüfung 25 – N25-04 nach „Zurück“ im Browser passt die Anzeige zum wiederhergestellten Instrument; widersprechen sich Anzeige und Feld beim Senden, wird erst nachgefragt. N25-08 Reste vor einem Doppelpunkt werden erkannt.
      ind-v17 (19.12.2026): Nachprüfung 26 – N26-05 nach „Zurück“ bleiben aufgehobene Kennung und Kaufwerte aufgehoben; N26-11 wird der vorbelegte Kauftext geändert, fragt das Formular einmal nach und schickt dann nur den Text (ohne die ursprünglichen Einzelwerte).
+     ind-v19 (19.12.2026): Nachprüfung 28 – N28-04 nach einem Sprung zu #anfrage bzw. #enquiry trägt auch der neue Verlaufseintrag die Kennung des Entwurfs; eine gelöste Artikelnummer kommt nach „Zurück“ nicht wieder.
      ind-v18 (19.12.2026): Nachprüfung 27 – N27-06 der Merkzettel für aufgehobene Kennung und Kaufwerte gilt je Verlaufseintrag (zwei Aufrufe derselben Adresse bleiben getrennt).
      ============================================================ -->
 <style>
@@ -2100,6 +2101,19 @@ nachricht: [nachricht]
     try { var st = (history.state && typeof history.state === 'object') ? history.state : {}; var neu = {}; for (var sk in st) { neu[sk] = st[sk]; } neu.bfb1 = eintrag; history.replaceState(neu, ''); } catch (e) {}
   }
   var SKEY = 'bfb1:' + eintrag;
+  /* N28-04: Ein Sprung innerhalb der Seite (#anfrage, #enquiry) legt einen neuen Verlaufseintrag ohne Kennung an. Die
+     Kennung dieses Entwurfs dort nachtragen (gleiches Dokument), auch kurz vor dem Verlassen – sonst entstünde bei der
+     Rückkehr über den Verlauf ein neuer, leerer Merkzettel und eine gelöste Kennung käme zurück. */
+  function eintragSichern() {
+    try {
+      var st = (history.state && typeof history.state === 'object') ? history.state : {};
+      if (st.bfb1 === eintrag) { return; }
+      var neu2 = {}; for (var sk2 in st) { neu2[sk2] = st[sk2]; } neu2.bfb1 = eintrag; history.replaceState(neu2, '');
+    } catch (e) {}
+  }
+  window.addEventListener('hashchange', eintragSichern);
+  window.addEventListener('popstate', eintragSichern);
+  window.addEventListener('pagehide', eintragSichern);
   function merk(x) { try { var v = JSON.parse(sessionStorage.getItem(SKEY) || '{}'); v[x] = 1; sessionStorage.setItem(SKEY, JSON.stringify(v)); } catch (e) {} }
   function gemerkt() { try { return JSON.parse(sessionStorage.getItem(SKEY) || '{}'); } catch (e) { return {}; } }
   function kaufwerteWeg() { KAUFWERTE.forEach(function (n) { var e = feld(n); if (e) { e.value = ''; } }); }
