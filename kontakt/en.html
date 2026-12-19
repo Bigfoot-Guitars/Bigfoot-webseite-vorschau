@@ -24,6 +24,7 @@
      Skript bestellung-1; N23-16 Kennung ohne Startnamen wird beim Eintippen eines Instruments gelöst, ein bearbeiteter
      Kauftext des vorigen Instruments führt vor dem Senden zu einem Hinweis (Felix 19.12.: Hinweis, eigene Texte bleiben).
      ind-v15 (19.12.2026): Nachprüfung 24 – N24-20 der Hinweis erkennt auch gekürzte Reste des Kauftexts (je drei Wörter).
+     ind-v16 (19.12.2026): Nachprüfung 25 – N25-04 nach „Zurück“ im Browser passt die Anzeige zum wiederhergestellten Instrument; widersprechen sich Anzeige und Feld beim Senden, wird erst nachgefragt. N25-08 Reste vor einem Doppelpunkt werden erkannt.
      ============================================================ -->
 <style>
 
@@ -2030,7 +2031,7 @@ nachricht: [nachricht]
 })();
 </script>
 <script>/* bestellung-1 · eigener Block seit Kontakt ind-v13 (Einbau lagert Skripte über 40 KB aus) */
-/* bestellung-1 · Seitenskript zum CF7-Formular „Bestellung & Beratung“ (DE/EN) auf der Kontaktseite · Stand 19.12.2026 (Prüfbericht Header/Footer/Kontakt: F06, F07; Nachprüfung: N01; Nachprüfung 21–24 der Plugins: N21-14, N22-15, N23-16, N24-20)
+/* bestellung-1 · Seitenskript zum CF7-Formular „Bestellung & Beratung“ (DE/EN) auf der Kontaktseite · Stand 19.12.2026 (Prüfbericht Header/Footer/Kontakt: F06, F07; Nachprüfung: N01; Nachprüfung 21–25 der Plugins: N21-14, N22-15, N23-16, N25-04, N25-08, N24-20)
    Feldtabelle: bigfoot-betrieb, docs/formulare/bestellung-1/bestellung-1-feldtabelle.md (4.12.2026).
    Gilt nur im Bereich .bf-bestellung (die Artikelseite hat ihr eigenes Skript im Plugin „Bigfoot Artikelseite“).
    Adresse: art=kaufanfrage|beratung, instrument=…, nachricht=…, artikel=BFG…, quelle=…, ratenzahlung_interesse=…,
@@ -2049,10 +2050,12 @@ nachricht: [nachricht]
   var S = {
     de: { titel: 'Bitte noch ergänzen:', art: 'Was möchtest Du?', vorname: 'Vorname', nachname: 'Nachname',
       email: 'E-Mail (gültige Adresse)', nachricht: 'Deine Nachricht (bei „Beratung & Fragen“)', datenschutz: 'Datenschutzerklärung bestätigen', es: 'Es geht um: ', aendern: 'ändern',
-      alt: 'Deine Nachricht enthält noch Angaben zum vorherigen Instrument (z. B. Setup, Summe, Ratenzahlung) – bitte prüfen. Zum Senden ohne Änderung noch einmal auf „Senden“ klicken.' },
+      alt: 'Deine Nachricht enthält noch Angaben zum vorherigen Instrument (z. B. Setup, Summe, Ratenzahlung) – bitte prüfen. Zum Senden ohne Änderung noch einmal auf „Senden“ klicken.',
+      pruefen: 'Bitte prüfe das Instrument: Im Feld steht jetzt ein anderes als oben angezeigt. Stimmt es, noch einmal auf „Senden“ klicken.' },
     en: { titel: 'Please complete:', art: 'What would you like?', vorname: 'First name', nachname: 'Last name',
       email: 'Email (valid address)', nachricht: 'Your message (for “Advice & questions”)', datenschutz: 'Confirm the privacy policy', es: 'Instrument: ', aendern: 'change',
-      alt: 'Your message still contains details of the previous instrument (e.g. setup, total, instalments) – please check. To send it unchanged, click “Send” again.' }
+      alt: 'Your message still contains details of the previous instrument (e.g. setup, total, instalments) – please check. To send it unchanged, click “Send” again.',
+      pruefen: 'Please check the instrument: the field now shows a different one than displayed above. If it is right, click “Send” again.' }
   }[sp];
 
   function q(sel) { return form.querySelector(sel); }
@@ -2085,7 +2088,7 @@ nachricht: [nachricht]
     var abschnitte = String(t || '').split(/\s*(?:·|—|\n|\.\s)\s*/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length >= 8; });
     /* N24-20: auch gekürzte Reste – je drei aufeinanderfolgende Wörter eines Abschnitts (mindestens 12 Zeichen) */
     var w = String(t || '').split(/\s*(?:·|—|\n)\s*/).map(function (a) { return a.trim().split(/\s+/); });
-    w.forEach(function (ws) { for (var i = 0; i + 2 < ws.length; i++) { var g = ws.slice(i, i + 3).join(' ').replace(/[.,]+$/, ''); if (g.length >= 12 && abschnitte.indexOf(g) < 0) abschnitte.push(g); } });
+    w.forEach(function (ws) { for (var i = 0; i + 2 < ws.length; i++) { var g = ws.slice(i, i + 3).join(' ').replace(/[.,:;!?]+$/, '');   /* N25-08: auch Doppelpunkt am Ende */ if (g.length >= 12 && abschnitte.indexOf(g) < 0) abschnitte.push(g); } });
     return abschnitte;
   }
   function altReste() { var v = wert('nachricht'); return altTeile.filter(function (t) { return v.indexOf(t) > -1; }); }
@@ -2132,6 +2135,16 @@ nachricht: [nachricht]
     if (iFeld) { iFeld.hidden = fest; }
     iZeile.hidden = !fest; iText.textContent = fest ? S.es + name : '';
   }
+  /* N25-04: Nach „Zurück“ im Browser stellt dieser die Eingaben erst nach dem Skript wieder her (z. B. ein geändertes
+     Instrument). Dann die Anzeige an die wiederhergestellten Werte anpassen: anderes Instrument → Kennung und Kaufwerte
+     weg, Feld sichtbar. */
+  function abgleichen() {
+    if (startName && wert('instrument-interesse') !== startName && !iOffen) { iOffen = true; bezugLoesen(true); }
+    aktualisiere();
+  }
+  window.addEventListener('pageshow', abgleichen);
+  window.addEventListener('load', abgleichen);
+  setTimeout(abgleichen, 0);
   form.addEventListener('change', function (e) {
     if (e.target && e.target.name === 'bestellung-art' && art() === 'beratung') { bezugLoesen(false); }   // N21-14: Beratung ohne Kaufwerte
     aktualisiere();
@@ -2165,6 +2178,17 @@ nachricht: [nachricht]
     return f;
   }
   form.addEventListener('submit', function (e) {
+    /* N25-04: Zeigt die Zeile „Es geht um: …“ einen anderen Namen als das Feld, das abgeschickt würde, nicht senden:
+       Feld zeigen, Instrument bestätigen lassen (eigene Texte bleiben) */
+    var gezeigt = iZeile.hidden ? null : iText.textContent.slice(S.es.length);
+    if (gezeigt !== null && gezeigt !== wert('instrument-interesse')) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      iOffen = true; bezugLoesen(true); fehlerAus(); aktualisiere();
+      var hi = document.createElement('b'); hi.textContent = S.pruefen; fehlerBox.appendChild(hi); fehlerBox.hidden = false;
+      var ie = feld('instrument-interesse'); if (ie) { (ie.closest('.feld') || ie).classList.add('bf5-fehlt'); try { ie.focus({ preventScroll: true }); } catch (x) {} }
+      window.scrollTo(0, Math.max(0, fehlerBox.getBoundingClientRect().top + window.pageYOffset - 100));
+      return;
+    }
     /* N21-14: Name und Kennung gehören zusammen – anderer Name → Kennung und Kaufwerte weg; Beratung → keine Kaufwerte */
     if (anderesInstrument()) { bezugLoesen(true); }   // N22-15: auch ohne Kennung
     if (art() !== 'kaufanfrage') { bezugLoesen(false); }
