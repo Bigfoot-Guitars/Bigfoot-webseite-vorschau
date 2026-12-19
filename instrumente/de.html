@@ -1,11 +1,534 @@
-<!doctype html><html><head><meta name="robots" content="noindex"><title>Alle Instrumente (Vorschau) · Bigfoot Guitars</title><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="background:#111"><div style="background:#F5D76E;color:#1D1D1F;font:600 14px/1.4 system-ui,sans-serif;padding:10px 20px;text-align:center">Vorschau Plugin 1.3.3 mit 36 erfundenen Instrumenten. Die Fotos sind zufällig verteilt und passen nicht zu den Namen.</div><div id="bf-bestand" lang="de" data-sprache="de" data-sammlungen="{&quot;vintage&quot;:&quot;Vintage&quot;,&quot;boutique&quot;:&quot;Boutique&quot;,&quot;unter-3kg&quot;:&quot;Unter 3 kg&quot;}" data-typen="{&quot;e-gitarre&quot;:&quot;E-Gitarren&quot;,&quot;akustikgitarre&quot;:&quot;Akustikgitarren&quot;,&quot;e-bass&quot;:&quot;E-Bässe&quot;,&quot;akustikbass&quot;:&quot;Akustikbässe&quot;,&quot;sonstige&quot;:&quot;Sonstige&quot;}" data-fixtyp="" data-fixsammlung="">
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alle Instrumente · Bigfoot Guitars</title><style>html,body{margin:0;background:#111}body>#bf-kopf{position:sticky!important;top:0!important;z-index:100}</style></head><body><script>window.BF_SPRACHE={"aktuell": "de", "de": "../instrumente/de.html", "en": "../instrumente/en.html"};</script><!-- BIGFOOT · CODE-BLOCK HEADER · v15 (06.12.2026, Entwurf: Eine bleibt. im Menü) · Avada Layout Section „NEU – Header“ · Headerhöhe 77 px Desktop / 73 px mobil (= --kopfhoehe), Mobilmenü bis 1260 px -->
+<style>
+/* Bigfoot Sans – selbst gehostet (Dateien per WP-Dateimanager nach /wp-content/uploads/fonts/bigfoot-sans/).
+   Steht im Header-Block, weil der Header auf jeder Seite lädt. Relative Pfade, keine Domain. */
+@font-face{font-family:"Bigfoot Sans";src:url("/wp-content/uploads/fonts/bigfoot-sans/BigfootSans-Variable.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Bigfoot Sans";src:url("/wp-content/uploads/fonts/bigfoot-sans/BigfootSans-Italic-Variable.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+
+#bf-kopf{
+  --k-grund:#1F1813; --k-flaeche:#271E17; --k-text:#EEEAE3; --k-text-2:#A8A096;
+  --k-linie:rgba(238,234,227,.12); --k-messing:#C2A06A; --k-hoehe:76px;
+  position:relative; z-index:50; background:var(--k-grund); color:var(--k-text);
+  font-family:"Bigfoot Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  border-bottom:1px solid var(--k-linie);
+}
+#bf-kopf *,#bf-kopf *::before,#bf-kopf *::after{box-sizing:border-box}
+#bf-kopf a{color:inherit;text-decoration:none}
+#bf-kopf [hidden]{display:none!important}
+#bf-kopf .k-innen{max-width:1320px;margin:0 auto;height:var(--k-hoehe);padding:0 28px;display:flex;align-items:center;gap:28px}
+
+/* Wortmarke: Original-SVG inline (weiße Fassung) */
+#bf-kopf .k-marke{display:flex;align-items:center;flex-shrink:0;line-height:0}
+#bf-kopf .k-logo{display:block;width:212px;height:auto;overflow:visible}
+@media (max-width:1260px){#bf-kopf .k-logo{width:204px}}
+@media (max-width:359px){#bf-kopf .k-logo{width:172px}#bf-kopf .k-innen{gap:8px}}
+#bf-kopf .k-wort{display:flex;align-items:center;font-size:23px;letter-spacing:-.03em}
+#bf-kopf .k-wort b{font-weight:650}
+#bf-kopf .k-wort i{font-style:normal;font-weight:400}
+#bf-kopf .k-strich{display:inline-block;width:1px;height:.95em;background:currentColor;margin:0 .32em;opacity:.7}
+#bf-kopf .k-claim{font-size:10.5px;color:var(--k-text-2);margin-top:6px;letter-spacing:.01em}
+
+/* Hauptmenü */
+#bf-kopf .k-nav{margin-left:auto;height:100%}
+#bf-kopf .k-liste{display:flex;align-items:stretch;height:100%;margin:0;padding:0;list-style:none;gap:2px}
+#bf-kopf .k-punkt{position:relative;display:flex;align-items:center}
+#bf-kopf .k-link{display:flex;align-items:center;gap:6px;height:100%;padding:0 11px;white-space:nowrap;font:inherit;font-size:15px;font-weight:500;color:var(--k-text);background:none;border:0;cursor:pointer;position:relative}
+#bf-kopf .k-link::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--k-messing);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+#bf-kopf:not(.tafel-offen) .k-link:hover::after,#bf-kopf .k-link[aria-current="page"]::after,#bf-kopf .k-punkt.ist-aktiv>.k-link::after,#bf-kopf .k-punkt.offen>.k-link::after{transform:scaleX(1)}
+#bf-kopf .k-pfeil{width:9px;height:9px;opacity:.6;transition:transform .2s}
+#bf-kopf .k-punkt.offen .k-pfeil{transform:rotate(180deg)}
+
+/* Aufklapp-Tafel */
+#bf-kopf .k-tafel{position:absolute;top:100%;left:0;min-width:320px;padding:12px;margin:0;list-style:none;background:var(--k-flaeche);border:1px solid var(--k-linie);border-top:0;border-radius:0 0 14px 14px;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s,transform .16s,visibility .16s}
+#bf-kopf .k-punkt.offen .k-tafel{opacity:1;visibility:visible;transform:none;transition:opacity .16s,transform .16s,visibility 0s}
+/* Ohne JavaScript: Tafeln per Maus und Tastatur (Fallback). Mit JavaScript steuert ausschließlich das Script. */
+#bf-kopf:not(.js) .k-punkt:hover .k-tafel,#bf-kopf:not(.js) .k-punkt:focus-within .k-tafel{opacity:1;visibility:visible;transform:none}
+#bf-kopf:not(.js) .k-suche{display:none}
+#bf-kopf .k-tafel a{display:block;padding:10px 12px;border-radius:10px}
+#bf-kopf .k-tafel a:hover{background:rgba(238,234,227,.06)}
+#bf-kopf .k-tafel strong{display:block;font-size:15px;font-weight:600}
+#bf-kopf .k-tafel span{display:block;font-size:13px;color:var(--k-text-2);margin-top:2px;line-height:1.35}
+
+/* Aktionen rechts */
+#bf-kopf .k-aktionen{display:flex;align-items:center;gap:10px;flex-shrink:0}
+#bf-kopf .k-rund{width:42px;height:42px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:none;border:1px solid var(--k-linie);color:var(--k-text);cursor:pointer}
+#bf-kopf .k-rund:hover{border-color:var(--k-text-2)}
+#bf-kopf .k-rund svg{width:18px;height:18px}
+#bf-kopf .k-pill{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;background:var(--k-text);color:var(--k-grund);font-size:14.5px;font-weight:600;white-space:nowrap}
+#bf-kopf .k-pill:hover{background:#FFFFFF}
+#bf-kopf .k-burger{display:none}
+#bf-kopf .k-nojs{display:none;align-items:center;height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--k-linie);font-size:15px;font-weight:600;color:var(--k-text)}
+
+/* Suchfeld */
+#bf-kopf .k-suchfeld{display:none;position:absolute;left:0;right:0;top:100%;background:var(--k-flaeche);border-bottom:1px solid var(--k-linie);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#bf-kopf.such-offen .k-suchfeld{display:block}
+#bf-kopf .k-suchform{max-width:1320px;margin:0 auto;padding:22px 28px;display:flex;align-items:center;gap:16px}
+#bf-kopf .k-suchlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#bf-kopf .k-suchinput{flex:1;min-width:0;font:inherit;font-size:22px;letter-spacing:-.02em;color:var(--k-text);background:transparent;border:0;border-bottom:1px solid var(--k-linie);padding:10px 2px;border-radius:0;-webkit-appearance:none;appearance:none}
+#bf-kopf .k-suchinput::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+#bf-kopf .k-suchinput::placeholder{color:var(--k-text-2)}
+#bf-kopf .k-suchinput:focus{outline:none;border-bottom-color:var(--k-messing)}
+#bf-kopf .k-suchknopf{border:0;cursor:pointer;font-family:inherit}
+#bf-kopf.such-offen .k-suche{border-color:var(--k-text-2)}
+@media (max-width:1260px){#bf-kopf .k-suchform{padding:16px 18px;gap:10px}#bf-kopf .k-suchinput{font-size:18px}#bf-kopf .k-suchfeld .k-pill{display:inline-flex}}
+#bf-kopf a:focus-visible,#bf-kopf button:focus-visible{outline:2px solid var(--k-messing);outline-offset:3px;border-radius:8px}
+
+/* Mobil-Tafel */
+#bf-kopf .k-mobil{display:none}
+@media (max-width:1260px){
+  #bf-kopf{--k-hoehe:72px}
+  #bf-kopf .k-innen{padding:0 18px;gap:12px}
+  #bf-kopf .k-nav,#bf-kopf .k-pill{display:none}
+  #bf-kopf .k-aktionen{margin-left:auto}
+  #bf-kopf .k-burger{display:inline-flex}
+  #bf-kopf .k-burger .k-auf,#bf-kopf.menue-offen .k-burger .k-zu{display:none}
+  #bf-kopf.menue-offen .k-burger .k-auf{display:inline}
+  #bf-kopf .k-wort{font-size:20px}
+  #bf-kopf .k-claim{font-size:9.5px;margin-top:5px}
+  #bf-kopf .k-mobil{position:fixed;left:0;right:0;top:var(--k-hoehe);bottom:0;background:var(--k-grund);overflow-y:auto;padding:8px 18px 32px;border-top:1px solid var(--k-linie)}
+  #bf-kopf.menue-offen .k-mobil{display:block}
+  /* Ohne JavaScript: Burger aus, stattdessen ein Link zur Navigation im Footer */
+  #bf-kopf:not(.js) .k-burger{display:none}
+  #bf-kopf:not(.js) .k-nojs{display:inline-flex}
+  #bf-kopf .k-mobil details{border-bottom:1px solid var(--k-linie)}
+  #bf-kopf .k-mobil summary,#bf-kopf .k-mobil>a{display:flex;justify-content:space-between;align-items:center;padding:18px 2px;font-size:20px;font-weight:600;letter-spacing:-.02em;list-style:none;cursor:pointer}
+  #bf-kopf .k-mobil>a{border-bottom:1px solid var(--k-linie)}
+  #bf-kopf .k-mobil summary::-webkit-details-marker{display:none}
+  #bf-kopf .k-mobil summary .k-pfeil{width:12px;height:12px}
+  #bf-kopf .k-mobil details[open] summary .k-pfeil{transform:rotate(180deg)}
+  #bf-kopf .k-mobil details a{display:block;padding:10px 2px 10px 14px;font-size:16px;color:var(--k-text-2)}
+  #bf-kopf .k-mobil details div{padding-bottom:14px}
+  #bf-kopf .k-mobil .k-pill{display:flex;justify-content:center;margin-top:26px;height:52px;font-size:16px}
+  #bf-kopf .k-mobil .k-kontaktzeile{margin-top:18px;font-size:14px;color:var(--k-text-2);line-height:1.6;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){#bf-kopf *{transition:none!important}}
+
+/* v11–v13 · Sprachumschalter DE/EN: erscheint nur, wenn es die andere Fassung gibt (window.BF_SPRACHE aus dem Plugin „Bigfoot Seiten“) */
+#bf-kopf .k-sprache{width:42px;height:42px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--k-linie);color:var(--k-text);font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none}
+#bf-kopf .k-sprache:hover{border-color:var(--k-text-2)}
+#bf-kopf .k-sprache[hidden]{display:none}
+@media (max-width:389px){#bf-kopf .k-sprache{display:none}}
+/* v12 · Sprachknopf mit Fahne (Felix 6.12.): Fahne abgedunkelt im Kreis, Kürzel weiß darüber */
+#bf-kopf .k-sprache{position:relative;overflow:hidden;padding:0}
+#bf-kopf .k-sprache .k-fahne{position:absolute;inset:0;opacity:.55}
+#bf-kopf .k-sprache .k-fahne svg{display:block}
+#bf-kopf .k-sprache b{position:relative;color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;text-shadow:0 0 3px rgba(0,0,0,.9),0 0 1px #000}
+/* 390–429 px mit Sprachknopf: 14 + 184 Logo + 10 + 3 × 42 + 2 × 6 + 14 = 360 px (Prüfbericht 06.12., F08 nachgemessen) */
+@media (min-width:390px) and (max-width:429px){#bf-kopf .k-logo{width:184px}#bf-kopf .k-aktionen{gap:6px}#bf-kopf .k-innen{padding:0 14px;gap:10px}}
+@media (max-width:379px){#bf-kopf .k-logo{width:166px}#bf-kopf .k-innen{padding:0 12px;gap:8px}#bf-kopf .k-aktionen{gap:6px}}
+@media (max-width:330px){#bf-kopf .k-logo{width:150px}}
+@media (min-width:1261px) and (max-width:1359px){#bf-kopf .k-link{padding:0 8px}#bf-kopf .k-innen{gap:20px}}
+
+#bf-kopf .k-mobil .k-sprache-mobil{display:block;margin-top:14px;text-align:center;font-size:15px;color:var(--k-text-2)}
+#bf-kopf .k-mobil .k-sprache-mobil[hidden]{display:none}
+</style>
+
+<header id="bf-kopf">
+  <div class="k-innen">
+    <a class="k-marke" href="../start/de.html" aria-label="Bigfoot Guitars – zur Startseite">
+      <svg class="k-logo" viewBox="0 -12 7524 1640" overflow="visible" role="img" aria-label="Bigfoot Guitars – Selected, Plek optimized" xmlns="http://www.w3.org/2000/svg"><g fill="#FFFFFF">
+    <g transform="translate(-97.0,810.0)">
+      <path d="M97.0 0.0H343.0C507.0 0.0 625.0 -70.0 625.0 -216.0C625.0 -316.0 564.0 -374.0 480.0 -391.0V-396.0C547.0 -418.0 585.0 -485.0 585.0 -556.0C585.0 -688.0 476.0 -737.0 326.0 -737.0H97.0ZM213.0 -429.0V-646.0H315.0C419.0 -646.0 471.0 -616.0 471.0 -540.0C471.0 -471.0 424.0 -429.0 312.0 -429.0ZM213.0 -91.0V-341.0H330.0C447.0 -341.0 511.0 -304.0 511.0 -222.0C511.0 -132.0 445.0 -91.0 330.0 -91.0Z M794.0 0.0H909.0V-551.0H794.0ZM852.0 -653.0C894.0 -653.0 923.0 -680.0 923.0 -723.0C923.0 -763.0 894.0 -791.0 852.0 -791.0C809.0 -791.0 780.0 -763.0 780.0 -723.0C780.0 -680.0 809.0 -653.0 852.0 -653.0Z M1311.0 247.0C1487.0 247.0 1598.0 161.0 1598.0 54.0C1598.0 -39.0 1530.0 -79.0 1401.0 -79.0H1299.0C1229.0 -79.0 1207.0 -101.0 1207.0 -133.0C1207.0 -160.0 1220.0 -175.0 1237.0 -190.0C1261.0 -180.0 1290.0 -174.0 1314.0 -174.0C1429.0 -174.0 1520.0 -243.0 1520.0 -364.0C1520.0 -405.0 1505.0 -441.0 1485.0 -464.0H1589.0V-551.0H1394.0C1373.0 -558.0 1345.0 -564.0 1314.0 -564.0C1200.0 -564.0 1101.0 -491.0 1101.0 -367.0C1101.0 -301.0 1136.0 -249.0 1174.0 -220.0V-216.0C1142.0 -195.0 1112.0 -158.0 1112.0 -114.0C1112.0 -70.0 1134.0 -41.0 1162.0 -22.0V-18.0C1111.0 13.0 1082.0 56.0 1082.0 102.0C1082.0 198.0 1178.0 247.0 1311.0 247.0ZM1314.0 -249.0C1257.0 -249.0 1210.0 -293.0 1210.0 -367.0C1210.0 -441.0 1256.0 -483.0 1314.0 -483.0C1372.0 -483.0 1418.0 -440.0 1418.0 -367.0C1418.0 -293.0 1371.0 -249.0 1314.0 -249.0ZM1327.0 171.0C1236.0 171.0 1181.0 138.0 1181.0 85.0C1181.0 57.0 1194.0 29.0 1227.0 5.0C1250.0 11.0 1275.0 13.0 1301.0 13.0H1384.0C1450.0 13.0 1486.0 27.0 1486.0 73.0C1486.0 124.0 1423.0 171.0 1327.0 171.0Z M1684.0 -458.0H1759.0V0.0H1874.0V-458.0H1985.0V-551.0H1874.0V-620.0C1874.0 -686.0 1898.0 -718.0 1947.0 -718.0C1966.0 -718.0 1988.0 -714.0 2007.0 -705.0L2030.0 -792.0C2005.0 -802.0 1971.0 -810.0 1933.0 -810.0C1811.0 -810.0 1759.0 -732.0 1759.0 -619.0V-550.0L1684.0 -544.0Z M2347.0 14.0C2483.0 14.0 2605.0 -92.0 2605.0 -275.0C2605.0 -458.0 2483.0 -564.0 2347.0 -564.0C2210.0 -564.0 2087.0 -458.0 2087.0 -275.0C2087.0 -92.0 2210.0 14.0 2347.0 14.0ZM2347.0 -82.0C2260.0 -82.0 2206.0 -158.0 2206.0 -275.0C2206.0 -391.0 2260.0 -469.0 2347.0 -469.0C2433.0 -469.0 2487.0 -391.0 2487.0 -275.0C2487.0 -158.0 2433.0 -82.0 2347.0 -82.0Z M3002.0 14.0C3138.0 14.0 3260.0 -92.0 3260.0 -275.0C3260.0 -458.0 3138.0 -564.0 3002.0 -564.0C2865.0 -564.0 2742.0 -458.0 2742.0 -275.0C2742.0 -92.0 2865.0 14.0 3002.0 14.0ZM3002.0 -82.0C2915.0 -82.0 2861.0 -158.0 2861.0 -275.0C2861.0 -391.0 2915.0 -469.0 3002.0 -469.0C3088.0 -469.0 3142.0 -391.0 3142.0 -275.0C3142.0 -158.0 3088.0 -82.0 3002.0 -82.0Z M3621.0 14.0C3661.0 14.0 3699.0 3.0 3729.0 -7.0L3708.0 -92.0C3692.0 -86.0 3668.0 -79.0 3650.0 -79.0C3592.0 -79.0 3569.0 -113.0 3569.0 -179.0V-458.0H3712.0V-551.0H3569.0V-703.0H3473.0L3460.0 -551.0L3374.0 -544.0V-458.0H3454.0V-180.0C3454.0 -64.0 3498.0 14.0 3621.0 14.0Z"/>
+      <rect x="3955.0" y="-810.0" width="26" height="1057.0"/>
+      <path d="M4567.0 13.0C4664.0 13.0 4740.0 -21.0 4786.0 -69.0V-363.0H4559.0V-312.0H4728.0V-93.0C4695.0 -60.0 4635.0 -41.0 4573.0 -41.0C4409.0 -41.0 4313.0 -168.0 4313.0 -366.0C4313.0 -564.0 4415.0 -688.0 4577.0 -688.0C4655.0 -688.0 4706.0 -655.0 4743.0 -615.0L4777.0 -654.0C4738.0 -696.0 4675.0 -742.0 4576.0 -742.0C4384.0 -742.0 4251.0 -598.0 4251.0 -365.0C4251.0 -133.0 4380.0 13.0 4567.0 13.0Z M5157.0 13.0C5231.0 13.0 5286.0 -28.0 5338.0 -88.0H5340.0L5345.0 0.0H5395.0V-534.0H5336.0V-143.0C5276.0 -71.0 5231.0 -39.0 5170.0 -39.0C5088.0 -39.0 5054.0 -90.0 5054.0 -200.0V-534.0H4995.0V-193.0C4995.0 -55.0 5047.0 13.0 5157.0 13.0Z M5633.0 0.0H5691.0V-534.0H5633.0ZM5663.0 -658.0C5689.0 -658.0 5709.0 -676.0 5709.0 -707.0C5709.0 -735.0 5689.0 -754.0 5663.0 -754.0C5636.0 -754.0 5617.0 -735.0 5617.0 -707.0C5617.0 -676.0 5636.0 -658.0 5663.0 -658.0Z M6080.0 13.0C6104.0 13.0 6138.0 4.0 6169.0 -7.0L6155.0 -53.0C6137.0 -44.0 6110.0 -37.0 6090.0 -37.0C6019.0 -37.0 6001.0 -80.0 6001.0 -147.0V-484.0H6154.0V-534.0H6001.0V-687.0H5952.0L5945.0 -534.0L5861.0 -528.0V-484.0H5943.0V-151.0C5943.0 -53.0 5975.0 13.0 6080.0 13.0Z M6440.0 13.0C6509.0 13.0 6572.0 -24.0 6625.0 -68.0H6629.0L6635.0 0.0H6683.0V-338.0C6683.0 -456.0 6638.0 -547.0 6510.0 -547.0C6424.0 -547.0 6350.0 -505.0 6310.0 -478.0L6335.0 -435.0C6373.0 -462.0 6433.0 -496.0 6503.0 -496.0C6604.0 -496.0 6626.0 -414.0 6624.0 -335.0C6390.0 -309.0 6285.0 -252.0 6285.0 -135.0C6285.0 -35.0 6354.0 13.0 6440.0 13.0ZM6452.0 -37.0C6392.0 -37.0 6343.0 -64.0 6343.0 -138.0C6343.0 -219.0 6414.0 -269.0 6624.0 -292.0V-119.0C6562.0 -65.0 6511.0 -37.0 6452.0 -37.0Z M6909.0 0.0H6967.0V-358.0C7007.0 -457.0 7063.0 -493.0 7110.0 -493.0C7131.0 -493.0 7142.0 -490.0 7159.0 -484.0L7171.0 -536.0C7154.0 -544.0 7138.0 -547.0 7117.0 -547.0C7055.0 -547.0 7003.0 -501.0 6966.0 -435.0H6964.0L6957.0 -534.0H6909.0Z M7439.0 13.0C7557.0 13.0 7621.0 -57.0 7621.0 -139.0C7621.0 -242.0 7532.0 -271.0 7450.0 -302.0C7388.0 -325.0 7330.0 -348.0 7330.0 -406.0C7330.0 -454.0 7367.0 -498.0 7446.0 -498.0C7498.0 -498.0 7536.0 -477.0 7572.0 -450.0L7602.0 -490.0C7563.0 -523.0 7506.0 -547.0 7447.0 -547.0C7334.0 -547.0 7272.0 -481.0 7272.0 -403.0C7272.0 -311.0 7357.0 -279.0 7435.0 -250.0C7496.0 -228.0 7564.0 -199.0 7564.0 -136.0C7564.0 -81.0 7523.0 -36.0 7441.0 -36.0C7369.0 -36.0 7320.0 -64.0 7275.0 -102.0L7243.0 -60.0C7292.0 -20.0 7361.0 13.0 7439.0 13.0Z"/>
+    </g>
+    <g transform="translate(0,1280.0) scale(0.40000)">
+      <path d="M304.0 13.0C457.0 13.0 553.0 -79.0 553.0 -195.0C553.0 -304.0 487.0 -354.0 402.0 -391.0L298.0 -436.0C241.0 -460.0 176.0 -487.0 176.0 -559.0C176.0 -624.0 230.0 -665.0 313.0 -665.0C381.0 -665.0 435.0 -639.0 480.0 -597.0L528.0 -656.0C477.0 -709.0 400.0 -746.0 313.0 -746.0C180.0 -746.0 82.0 -665.0 82.0 -552.0C82.0 -445.0 163.0 -393.0 231.0 -364.0L336.0 -318.0C406.0 -287.0 459.0 -263.0 459.0 -187.0C459.0 -116.0 402.0 -68.0 305.0 -68.0C229.0 -68.0 155.0 -104.0 103.0 -159.0L48.0 -95.0C111.0 -29.0 200.0 13.0 304.0 13.0Z M913.2 0.0H1346.2V-79.0H1005.2V-346.0H1283.2V-425.0H1005.2V-655.0H1335.2V-733.0H913.2Z M1718.5 0.0H2131.5V-79.0H1810.5V-733.0H1718.5Z M2477.8 0.0H2910.8V-79.0H2569.8V-346.0H2847.8V-425.0H2569.8V-655.0H2899.8V-733.0H2477.8Z M3559.0 13.0C3654.0 13.0 3726.0 -25.0 3784.0 -92.0L3733.0 -151.0C3686.0 -99.0 3633.0 -68.0 3563.0 -68.0C3423.0 -68.0 3335.0 -184.0 3335.0 -369.0C3335.0 -552.0 3428.0 -665.0 3566.0 -665.0C3629.0 -665.0 3677.0 -637.0 3716.0 -596.0L3766.0 -656.0C3724.0 -703.0 3654.0 -746.0 3565.0 -746.0C3379.0 -746.0 3240.0 -603.0 3240.0 -366.0C3240.0 -128.0 3376.0 13.0 3559.0 13.0Z M4289.2 0.0H4382.2V-655.0H4604.2V-733.0H4067.2V-655.0H4289.2Z M4952.5 0.0H5385.5V-79.0H5044.5V-346.0H5322.5V-425.0H5044.5V-655.0H5374.5V-733.0H4952.5Z M5757.8 0.0H5944.8C6165.8 0.0 6285.8 -137.0 6285.8 -369.0C6285.8 -603.0 6165.8 -733.0 5940.8 -733.0H5757.8ZM5849.8 -76.0V-658.0H5932.8C6105.8 -658.0 6190.8 -555.0 6190.8 -369.0C6190.8 -184.0 6105.8 -76.0 5932.8 -76.0Z M7277.2 -293.0C7313.2 -293.0 7344.2 -323.0 7344.2 -363.0C7344.2 -405.0 7313.2 -434.0 7277.2 -434.0C7241.2 -434.0 7212.2 -405.0 7212.2 -363.0C7212.2 -323.0 7241.2 -293.0 7277.2 -293.0Z M8319.8 0.0H8411.8V-292.0H8532.8C8693.8 -292.0 8802.8 -363.0 8802.8 -518.0C8802.8 -678.0 8692.8 -733.0 8528.8 -733.0H8319.8ZM8411.8 -367.0V-658.0H8516.8C8645.8 -658.0 8710.8 -625.0 8710.8 -518.0C8710.8 -413.0 8649.8 -367.0 8520.8 -367.0Z M9169.0 0.0H9582.0V-79.0H9261.0V-733.0H9169.0Z M9928.2 0.0H10361.2V-79.0H10020.2V-346.0H10298.2V-425.0H10020.2V-655.0H10350.2V-733.0H9928.2Z M10733.5 0.0H10825.5V-232.0L10951.5 -382.0L11171.5 0.0H11274.5L11009.5 -455.0L11239.5 -733.0H11134.5L10827.5 -365.0H10825.5V-733.0H10733.5Z M12306.0 13.0C12490.0 13.0 12619.0 -134.0 12619.0 -369.0C12619.0 -604.0 12490.0 -746.0 12306.0 -746.0C12122.0 -746.0 11993.0 -604.0 11993.0 -369.0C11993.0 -134.0 12122.0 13.0 12306.0 13.0ZM12306.0 -68.0C12174.0 -68.0 12088.0 -186.0 12088.0 -369.0C12088.0 -552.0 12174.0 -665.0 12306.0 -665.0C12438.0 -665.0 12524.0 -552.0 12524.0 -369.0C12524.0 -186.0 12438.0 -68.0 12306.0 -68.0Z M12994.2 0.0H13086.2V-292.0H13207.2C13368.2 -292.0 13477.2 -363.0 13477.2 -518.0C13477.2 -678.0 13367.2 -733.0 13203.2 -733.0H12994.2ZM13086.2 -367.0V-658.0H13191.2C13320.2 -658.0 13385.2 -625.0 13385.2 -518.0C13385.2 -413.0 13324.2 -367.0 13195.2 -367.0Z M13995.5 0.0H14088.5V-655.0H14310.5V-733.0H13773.5V-655.0H13995.5Z M14658.8 0.0H14750.8V-733.0H14658.8Z M15168.0 0.0H15251.0V-406.0C15251.0 -469.0 15245.0 -558.0 15239.0 -622.0H15243.0L15302.0 -455.0L15441.0 -74.0H15503.0L15641.0 -455.0L15700.0 -622.0H15704.0C15699.0 -558.0 15692.0 -469.0 15692.0 -406.0V0.0H15778.0V-733.0H15667.0L15527.0 -341.0C15510.0 -291.0 15495.0 -239.0 15476.0 -188.0H15472.0C15454.0 -239.0 15438.0 -291.0 15419.0 -341.0L15279.0 -733.0H15168.0Z M16196.2 0.0H16288.2V-733.0H16196.2Z M16654.5 0.0H17160.5V-79.0H16768.5L17155.5 -678.0V-733.0H16689.5V-655.0H17041.5L16654.5 -56.0Z M17524.8 0.0H17957.8V-79.0H17616.8V-346.0H17894.8V-425.0H17616.8V-655.0H17946.8V-733.0H17524.8Z M18330.0 0.0H18517.0C18738.0 0.0 18858.0 -137.0 18858.0 -369.0C18858.0 -603.0 18738.0 -733.0 18513.0 -733.0H18330.0ZM18422.0 -76.0V-658.0H18505.0C18678.0 -658.0 18763.0 -555.0 18763.0 -369.0C18763.0 -184.0 18678.0 -76.0 18505.0 -76.0Z" transform="translate(-48.0,746.0)"/>
+    </g>
+  </g></svg>
+    </a>
+
+    <nav class="k-nav" aria-label="Hauptmenü">
+      <ul class="k-liste">
+        <li class="k-punkt">
+          <button class="k-link" type="button" aria-expanded="false" aria-controls="k-t1">Instrumente
+            <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <ul class="k-tafel" id="k-t1">
+            <li><a href="../instrumente/de.html"><strong>Alle Instrumente</strong><span>Der ganze Bestand mit Filtern</span></a></li>
+            <li><a href="../instrumente/de.html?sort=neu"><strong>Neu im Bestand</strong><span>Die neuesten Zugänge</span></a></li>
+            <li><a href="../duell/de.html"><strong>Eine bleibt.</strong><span>Zwei nebeneinander vergleichen, bis Deine übrig ist</span></a></li>
+            <li><a href="../instrumente/de.html"><strong>Sammlungen</strong><span>Unter 3 Kilo, Left Hand, Japan-Klassiker …</span></a></li>
+            <li><a href="../sold/de.html"><strong>Sold Gallery</strong><span>Was schon ein neues Zuhause hat</span></a></li>
+            <li><a href="../seriennummern/de.html"><strong>Seriennummern-Decoder</strong><span>Baujahr und Herkunft bestimmen</span></a></li>
+          </ul>
+        </li>
+        <li class="k-punkt">
+          <button class="k-link" type="button" aria-expanded="false" aria-controls="k-t2">Werkstatt
+            <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <ul class="k-tafel" id="k-t2">
+            <li><a href="../werkstatt/de.html"><strong>Werkstattleistungen</strong><span>Setup-Optimierung und Reparatur</span></a></li>
+            <li><a href="../plek/de.html"><strong>PLEK</strong><span>Wie wir messen und entscheiden</span></a></li>
+            <li><a href="../plek-kann/de.html"><strong>Was die PLEK kann</strong><span>Und was nicht: Einsatzfälle und Irrtümer</span></a></li>
+            <li><a href="../plek-scan/de.html"><strong>PLEK-Scan lesen</strong><span>Deinen Messbericht verstehen</span></a></li>
+            <li><a href="../gauge/de.html"><strong>Neck Relief Tool</strong><span>Halskrümmung selbst prüfen</span></a></li>
+            <li><a href="../schwarz/de.html"><strong>Schwarz Guitarparts</strong><span>St.Helens-Parts, bei uns eingebaut</span></a></li>
+          </ul>
+        </li>
+        <li class="k-punkt">
+          <button class="k-link" type="button" aria-expanded="false" aria-controls="k-t4">Prüfen &amp; Bewerten
+            <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <ul class="k-tafel" id="k-t4">
+            <li><a href="../verified/de.html"><strong>Bigfoot Verified</strong><span>Prüfung und Dokumentation</span></a></li>
+            <li><a href="../expertise/de.html"><strong>Expertise</strong><span>Bewertung und Gutachten</span></a></li>
+            <li><a href="../rosewood/de.html"><strong>Brazilian Rosewood</strong><span>CITES-Dokumentation</span></a></li>
+          </ul>
+        </li>
+        <li class="k-punkt"><a class="k-link" href="../verkaufen/de.html">Verkaufen</a></li>
+        <li class="k-punkt">
+          <button class="k-link" type="button" aria-expanded="false" aria-controls="k-t3">Über uns
+            <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <ul class="k-tafel" id="k-t3">
+            <li><a href="../ueber-uns/de.html"><strong>Team und Werkstatt</strong><span>Wer bei Bigfoot arbeitet</span></a></li>
+            <li><a href="../praesentation/de.html"><strong>So fotografieren wir</strong><span>Unsere Fotodokumentation</span></a></li>
+            <li><a href="../ueber-uns/de.html#jobs"><strong>Jobs</strong><span>Wir suchen Verstärkung</span></a></li>
+          </ul>
+        </li>
+        <li class="k-punkt"><a class="k-link" href="../kontakt/de.html">Kontakt</a></li>
+      </ul>
+    </nav>
+
+    <div class="k-aktionen">
+      <button class="k-rund k-suche" type="button" aria-label="Suche öffnen" aria-expanded="false" aria-controls="k-suchfeld">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <a class="k-sprache" href="#" hidden hreflang="en" lang="en-GB" aria-label="English version"><span class="k-fahne"><svg viewBox="0 0 60 30" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="k-fahne-uk"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#k-fahne-uk)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></span><b>EN</b></a>
+      <a class="k-pill" href="../kontakt/de.html?anlass=termin">Termin vereinbaren</a>
+      <button class="k-rund k-burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="k-mobil">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path class="k-zu" d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="k-auf" d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <a class="k-nojs" href="#bf-fuss">Menü</a>
+    </div>
+  </div>
+
+
+  <!-- SUCHE: vorerst WordPress-Suche (/?s=). Später hier die KI-Suche anschließen. -->
+  <div class="k-suchfeld" id="k-suchfeld">
+    <form class="k-suchform" role="search" method="get" action="/">
+      <label class="k-suchlabel" for="k-suchinput">Suche</label>
+      <input class="k-suchinput" id="k-suchinput" type="search" name="s" placeholder="Modell, Marke oder Leistung" autocomplete="off">
+      <button class="k-pill k-suchknopf" type="submit">Suchen</button>
+    </form>
+  </div>
+  <nav class="k-mobil" id="k-mobil" aria-label="Hauptmenü">
+    <details><summary>Instrumente <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+      <div><a href="../instrumente/de.html">Alle Instrumente</a><a href="../instrumente/de.html?sort=neu">Neu im Bestand</a><a href="../duell/de.html">Eine bleibt.</a><a href="../instrumente/de.html">Sammlungen</a><a href="../sold/de.html">Sold Gallery</a><a href="../seriennummern/de.html">Seriennummern-Decoder</a></div></details>
+    <details><summary>Werkstatt <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+      <div><a href="../werkstatt/de.html">Werkstattleistungen</a><a href="../plek/de.html">PLEK</a><a href="../plek-kann/de.html">Was die PLEK kann</a><a href="../plek-scan/de.html">PLEK-Scan lesen</a><a href="../gauge/de.html">Neck Relief Tool</a><a href="../schwarz/de.html">Schwarz Guitarparts</a></div></details>
+    <details><summary>Prüfen &amp; Bewerten <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+      <div><a href="../verified/de.html">Bigfoot Verified</a><a href="../expertise/de.html">Expertise</a><a href="../rosewood/de.html">Brazilian Rosewood</a></div></details>
+    <a href="../verkaufen/de.html">Verkaufen</a>
+    <details><summary>Über uns <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+      <div><a href="../ueber-uns/de.html">Team und Werkstatt</a><a href="../praesentation/de.html">So fotografieren wir</a><a href="../ueber-uns/de.html#jobs">Jobs</a></div></details>
+    <a href="../kontakt/de.html">Kontakt</a>
+    <a class="k-pill" href="../kontakt/de.html?anlass=termin">Termin vereinbaren</a>
+    <p class="k-kontaktzeile">05254 9273057 · info@bigfoot-guitars.de</p>
+    <a class="k-sprache-mobil" href="#" hidden hreflang="en" lang="en-GB">English version</a>
+  </nav>
+</header>
+
+<script>
+(function(){
+  var kopf = document.getElementById('bf-kopf');
+  if (!kopf) { return; }
+  kopf.classList.add('js');
+
+  var punkte = kopf.querySelectorAll('.k-punkt');
+  var burger = kopf.querySelector('.k-burger');
+  var suche = kopf.querySelector('.k-suche');
+  var suchform = kopf.querySelector('.k-suchform');
+  var suchinput = kopf.querySelector('.k-suchinput');
+  var mobil = kopf.querySelector('.k-mobil');
+  var wurzel = document.documentElement;
+  var mausMedia = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
+  var mobilMedia = window.matchMedia ? window.matchMedia('(max-width: 1260px)') : null;
+  var gesperrt = false;
+  var vorherOverflow = '';
+
+  function istMobil(){ return mobilMedia ? mobilMedia.matches : false; }
+  function hatMaus(){ return mausMedia ? mausMedia.matches : false; }
+  function knopfVon(p){ return p.querySelector('button.k-link'); }
+
+  /* ---------- Tafeln (Desktop) ---------- */
+  function tafelZu(p){
+    if (p.timer) { clearTimeout(p.timer); p.timer = null; }
+    p.classList.remove('offen');
+    p.removeAttribute('data-weg');
+    var b = knopfVon(p);
+    if (b) { b.setAttribute('aria-expanded','false'); }
+    if (!kopf.querySelector('.k-punkt.offen')) { kopf.classList.remove('tafel-offen'); }
+  }
+  function alleZu(ausser){
+    for (var i = 0; i < punkte.length; i++) {
+      if (punkte[i] !== ausser) { tafelZu(punkte[i]); }
+    }
+  }
+  function tafelAuf(p, weg){
+    alleZu(p);
+    sucheZu(false);
+    p.classList.add('offen');
+    p.setAttribute('data-weg', weg);
+    var b = knopfVon(p);
+    if (b) { b.setAttribute('aria-expanded','true'); }
+    kopf.classList.add('tafel-offen');
+  }
+
+  /* ---------- Scrollsperre: nur die eigene Sperre setzen und aufheben ---------- */
+  function sperren(){
+    if (gesperrt) { return; }
+    vorherOverflow = wurzel.style.overflow;
+    wurzel.style.overflow = 'hidden';
+    gesperrt = true;
+  }
+  function entsperren(){
+    if (!gesperrt) { return; }
+    wurzel.style.overflow = vorherOverflow;
+    gesperrt = false;
+  }
+
+  /* ---------- Suche ---------- */
+  function sucheZu(fokus){
+    if (!kopf.classList.contains('such-offen')) { return; }
+    kopf.classList.remove('such-offen');
+    if (suche) {
+      suche.setAttribute('aria-expanded','false');
+      suche.setAttribute('aria-label','Suche öffnen');
+      if (fokus) { suche.focus(); }
+    }
+  }
+  function sucheAuf(){
+    alleZu(null);
+    mobilZu(false);
+    kopf.classList.add('such-offen');
+    if (suche) { suche.setAttribute('aria-expanded','true'); suche.setAttribute('aria-label','Suche schließen'); }
+    if (suchinput) { suchinput.focus(); }
+  }
+
+  /* ---------- Mobilmenü ---------- */
+  function mobilOben(){
+    if (!mobil) { return; }
+    var unten = Math.round(kopf.getBoundingClientRect().bottom);
+    if (unten < 0) { unten = 0; }
+    mobil.style.top = unten + 'px';
+  }
+  function mobilZu(fokus){
+    if (!kopf.classList.contains('menue-offen')) { return; }
+    kopf.classList.remove('menue-offen');
+    entsperren();
+    if (burger) {
+      burger.setAttribute('aria-expanded','false');
+      burger.setAttribute('aria-label','Menü öffnen');
+      if (fokus) { burger.focus(); }
+    }
+  }
+  function mobilAuf(){
+    alleZu(null);
+    sucheZu(false);
+    mobilOben();
+    kopf.classList.add('menue-offen');
+    sperren();
+    if (burger) { burger.setAttribute('aria-expanded','true'); burger.setAttribute('aria-label','Menü schließen'); }
+  }
+
+  /* ---------- Ereignisse: Menüpunkte ---------- */
+  for (var i = 0; i < punkte.length; i++) {
+    (function(p){
+      var knopf = knopfVon(p);
+      if (!knopf) { return; }
+      knopf.addEventListener('click', function(){
+        if (p.classList.contains('offen')) {
+          if (p.getAttribute('data-weg') === 'maus') { p.setAttribute('data-weg','klick'); }
+          else { tafelZu(p); }
+        } else {
+          tafelAuf(p, 'klick');
+        }
+      });
+      p.addEventListener('mouseenter', function(){
+        p.mausDrin = true;
+        if (!hatMaus()) { return; }
+        if (istMobil()) { return; }
+        if (kopf.classList.contains('such-offen')) { return; }
+        if (p.timer) { clearTimeout(p.timer); p.timer = null; }
+        if (!p.classList.contains('offen')) { tafelAuf(p, 'maus'); }
+      });
+      /* Regel: Eine Tafel schließt erst, wenn weder Maus noch Fokus im Menüpunkt sind.
+         Per Klick angeheftete Tafeln schließen nicht beim Wegbewegen der Maus,
+         sondern bei Fokusverlust, zweitem Klick, Klick daneben oder Escape. */
+      p.addEventListener('mouseleave', function(){
+        p.mausDrin = false;
+        if (p.getAttribute('data-weg') !== 'maus') { return; }
+        if (p.timer) { clearTimeout(p.timer); }
+        p.timer = setTimeout(function(){
+          p.timer = null;
+          if (p.mausDrin) { return; }
+          if (p.contains(document.activeElement)) { return; }
+          tafelZu(p);
+        }, 160);
+      });
+      p.addEventListener('focusout', function(){
+        setTimeout(function(){
+          if (!p.classList.contains('offen')) { return; }
+          if (p.contains(document.activeElement)) { return; }
+          if (p.mausDrin) { return; }
+          tafelZu(p);
+        }, 0);
+      });
+    })(punkte[i]);
+  }
+
+  /* ---------- Ereignisse: Suche, Burger, Mobil-Links ---------- */
+  if (suche) {
+    suche.addEventListener('click', function(){
+      if (kopf.classList.contains('such-offen')) { sucheZu(false); } else { sucheAuf(); }
+    });
+  }
+  if (suchform) {
+    suchform.addEventListener('submit', function(e){
+      var wert = suchinput ? suchinput.value.replace(/^\s+|\s+$/g, '') : '';
+      if (wert === '') { e.preventDefault(); if (suchinput) { suchinput.focus(); } }
+    });
+  }
+  if (burger) {
+    burger.addEventListener('click', function(){
+      if (kopf.classList.contains('menue-offen')) { mobilZu(false); } else { mobilAuf(); }
+    });
+  }
+  if (mobil) {
+    var mobilLinks = mobil.querySelectorAll('a');
+    for (var m = 0; m < mobilLinks.length; m++) {
+      mobilLinks[m].addEventListener('click', function(){ mobilZu(false); });
+    }
+  }
+
+  /* Klick außerhalb des Headers schließt Tafeln und Suche */
+  document.addEventListener('click', function(e){
+    if (kopf.contains(e.target)) { return; }
+    alleZu(null);
+    sucheZu(false);
+  });
+
+  /* Tastatur: Escape mit Fokusrückgabe, Tab bleibt im offenen Mobilmenü */
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      var offen = kopf.querySelector('.k-punkt.offen');
+      if (offen) { tafelZu(offen); var b = knopfVon(offen); if (b) { b.focus(); } return; }
+      if (kopf.classList.contains('such-offen')) { sucheZu(true); return; }
+      if (kopf.classList.contains('menue-offen')) { mobilZu(true); }
+      return;
+    }
+    if (e.key !== 'Tab') { return; }
+    if (!kopf.classList.contains('menue-offen')) { return; }
+    var ziele = [burger];
+    var innen = mobil.querySelectorAll('a[href], summary, button');
+    for (var z = 0; z < innen.length; z++) {
+      if (innen[z].offsetParent !== null) { ziele.push(innen[z]); }
+    }
+    var erstes = ziele[0];
+    var letztes = ziele[ziele.length - 1];
+    var aktiv = document.activeElement;
+    /* Liegt der Fokus außerhalb des Headers (z. B. in einem Cookie-Dialog), hat dieser Vorrang */
+    if (aktiv) {
+      if (aktiv !== document.body) {
+        if (!kopf.contains(aktiv)) { return; }
+      }
+    }
+    var drin = false;
+    for (var k = 0; k < ziele.length; k++) { if (ziele[k] === aktiv) { drin = true; } }
+    if (!drin) { e.preventDefault(); erstes.focus(); return; }
+    if (e.shiftKey) {
+      if (aktiv === erstes) { e.preventDefault(); letztes.focus(); }
+    } else {
+      if (aktiv === letztes) { e.preventDefault(); erstes.focus(); }
+    }
+  });
+
+  /* Wechsel zwischen Mobil und Desktop: Zustände bereinigen */
+  function layoutWechsel(){
+    if (istMobil()) { alleZu(null); } else { mobilZu(false); }
+  }
+  if (mobilMedia) {
+    if (mobilMedia.addEventListener) { mobilMedia.addEventListener('change', layoutWechsel); }
+    else if (mobilMedia.addListener) { mobilMedia.addListener(layoutWechsel); }
+  }
+  function geometrie(){
+    if (kopf.classList.contains('menue-offen')) { mobilOben(); }
+  }
+  window.addEventListener('resize', geometrie);
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', geometrie); }
+
+  /* Borlabs-Cookie-Dialog öffnet sich: Navigation, Suche und Fokusbegrenzung freigeben */
+  window.addEventListener('borlabs-cookie-dialog-opening', function(){
+    alleZu(null);
+    sucheZu(false);
+    mobilZu(false);
+  });
+
+  /* Aktuelle Seite markieren: je Navigation genau ein Ziel (Desktop und Mobil),
+     übergeordnete Rubrik separat per Klasse. Wird bei Hashwechsel neu ausgewertet. */
+  function markiereIn(liste){
+    var pfad = location.pathname;
+    var anker = location.hash;
+    var mitAnker = null;
+    var ohneAnker = null;
+    for (var j = 0; j < liste.length; j++) {
+      liste[j].removeAttribute('aria-current');
+      var href = liste[j].getAttribute('href');
+      if (!href) { continue; }
+      var teile = href.split('#');
+      if (teile[0] !== pfad) { continue; }
+      if (teile.length > 1) {
+        if (mitAnker === null) { if (anker === '#' + teile[1]) { mitAnker = liste[j]; } }
+      } else {
+        if (ohneAnker === null) { ohneAnker = liste[j]; }
+      }
+    }
+    var ziel = mitAnker ? mitAnker : ohneAnker;
+    if (ziel) { ziel.setAttribute('aria-current','page'); }
+  }
+  function markiere(){
+    markiereIn(kopf.querySelectorAll('.k-nav a'));
+    markiereIn(kopf.querySelectorAll('.k-mobil a'));
+    var pfad = location.pathname;
+    for (var r = 0; r < punkte.length; r++) {
+      punkte[r].classList.remove('ist-aktiv');
+      var unter = punkte[r].querySelectorAll('.k-tafel a');
+      for (var u = 0; u < unter.length; u++) {
+        var ziel = unter[u].getAttribute('href').split('#')[0];
+        if (ziel !== '/') {
+          if (pfad.indexOf(ziel) === 0) { punkte[r].classList.add('ist-aktiv'); }
+        }
+      }
+    }
+  }
+  markiere();
+  window.addEventListener('hashchange', markiere);
+})();
+
+/* v14 · Sprachumschalter: nur eigene Adressen (aufgelöst und nach Origin geprüft); Angaben spätestens bis DOMContentLoaded */
+(function(){try{
+  function eigen(z){
+    if(typeof z!=='string'||!z||/[\\\s\u0000-\u001f\u007f]/.test(z)) return '';
+    var u; try{u=new URL(z,location.origin);}catch(e){return '';}
+    if(u.protocol!=='https:'&&u.protocol!=='http:') return '';
+    if(u.origin!==location.origin&&!/^https:\/\/(www\.)?bigfoot-guitars\.de$/.test(u.origin)) return '';
+    return u.href;
+  }
+  function setze(){
+    var d=window.BF_SPRACHE, k=document.getElementById('bf-kopf'); if(!k||!d) return false;
+    var nach=d.aktuell==='en'?'de':'en', ziel=eigen(d[nach]); if(!ziel) return true;
+    [].forEach.call(k.querySelectorAll('.k-sprache,.k-sprache-mobil'),function(a){a.href=ziel;a.hidden=false;});
+    return true;
+  }
+  if(!setze()&&document.readyState==='loading'){document.addEventListener('DOMContentLoaded',setze);}
+}catch(e){}})();
+</script>
+<main style="min-height:60vh"><div id="bf-bestand" lang="de" data-sprache="de" data-sammlungen="{&quot;vor-1980&quot;:&quot;Vor 1980&quot;,&quot;sammlerstuecke&quot;:&quot;Sammlerstücke&quot;,&quot;limitierte-auflagen&quot;:&quot;Limitierte Auflagen&quot;,&quot;semiakustik&quot;:&quot;Semiakustik&quot;,&quot;edelstahlbuende&quot;:&quot;Edelstahlbünde&quot;,&quot;deutsche-hersteller&quot;:&quot;Deutsche Hersteller&quot;,&quot;relic-aged&quot;:&quot;Relic &amp; Aged&quot;,&quot;left-hand&quot;:&quot;Left Hand&quot;,&quot;offset&quot;:&quot;Offset&quot;,&quot;besondere-hoelzer&quot;:&quot;Besondere Hölzer&quot;,&quot;7-und-8-saiter&quot;:&quot;7- und 8-Saiter&quot;,&quot;team-favoriten&quot;:&quot;Team-Favoriten&quot;,&quot;hybridgitarren&quot;:&quot;Hybridgitarren&quot;,&quot;fender-custom-shop&quot;:&quot;Fender Custom Shop&quot;,&quot;signature-modelle&quot;:&quot;Signature-Modelle&quot;}" data-typen="{&quot;e-gitarre&quot;:&quot;E-Gitarren&quot;,&quot;akustikgitarre&quot;:&quot;Akustikgitarren&quot;,&quot;e-bass&quot;:&quot;E-Bässe&quot;,&quot;akustikbass&quot;:&quot;Akustikbässe&quot;,&quot;sonstige&quot;:&quot;Sonstige&quot;}" data-fixtyp="" data-fixsammlung="">
 <style>#bf-bestand{
   --kopfhoehe:calc(var(--bf-header,0px) + var(--bf-adminbar,0px)); /* Avada-Header: --bf-header im eigenen CSS setzen */ /* beim Avada-Einbau auf Headerhoehe setzen */
   --max:1180px;
   --grund:#171918;--dsoft:#1E2220;--bf-dunkel:#2A3433;
   --ink:#F5F5F7;--muted:#A9A9AE;--kartentext:#c7c7cc;--line:rgba(245,245,247,.14);
   --kontur:rgba(245,245,247,.35);
-  --hell:#F5F5F7;--hell-ink:#1D1D1F;--hell-muted:#6E6E73;--hell-line:#D2D2D7;--grau:#3A3A3C;
+  --hell:#F5F5F7;--hell-ink:#1D1D1F;--hell-muted:#6E6E73;--hell-line:#949499;--grau:#3A3A3C;
   --r-pill:999px;--r-control:12px;--r-field:14px;--r-card:18px;--r-small:10px;
   background:var(--grund);color:var(--ink);
   font-family:-apple-system,'SF Pro Text','SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif;
@@ -316,20 +839,16 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
 }
 </style>
 
-<header class="hero mitbild"><div class="wrap"><div class="hero-raster"><div class="inhalt">
+<header class="hero"><div class="wrap"><div class="hero-raster"><div class="inhalt">
   <span class="eyebrow">Bigfoot Bestand</span>
   <h1>Alle Instrumente.</h1>
   <p class="lead">Jede Gitarre und jeder Bass hier ist vermessen, auf einer unserer PLEK-Stations Setup-optimiert und in einer eigenen Fotoserie dokumentiert.</p>
   <dl class="kennz">
-    <div><dt>Instrumente</dt><dd id="bfK1">36</dd></div>
-    <div><dt>Preisspanne</dt><dd id="bfK2">966 € bis 6.695 €</dd></div>
-    <div><dt>Gewicht, selbst gewogen</dt><dd id="bfK3">2,90 bis 4,26 kg</dd></div>
+    <div><dt>Instrumente</dt><dd id="bfK1">27</dd></div>
+    <div><dt>Preisspanne</dt><dd id="bfK2">1.499 € bis 6.900 €</dd></div>
+    <div><dt>Gewicht, selbst gewogen</dt><dd id="bfK3">1,82 bis 4,30 kg</dd></div>
   </dl>
 </div>
-  <a class="heldbild" id="bfHeld" href="/instrument/133/" data-bilder="[{&quot;u&quot;:&quot;bilder\/24.jpg?bild=3&quot;,&quot;n&quot;:&quot;Warwick Alien 33&quot;,&quot;l&quot;:&quot;\/instrument\/133\/&quot;},{&quot;u&quot;:&quot;bilder\/29.jpg?bild=8&quot;,&quot;n&quot;:&quot;Fender Telecaster 34&quot;,&quot;l&quot;:&quot;\/instrument\/134\/&quot;},{&quot;u&quot;:&quot;bilder\/11.jpg?bild=6&quot;,&quot;n&quot;:&quot;Fender Telecaster 10&quot;,&quot;l&quot;:&quot;\/instrument\/110\/&quot;},{&quot;u&quot;:&quot;bilder\/04.jpg?bild=6&quot;,&quot;n&quot;:&quot;PRS Custom 24 35&quot;,&quot;l&quot;:&quot;\/instrument\/135\/&quot;},{&quot;u&quot;:&quot;bilder\/18.jpg?bild=3&quot;,&quot;n&quot;:&quot;Music Man StingRay 5&quot;,&quot;l&quot;:&quot;\/instrument\/105\/&quot;},{&quot;u&quot;:&quot;bilder\/18.jpg?bild=3&quot;,&quot;n&quot;:&quot;Music Man StingRay 17&quot;,&quot;l&quot;:&quot;\/instrument\/117\/&quot;},{&quot;u&quot;:&quot;bilder\/26.jpg?bild=3&quot;,&quot;n&quot;:&quot;Gibson Les Paul Standard 1&quot;,&quot;l&quot;:&quot;\/instrument\/101\/&quot;},{&quot;u&quot;:&quot;bilder\/24.jpg?bild=3&quot;,&quot;n&quot;:&quot;Warwick Alien 9&quot;,&quot;l&quot;:&quot;\/instrument\/109\/&quot;},{&quot;u&quot;:&quot;bilder\/24.jpg?bild=3&quot;,&quot;n&quot;:&quot;Warwick Alien 21&quot;,&quot;l&quot;:&quot;\/instrument\/121\/&quot;},{&quot;u&quot;:&quot;bilder\/13.jpg?bild=13&quot;,&quot;n&quot;:&quot;Taylor 814ce 31&quot;,&quot;l&quot;:&quot;\/instrument\/131\/&quot;},{&quot;u&quot;:&quot;bilder\/13.jpg?bild=10&quot;,&quot;n&quot;:&quot;Taylor 814ce 19&quot;,&quot;l&quot;:&quot;\/instrument\/119\/&quot;},{&quot;u&quot;:&quot;bilder\/07.jpg?bild=22&quot;,&quot;n&quot;:&quot;PRS Custom 24 23&quot;,&quot;l&quot;:&quot;\/instrument\/123\/&quot;}]">
-    <img id="bfHeldBild" src="bilder/24.jpg?bild=3" alt="" width="1200" height="800" fetchpriority="high">
-    <span class="heldtext"><span class="heldname" id="bfHeldName">Warwick Alien 33</span><span class="heldzum">Ansehen →</span></span>
-  </a>
 </div></div></header>
 
 <section id="bestand" aria-label="Bestand">
@@ -364,7 +883,7 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
       <div class="filter-fuss"><button class="textknopf" type="button" data-reset>Zurücksetzen</button><button class="pill p1" type="button" id="bfFilterFertig">Instrumente anzeigen</button></div>
     </aside>
     <div>
-      <div class="ergebnis"><span class="anzahl" id="bfAnzahl" aria-live="polite" tabindex="-1">36 Instrumente</span><span id="bfAktiv" style="display:contents"></span>
+      <div class="ergebnis"><span class="anzahl" id="bfAnzahl" aria-live="polite" tabindex="-1">27 Instrumente</span><span id="bfAktiv" style="display:contents"></span>
         <span class="ansicht" role="group" aria-label="Ansicht"><button class="chip" type="button" data-ansicht="raster" aria-pressed="true">Raster</button><button class="chip" type="button" data-ansicht="liste" aria-pressed="false">Liste</button></span></div>
       <div class="aehnlich" id="bfAehnlich" hidden aria-live="polite"></div>
       <div class="lkopf" id="bfLKopf" role="group" aria-label="Sortieren nach" style="--lsp:76px minmax(150px,1fr) 54px 54px 80px 96px 84px 104px" hidden>
@@ -377,83 +896,65 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
         <button type="button" class="lk" data-sp="p" data-auf="preis-auf" data-ab="preis-ab" aria-pressed="false">Preis</button>
       </div>
       <ul class="raster" id="bfRaster" style="--lsp:76px minmax(150px,1fr) 54px 54px 80px 96px 84px 104px">
-<li class="ik" data-id="101" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="bis-1500" data-jahr="vor-1970" data-gewicht="3-3.5" data-korpus="Singlecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="gibson les paul standard 1 1969 · 3,07 kg gibson usa singlecut sss e-gitarren" data-p="1237" data-j="1969" data-kg="3.07" data-sb="41.6" data-neu="1" data-h1="20.5" data-h12="22.4" data-slt="1.7" data-slh="1.4"><a href="/instrument/101/">
-<img src="bilder/26.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson Les Paul Standard 1</span><span class="ik-unter">1969 · 3,07 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>1969</i> · <i>3,07 kg</i> · <i>Sattel 41,6 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 20,5 / 22,4 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,7 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1969</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,07</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>41,6</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>20,5 / 22,4</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,7 / 1,4</span><span class="ik-preis">1.237 €</span></div></a></li>
-<li class="ik" data-id="102" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="1500-3000" data-jahr="1970" data-gewicht="3-3.5" data-korpus="Semi-Hollow" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="gibson es-335 2 1976 · 3,24 kg gibson japan semi-hollow hh e-gitarren" data-p="1574" data-j="1976" data-kg="3.24" data-sb="42.2" data-neu="2" data-h1="20.9" data-h12="23.1" data-slt="1.8" data-slh="1.5"><a href="/instrument/102/">
-<img src="bilder/27.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson ES-335 2</span><span class="ik-unter">1976 · 3,24 kg</span><span class="ik-art">E-Gitarre · Gut</span><span class="ik-mw"><i>1976</i> · <i>3,24 kg</i> · <i>Sattel 42,2 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 20,9 / 23,1 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,5 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1976</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,24</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,2</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>20,9 / 23,1</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,5</span><span class="ik-preis">1.574 €</span></div></a></li>
-<li class="ik" data-id="103" data-typ="e-gitarre" data-marke="Nik Huber" data-status="verfuegbar" data-preis="1500-3000" data-jahr="1980" data-gewicht="3-3.5" data-korpus="Doublecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Neuwertig" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="nik huber dolphin 3 1983 · 3,41 kg nik huber usa doublecut sss e-gitarren" data-p="1911" data-j="1983" data-kg="3.41" data-sb="42.8" data-neu="3" data-h1="21.4" data-h12="23.9" data-slt="1.9" data-slh="1.6"><a href="/instrument/103/">
-<img src="bilder/28.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Nik Huber Dolphin 3</span><span class="ik-unter">1983 · 3,41 kg</span><span class="ik-art">E-Gitarre · Neuwertig</span><span class="ik-mw"><i>1983</i> · <i>3,41 kg</i> · <i>Sattel 42,8 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,9 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,9 / 1,6 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1983</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,41</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,8</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,9</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,9 / 1,6</span><span class="ik-preis">1.911 €</span></div></a></li>
-<li class="ik" data-id="104" data-typ="e-bass" data-marke="Fender" data-status="verfuegbar" data-preis="1500-3000" data-jahr="1990" data-gewicht="3.5-4" data-korpus="P-Bass" data-saiten="4" data-hand="rechts" data-herkunft="Japan" data-zustand="Sehr gut" data-sammlung="vintage" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender precision bass 4 1990 · 3,58 kg fender japan p-bass hh e-bässe" data-p="2248" data-j="1990" data-kg="3.58" data-sb="43.4" data-neu="4" data-h1="23" data-h12="24.6" data-slt="2.5" data-slh="2.2"><a href="/instrument/104/">
-<img src="bilder/09.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Precision Bass 4</span><span class="ik-unter">1990 · 3,58 kg</span><span class="ik-art">E-Bass · Sehr gut</span><span class="ik-mw"><i>1990</i> · <i>3,58 kg</i> · <i>Sattel 43,4 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 23,0 / 24,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,5 / 2,2 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1990</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,58</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>43,4</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>23,0 / 24,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,5 / 2,2</span><span class="ik-preis">2.248 €</span></div></a></li>
-<li class="ik" data-id="105" data-typ="e-bass" data-marke="Music Man" data-status="verfuegbar" data-preis="1500-3000" data-jahr="1990" data-gewicht="3.5-4" data-korpus="Singlecut" data-saiten="4" data-hand="rechts" data-herkunft="USA" data-zustand="Gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="music man stingray 5 1997 · 3,75 kg music man usa singlecut sss e-bässe" data-p="2585" data-j="1997" data-kg="3.75" data-sb="0" data-neu="5" data-h1="23.5" data-h12="25.4" data-slt="2.1" data-slh="1.8"><a href="/instrument/105/">
-<img src="bilder/18.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Music Man StingRay 5</span><span class="ik-unter">1997 · 3,75 kg</span><span class="ik-art">E-Bass · Gut</span><span class="ik-mw"><i>1997</i> · <i>3,75 kg</i> · <i>Sattel –</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 23,5 / 25,4 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,1 / 1,8 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1997</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,75</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>–</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>23,5 / 25,4</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,1 / 1,8</span><span class="ik-preis">2.585 €</span></div></a></li>
-<li class="ik res" data-id="106" data-typ="akustikgitarre" data-marke="Martin" data-status="reserviert" data-preis="1500-3000" data-jahr="2000" data-gewicht="3.5-4" data-korpus="Dreadnought" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Neuwertig" data-sammlung="" data-cutaway="Ohne Cutaway" data-decke="Sitka Spruce" data-bodenzargen="Mahogany" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="martin d-28 6 2004 · 3,92 kg martin japan dreadnought sitka spruce mahogany akustikgitarren" data-p="2922" data-j="2004" data-kg="3.92" data-sb="41" data-neu="6" data-h1="22.7" data-h12="24.9" data-slt="1.7" data-slh="1.4"><a href="/instrument/106/">
-<img src="bilder/24.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Martin D-28 6</span><span class="ik-unter">2004 · 3,92 kg</span><span class="ik-art">Akustikgitarre · Neuwertig</span><span class="ik-mw"><i>2004</i> · <i>3,92 kg</i> · <i>Sattel 41,0 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 22,7 / 24,9 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,7 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2004</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,92</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>41,0</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>22,7 / 24,9</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,7 / 1,4</span><span class="ik-preis">Reserviert</span></div></a></li>
-<li class="ik" data-id="107" data-typ="akustikgitarre" data-marke="Taylor" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2010" data-gewicht="" data-korpus="Grand Auditorium" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="" data-cutaway="Mit Cutaway" data-decke="Sitka Spruce" data-bodenzargen="East Indian Rosewood" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="taylor 814ce 7 2011 taylor usa grand auditorium sitka spruce east indian rosewood akustikgitarren" data-p="3259" data-j="2011" data-kg="0" data-sb="41.6" data-neu="7" data-h1="20" data-h12="22.5" data-slt="1.8" data-slh="1.5"><a href="/instrument/107/">
-<img src="bilder/13.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Taylor 814ce 7</span><span class="ik-unter">2011</span><span class="ik-art">Akustikgitarre · Sehr gut</span><span class="ik-mw"><i>2011</i> · <i>Sattel 41,6 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 20,0 / 22,5 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,5 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2011</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>–</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>41,6</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>20,0 / 22,5</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,5</span><span class="ik-preis">3.259 €</span></div></a></li>
-<li class="ik" data-id="108" data-typ="akustikgitarre" data-marke="Larrivée" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2010" data-gewicht="ueber-4" data-korpus="OM" data-saiten="6" data-hand="links" data-herkunft="Japan" data-zustand="Gut" data-sammlung="vintage" data-cutaway="Ohne Cutaway" data-decke="Sitka Spruce" data-bodenzargen="Mahogany" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="larrivée om-03 8 2018 · 4,26 kg larrivée japan om sitka spruce mahogany akustikgitarren" data-p="3596" data-j="2018" data-kg="4.26" data-sb="42.2" data-neu="8" data-h1="20.5" data-h12="22.1" data-slt="1.9" data-slh="1.6"><a href="/instrument/108/">
-<img src="bilder/10.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Larrivée OM-03 8</span><span class="ik-unter">2018 · 4,26 kg</span><span class="ik-art">Akustikgitarre · Lefthand · Gut</span><span class="ik-mw"><i>2018</i> · <i>4,26 kg</i> · <i>Sattel 42,2 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 20,5 / 22,1 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,9 / 1,6 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2018</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>4,26</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,2</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>20,5 / 22,1</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,9 / 1,6</span><span class="ik-preis">3.596 €</span></div></a></li>
-<li class="ik" data-id="109" data-typ="akustikbass" data-marke="Warwick" data-status="verfuegbar" data-preis="3000-5000" data-jahr="vor-1970" data-gewicht="unter-3" data-korpus="Jumbo" data-saiten="4" data-hand="rechts" data-herkunft="USA" data-zustand="Neuwertig" data-sammlung="" data-cutaway="Mit Cutaway" data-decke="Sitka Spruce" data-bodenzargen="East Indian Rosewood" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="warwick alien 9 1965 · 2,90 kg warwick usa jumbo sitka spruce east indian rosewood akustikbässe" data-p="3933" data-j="1965" data-kg="2.9" data-sb="42.8" data-neu="9" data-h1="22.1" data-h12="24" data-slt="2.5" data-slh="2.2"><a href="/instrument/109/">
-<img src="bilder/24.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Warwick Alien 9</span><span class="ik-unter">1965 · 2,90 kg</span><span class="ik-art">Akustikbass · Neuwertig</span><span class="ik-mw"><i>1965</i> · <i>2,90 kg</i> · <i>Sattel 42,8 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 22,1 / 24,0 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,5 / 2,2 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1965</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>2,90</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,8</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>22,1 / 24,0</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,5 / 2,2</span><span class="ik-preis">3.933 €</span></div></a></li>
-<li class="ik" data-id="110" data-typ="e-gitarre" data-marke="Fender" data-status="verfuegbar" data-preis="3000-5000" data-jahr="1970" data-gewicht="3-3.5" data-korpus="Tele" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Sehr gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender telecaster 10 1972 · 3,07 kg fender japan tele hh e-gitarren" data-p="4270" data-j="1972" data-kg="3.07" data-sb="0" data-neu="10" data-h1="21.4" data-h12="23.6" data-slt="1.6" data-slh="1.3"><a href="/instrument/110/">
-<img src="bilder/11.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Telecaster 10</span><span class="ik-unter">1972 · 3,07 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>1972</i> · <i>3,07 kg</i> · <i>Sattel –</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,6 / 1,3 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1972</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,07</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>–</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,6 / 1,3</span><span class="ik-preis">4.270 €</span></div></a></li>
-<li class="ik" data-id="111" data-typ="e-gitarre" data-marke="PRS" data-status="verfuegbar" data-preis="3000-5000" data-jahr="1970" data-gewicht="3-3.5" data-korpus="Doublecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="prs custom 24 11 1979 · 3,24 kg prs usa doublecut sss e-gitarren" data-p="4607" data-j="1979" data-kg="3.24" data-sb="44" data-neu="11" data-h1="0" data-h12="0" data-slt="1.7" data-slh="1.4"><a href="/instrument/111/">
-<img src="bilder/15.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">PRS Custom 24 11</span><span class="ik-unter">1979 · 3,24 kg</span><span class="ik-art">E-Gitarre · Gut</span><span class="ik-mw"><i>1979</i> · <i>3,24 kg</i> · <i>Sattel 44,0 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> –</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,7 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1979</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,24</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>44,0</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>–</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,7 / 1,4</span><span class="ik-preis">4.607 €</span></div></a></li>
-<li class="ik res" data-id="112" data-typ="e-gitarre" data-marke="Fender" data-status="reserviert" data-preis="3000-5000" data-jahr="1980" data-gewicht="3-3.5" data-korpus="Strat" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Neuwertig" data-sammlung="vintage" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender stratocaster 12 1986 · 3,41 kg fender japan strat hh e-gitarren" data-p="4944" data-j="1986" data-kg="3.41" data-sb="41" data-neu="12" data-h1="22.3" data-h12="23.9" data-slt="1.8" data-slh="1.5"><a href="/instrument/112/">
-<img src="bilder/19.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Stratocaster 12</span><span class="ik-unter">1986 · 3,41 kg</span><span class="ik-art">E-Gitarre · Neuwertig</span><span class="ik-mw"><i>1986</i> · <i>3,41 kg</i> · <i>Sattel 41,0 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 22,3 / 23,9 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,5 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1986</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,41</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>41,0</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>22,3 / 23,9</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,5</span><span class="ik-preis">Reserviert</span></div></a></li>
-<li class="ik" data-id="113" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="1990" data-gewicht="3.5-4" data-korpus="Singlecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="gibson les paul standard 13 1993 · 3,58 kg gibson usa singlecut sss e-gitarren" data-p="5281" data-j="1993" data-kg="3.58" data-sb="41.6" data-neu="13" data-h1="22.7" data-h12="24.6" data-slt="0" data-slh="0"><a href="/instrument/113/">
-<img src="bilder/20.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson Les Paul Standard 13</span><span class="ik-unter">1993 · 3,58 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>1993</i> · <i>3,58 kg</i> · <i>Sattel 41,6 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 22,7 / 24,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> –</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1993</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,58</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>41,6</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>22,7 / 24,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>–</span><span class="ik-preis">5.281 €</span></div></a></li>
-<li class="ik" data-id="114" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2000" data-gewicht="" data-korpus="Semi-Hollow" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="gibson es-335 14 2000 gibson japan semi-hollow hh e-gitarren" data-p="5618" data-j="2000" data-kg="0" data-sb="42.2" data-neu="14" data-h1="20" data-h12="22.2" data-slt="2" data-slh="1.7"><a href="/instrument/114/">
-<img src="bilder/21.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson ES-335 14</span><span class="ik-unter">2000</span><span class="ik-art">E-Gitarre · Gut</span><span class="ik-mw"><i>2000</i> · <i>Sattel 42,2 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 20,0 / 22,2 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,0 / 1,7 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2000</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>–</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,2</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>20,0 / 22,2</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,0 / 1,7</span><span class="ik-preis">5.618 €</span></div></a></li>
-<li class="ik" data-id="115" data-typ="e-gitarre" data-marke="Nik Huber" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2000" data-gewicht="3.5-4" data-korpus="Doublecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Neuwertig" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="nik huber dolphin 15 2007 · 3,92 kg nik huber usa doublecut sss e-gitarren" data-p="5955" data-j="2007" data-kg="3.92" data-sb="0" data-neu="15" data-h1="20.5" data-h12="23" data-slt="1.6" data-slh="1.3"><a href="/instrument/115/">
-<img src="bilder/25.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Nik Huber Dolphin 15</span><span class="ik-unter">2007 · 3,92 kg</span><span class="ik-art">E-Gitarre · Neuwertig</span><span class="ik-mw"><i>2007</i> · <i>3,92 kg</i> · <i>Sattel –</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 20,5 / 23,0 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,6 / 1,3 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2007</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,92</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>–</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>20,5 / 23,0</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,6 / 1,3</span><span class="ik-preis">5.955 €</span></div></a></li>
-<li class="ik" data-id="116" data-typ="e-bass" data-marke="Fender" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2010" data-gewicht="ueber-4" data-korpus="P-Bass" data-saiten="4" data-hand="links" data-herkunft="Japan" data-zustand="Sehr gut" data-sammlung="vintage" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender precision bass 16 2014 · 4,09 kg fender japan p-bass hh e-bässe" data-p="6292" data-j="2014" data-kg="4.09" data-sb="43.4" data-neu="16" data-h1="22.1" data-h12="23.7" data-slt="2.2" data-slh="1.9"><a href="/instrument/116/">
-<img src="bilder/09.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Precision Bass 16</span><span class="ik-unter">2014 · 4,09 kg</span><span class="ik-art">E-Bass · Lefthand · Sehr gut</span><span class="ik-mw"><i>2014</i> · <i>4,09 kg</i> · <i>Sattel 43,4 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 22,1 / 23,7 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,2 / 1,9 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2014</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>4,09</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>43,4</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>22,1 / 23,7</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,2 / 1,9</span><span class="ik-preis">6.292 €</span></div></a></li>
-<li class="ik" data-id="117" data-typ="e-bass" data-marke="Music Man" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2020" data-gewicht="ueber-4" data-korpus="Singlecut" data-saiten="4" data-hand="rechts" data-herkunft="USA" data-zustand="Gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="music man stingray 17 2021 · 4,26 kg music man usa singlecut sss e-bässe" data-p="6629" data-j="2021" data-kg="4.26" data-sb="44" data-neu="17" data-h1="22.6" data-h12="24.5" data-slt="2.3" data-slh="2"><a href="/instrument/117/">
-<img src="bilder/18.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Music Man StingRay 17</span><span class="ik-unter">2021 · 4,26 kg</span><span class="ik-art">E-Bass · Gut</span><span class="ik-mw"><i>2021</i> · <i>4,26 kg</i> · <i>Sattel 44,0 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 22,6 / 24,5 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,3 / 2,0 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2021</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>4,26</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>44,0</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>22,6 / 24,5</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,3 / 2,0</span><span class="ik-preis">6.629 €</span></div></a></li>
-<li class="ik res" data-id="118" data-typ="akustikgitarre" data-marke="Martin" data-status="reserviert" data-preis="bis-1500" data-jahr="vor-1970" data-gewicht="unter-3" data-korpus="Dreadnought" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Neuwertig" data-sammlung="" data-cutaway="Ohne Cutaway" data-decke="Sitka Spruce" data-bodenzargen="Mahogany" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="martin d-28 18 1968 · 2,90 kg martin japan dreadnought sitka spruce mahogany akustikgitarren" data-p="966" data-j="1968" data-kg="2.9" data-sb="41" data-neu="18" data-h1="21.8" data-h12="24" data-slt="1.9" data-slh="1.6"><a href="/instrument/118/">
-<img src="bilder/24.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Martin D-28 18</span><span class="ik-unter">1968 · 2,90 kg</span><span class="ik-art">Akustikgitarre · Neuwertig</span><span class="ik-mw"><i>1968</i> · <i>2,90 kg</i> · <i>Sattel 41,0 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,8 / 24,0 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,9 / 1,6 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1968</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>2,90</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>41,0</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,8 / 24,0</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,9 / 1,6</span><span class="ik-preis">Reserviert</span></div></a></li>
-<li class="ik" data-id="119" data-typ="akustikgitarre" data-marke="Taylor" data-status="verfuegbar" data-preis="bis-1500" data-jahr="1970" data-gewicht="3-3.5" data-korpus="Grand Auditorium" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="" data-cutaway="Mit Cutaway" data-decke="Sitka Spruce" data-bodenzargen="East Indian Rosewood" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="taylor 814ce 19 1975 · 3,07 kg taylor usa grand auditorium sitka spruce east indian rosewood akustikgitarren" data-p="1303" data-j="1975" data-kg="3.07" data-sb="41.6" data-neu="19" data-h1="22.3" data-h12="24.8" data-slt="2" data-slh="1.7"><a href="/instrument/119/">
-<img src="bilder/13.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Taylor 814ce 19</span><span class="ik-unter">1975 · 3,07 kg</span><span class="ik-art">Akustikgitarre · Sehr gut</span><span class="ik-mw"><i>1975</i> · <i>3,07 kg</i> · <i>Sattel 41,6 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 22,3 / 24,8 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,0 / 1,7 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1975</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,07</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>41,6</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>22,3 / 24,8</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,0 / 1,7</span><span class="ik-preis">1.303 €</span></div></a></li>
-<li class="ik" data-id="120" data-typ="akustikgitarre" data-marke="Larrivée" data-status="verfuegbar" data-preis="1500-3000" data-jahr="1980" data-gewicht="3-3.5" data-korpus="OM" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Gut" data-sammlung="vintage" data-cutaway="Ohne Cutaway" data-decke="Sitka Spruce" data-bodenzargen="Mahogany" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="larrivée om-03 20 1982 · 3,24 kg larrivée japan om sitka spruce mahogany akustikgitarren" data-p="1640" data-j="1982" data-kg="3.24" data-sb="0" data-neu="20" data-h1="22.7" data-h12="24.3" data-slt="1.6" data-slh="1.3"><a href="/instrument/120/">
-<img src="bilder/10.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Larrivée OM-03 20</span><span class="ik-unter">1982 · 3,24 kg</span><span class="ik-art">Akustikgitarre · Gut</span><span class="ik-mw"><i>1982</i> · <i>3,24 kg</i> · <i>Sattel –</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 22,7 / 24,3 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,6 / 1,3 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1982</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,24</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>–</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>22,7 / 24,3</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,6 / 1,3</span><span class="ik-preis">1.640 €</span></div></a></li>
-<li class="ik" data-id="121" data-typ="akustikbass" data-marke="Warwick" data-status="verfuegbar" data-preis="1500-3000" data-jahr="1980" data-gewicht="" data-korpus="Jumbo" data-saiten="4" data-hand="rechts" data-herkunft="USA" data-zustand="Neuwertig" data-sammlung="" data-cutaway="Mit Cutaway" data-decke="Sitka Spruce" data-bodenzargen="East Indian Rosewood" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="warwick alien 21 1989 warwick usa jumbo sitka spruce east indian rosewood akustikbässe" data-p="1977" data-j="1989" data-kg="0" data-sb="42.8" data-neu="21" data-h1="21.2" data-h12="23.1" data-slt="2.2" data-slh="1.9"><a href="/instrument/121/">
-<img src="bilder/24.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Warwick Alien 21</span><span class="ik-unter">1989</span><span class="ik-art">Akustikbass · Neuwertig</span><span class="ik-mw"><i>1989</i> · <i>Sattel 42,8 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,2 / 23,1 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,2 / 1,9 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1989</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>–</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,8</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,2 / 23,1</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,2 / 1,9</span><span class="ik-preis">1.977 €</span></div></a></li>
-<li class="ik" data-id="122" data-typ="e-gitarre" data-marke="Fender" data-status="verfuegbar" data-preis="1500-3000" data-jahr="1990" data-gewicht="3.5-4" data-korpus="Tele" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Sehr gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender telecaster 22 1996 · 3,58 kg fender japan tele hh e-gitarren" data-p="2314" data-j="1996" data-kg="3.58" data-sb="43.4" data-neu="22" data-h1="0" data-h12="0" data-slt="1.8" data-slh="1.5"><a href="/instrument/122/">
-<img src="bilder/06.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Telecaster 22</span><span class="ik-unter">1996 · 3,58 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>1996</i> · <i>3,58 kg</i> · <i>Sattel 43,4 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> –</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,5 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1996</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,58</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>43,4</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>–</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,5</span><span class="ik-preis">2.314 €</span></div></a></li>
-<li class="ik" data-id="123" data-typ="e-gitarre" data-marke="PRS" data-status="verfuegbar" data-preis="1500-3000" data-jahr="2000" data-gewicht="3.5-4" data-korpus="Doublecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="prs custom 24 23 2003 · 3,75 kg prs usa doublecut sss e-gitarren" data-p="2651" data-j="2003" data-kg="3.75" data-sb="44" data-neu="23" data-h1="20.9" data-h12="23.4" data-slt="1.9" data-slh="1.6"><a href="/instrument/123/">
-<img src="bilder/07.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">PRS Custom 24 23</span><span class="ik-unter">2003 · 3,75 kg</span><span class="ik-art">E-Gitarre · Gut</span><span class="ik-mw"><i>2003</i> · <i>3,75 kg</i> · <i>Sattel 44,0 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 20,9 / 23,4 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,9 / 1,6 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2003</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,75</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>44,0</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>20,9 / 23,4</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,9 / 1,6</span><span class="ik-preis">2.651 €</span></div></a></li>
-<li class="ik res" data-id="124" data-typ="e-gitarre" data-marke="Fender" data-status="reserviert" data-preis="1500-3000" data-jahr="2010" data-gewicht="3.5-4" data-korpus="Strat" data-saiten="6" data-hand="links" data-herkunft="Japan" data-zustand="Neuwertig" data-sammlung="vintage" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender stratocaster 24 2010 · 3,92 kg fender japan strat hh e-gitarren" data-p="2988" data-j="2010" data-kg="3.92" data-sb="41" data-neu="24" data-h1="21.4" data-h12="23" data-slt="2" data-slh="1.7"><a href="/instrument/124/">
-<img src="bilder/08.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Stratocaster 24</span><span class="ik-unter">2010 · 3,92 kg</span><span class="ik-art">E-Gitarre · Lefthand · Neuwertig</span><span class="ik-mw"><i>2010</i> · <i>3,92 kg</i> · <i>Sattel 41,0 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,0 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,0 / 1,7 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2010</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,92</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>41,0</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,0</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,0 / 1,7</span><span class="ik-preis">Reserviert</span></div></a></li>
-<li class="ik" data-id="125" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2010" data-gewicht="ueber-4" data-korpus="Singlecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="gibson les paul standard 25 2017 · 4,09 kg gibson usa singlecut sss e-gitarren" data-p="3325" data-j="2017" data-kg="4.09" data-sb="0" data-neu="25" data-h1="21.8" data-h12="23.7" data-slt="1.6" data-slh="1.3"><a href="/instrument/125/">
-<img src="bilder/11.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson Les Paul Standard 25</span><span class="ik-unter">2017 · 4,09 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2017</i> · <i>4,09 kg</i> · <i>Sattel –</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,8 / 23,7 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,6 / 1,3 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2017</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>4,09</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>–</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,8 / 23,7</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,6 / 1,3</span><span class="ik-preis">3.325 €</span></div></a></li>
-<li class="ik" data-id="126" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="3000-5000" data-jahr="vor-1970" data-gewicht="ueber-4" data-korpus="Semi-Hollow" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="gibson es-335 26 1964 · 4,26 kg gibson japan semi-hollow hh e-gitarren" data-p="3662" data-j="1964" data-kg="4.26" data-sb="42.2" data-neu="26" data-h1="22.3" data-h12="24.5" data-slt="0" data-slh="0"><a href="/instrument/126/">
-<img src="bilder/15.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson ES-335 26</span><span class="ik-unter">1964 · 4,26 kg</span><span class="ik-art">E-Gitarre · Gut</span><span class="ik-mw"><i>1964</i> · <i>4,26 kg</i> · <i>Sattel 42,2 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 22,3 / 24,5 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> –</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1964</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>4,26</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,2</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>22,3 / 24,5</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>–</span><span class="ik-preis">3.662 €</span></div></a></li>
-<li class="ik" data-id="127" data-typ="e-gitarre" data-marke="Nik Huber" data-status="verfuegbar" data-preis="3000-5000" data-jahr="1970" data-gewicht="unter-3" data-korpus="Doublecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Neuwertig" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="nik huber dolphin 27 1971 · 2,90 kg nik huber usa doublecut sss e-gitarren" data-p="3999" data-j="1971" data-kg="2.9" data-sb="42.8" data-neu="27" data-h1="22.7" data-h12="25.2" data-slt="1.8" data-slh="1.5"><a href="/instrument/127/">
-<img src="bilder/19.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Nik Huber Dolphin 27</span><span class="ik-unter">1971 · 2,90 kg</span><span class="ik-art">E-Gitarre · Neuwertig</span><span class="ik-mw"><i>1971</i> · <i>2,90 kg</i> · <i>Sattel 42,8 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 22,7 / 25,2 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,5 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1971</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>2,90</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,8</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>22,7 / 25,2</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,5</span><span class="ik-preis">3.999 €</span></div></a></li>
-<li class="ik" data-id="128" data-typ="e-bass" data-marke="Fender" data-status="verfuegbar" data-preis="3000-5000" data-jahr="1970" data-gewicht="" data-korpus="P-Bass" data-saiten="4" data-hand="rechts" data-herkunft="Japan" data-zustand="Sehr gut" data-sammlung="vintage" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender precision bass 28 1978 fender japan p-bass hh e-bässe" data-p="4336" data-j="1978" data-kg="0" data-sb="43.4" data-neu="28" data-h1="21.2" data-h12="22.8" data-slt="2.4" data-slh="2.1"><a href="/instrument/128/">
-<img src="bilder/09.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Precision Bass 28</span><span class="ik-unter">1978</span><span class="ik-art">E-Bass · Sehr gut</span><span class="ik-mw"><i>1978</i> · <i>Sattel 43,4 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,2 / 22,8 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,4 / 2,1 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1978</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>–</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>43,4</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,2 / 22,8</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,4 / 2,1</span><span class="ik-preis">4.336 €</span></div></a></li>
-<li class="ik" data-id="129" data-typ="e-bass" data-marke="Music Man" data-status="verfuegbar" data-preis="3000-5000" data-jahr="1980" data-gewicht="3-3.5" data-korpus="Singlecut" data-saiten="4" data-hand="rechts" data-herkunft="USA" data-zustand="Gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="music man stingray 29 1985 · 3,24 kg music man usa singlecut sss e-bässe" data-p="4673" data-j="1985" data-kg="3.24" data-sb="44" data-neu="29" data-h1="21.7" data-h12="23.6" data-slt="2.5" data-slh="2.2"><a href="/instrument/129/">
-<img src="bilder/18.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Music Man StingRay 29</span><span class="ik-unter">1985 · 3,24 kg</span><span class="ik-art">E-Bass · Gut</span><span class="ik-mw"><i>1985</i> · <i>3,24 kg</i> · <i>Sattel 44,0 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,7 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,5 / 2,2 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1985</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,24</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>44,0</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,7 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,5 / 2,2</span><span class="ik-preis">4.673 €</span></div></a></li>
-<li class="ik res" data-id="130" data-typ="akustikgitarre" data-marke="Martin" data-status="reserviert" data-preis="ueber-5000" data-jahr="1990" data-gewicht="3-3.5" data-korpus="Dreadnought" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Neuwertig" data-sammlung="" data-cutaway="Ohne Cutaway" data-decke="Sitka Spruce" data-bodenzargen="Mahogany" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="martin d-28 30 1992 · 3,41 kg martin japan dreadnought sitka spruce mahogany akustikgitarren" data-p="5010" data-j="1992" data-kg="3.41" data-sb="0" data-neu="30" data-h1="20.9" data-h12="23.1" data-slt="1.6" data-slh="1.3"><a href="/instrument/130/">
-<img src="bilder/24.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Martin D-28 30</span><span class="ik-unter">1992 · 3,41 kg</span><span class="ik-art">Akustikgitarre · Neuwertig</span><span class="ik-mw"><i>1992</i> · <i>3,41 kg</i> · <i>Sattel –</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 20,9 / 23,1 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,6 / 1,3 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1992</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,41</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>–</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>20,9 / 23,1</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,6 / 1,3</span><span class="ik-preis">Reserviert</span></div></a></li>
-<li class="ik" data-id="131" data-typ="akustikgitarre" data-marke="Taylor" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="1990" data-gewicht="3.5-4" data-korpus="Grand Auditorium" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="" data-cutaway="Mit Cutaway" data-decke="Sitka Spruce" data-bodenzargen="East Indian Rosewood" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="taylor 814ce 31 1999 · 3,58 kg taylor usa grand auditorium sitka spruce east indian rosewood akustikgitarren" data-p="5347" data-j="1999" data-kg="3.58" data-sb="41.6" data-neu="31" data-h1="21.4" data-h12="23.9" data-slt="1.7" data-slh="1.4"><a href="/instrument/131/">
-<img src="bilder/13.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Taylor 814ce 31</span><span class="ik-unter">1999 · 3,58 kg</span><span class="ik-art">Akustikgitarre · Sehr gut</span><span class="ik-mw"><i>1999</i> · <i>3,58 kg</i> · <i>Sattel 41,6 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,9 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,7 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1999</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,58</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>41,6</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,9</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,7 / 1,4</span><span class="ik-preis">5.347 €</span></div></a></li>
-<li class="ik" data-id="132" data-typ="akustikgitarre" data-marke="Larrivée" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2000" data-gewicht="3.5-4" data-korpus="OM" data-saiten="6" data-hand="links" data-herkunft="Japan" data-zustand="Gut" data-sammlung="vintage" data-cutaway="Ohne Cutaway" data-decke="Sitka Spruce" data-bodenzargen="Mahogany" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="larrivée om-03 32 2006 · 3,75 kg larrivée japan om sitka spruce mahogany akustikgitarren" data-p="5684" data-j="2006" data-kg="3.75" data-sb="42.2" data-neu="32" data-h1="21.8" data-h12="23.4" data-slt="1.8" data-slh="1.5"><a href="/instrument/132/">
-<img src="bilder/10.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Larrivée OM-03 32</span><span class="ik-unter">2006 · 3,75 kg</span><span class="ik-art">Akustikgitarre · Lefthand · Gut</span><span class="ik-mw"><i>2006</i> · <i>3,75 kg</i> · <i>Sattel 42,2 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,8 / 23,4 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,5 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2006</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,75</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,2</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,8 / 23,4</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,5</span><span class="ik-preis">5.684 €</span></div></a></li>
-<li class="ik" data-id="133" data-typ="akustikbass" data-marke="Warwick" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2010" data-gewicht="3.5-4" data-korpus="Jumbo" data-saiten="4" data-hand="rechts" data-herkunft="USA" data-zustand="Neuwertig" data-sammlung="" data-cutaway="Mit Cutaway" data-decke="Sitka Spruce" data-bodenzargen="East Indian Rosewood" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="warwick alien 33 2013 · 3,92 kg warwick usa jumbo sitka spruce east indian rosewood akustikbässe" data-p="6021" data-j="2013" data-kg="3.92" data-sb="42.8" data-neu="33" data-h1="0" data-h12="0" data-slt="2.4" data-slh="2.1"><a href="/instrument/133/">
-<img src="bilder/24.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Warwick Alien 33</span><span class="ik-unter">2013 · 3,92 kg</span><span class="ik-art">Akustikbass · Neuwertig</span><span class="ik-mw"><i>2013</i> · <i>3,92 kg</i> · <i>Sattel 42,8 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> –</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,4 / 2,1 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2013</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,92</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,8</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>–</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,4 / 2,1</span><span class="ik-preis">6.021 €</span></div></a></li>
-<li class="ik" data-id="134" data-typ="e-gitarre" data-marke="Fender" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2020" data-gewicht="ueber-4" data-korpus="Tele" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Sehr gut" data-sammlung="" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender telecaster 34 2020 · 4,09 kg fender japan tele hh e-gitarren" data-p="6358" data-j="2020" data-kg="4.09" data-sb="43.4" data-neu="34" data-h1="22.7" data-h12="24.9" data-slt="2" data-slh="1.7"><a href="/instrument/134/">
-<img src="bilder/29.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Telecaster 34</span><span class="ik-unter">2020 · 4,09 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2020</i> · <i>4,09 kg</i> · <i>Sattel 43,4 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 22,7 / 24,9 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,0 / 1,7 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2020</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>4,09</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>43,4</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>22,7 / 24,9</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,0 / 1,7</span><span class="ik-preis">6.358 €</span></div></a></li>
-<li class="ik" data-id="135" data-typ="e-gitarre" data-marke="PRS" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="vor-1970" data-gewicht="" data-korpus="Doublecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Gut" data-sammlung="" data-pickups="SSS" data-hals="" data-elektronik="" data-such="prs custom 24 35 1967 prs usa doublecut sss e-gitarren" data-p="6695" data-j="1967" data-kg="0" data-sb="0" data-neu="35" data-h1="20" data-h12="22.5" data-slt="1.6" data-slh="1.3"><a href="/instrument/135/">
-<img src="bilder/04.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">PRS Custom 24 35</span><span class="ik-unter">1967</span><span class="ik-art">E-Gitarre · Gut</span><span class="ik-mw"><i>1967</i> · <i>Sattel –</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 20,0 / 22,5 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,6 / 1,3 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1967</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>–</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>–</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>20,0 / 22,5</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,6 / 1,3</span><span class="ik-preis">6.695 €</span></div></a></li>
-<li class="ik res" data-id="136" data-typ="e-gitarre" data-marke="Fender" data-status="reserviert" data-preis="bis-1500" data-jahr="1970" data-gewicht="unter-3" data-korpus="Strat" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Neuwertig" data-sammlung="vintage" data-pickups="HH" data-hals="" data-elektronik="" data-such="fender stratocaster 36 1974 · 2,90 kg fender japan strat hh e-gitarren" data-p="1032" data-j="1974" data-kg="2.9" data-sb="41" data-neu="36" data-h1="20.5" data-h12="22.1" data-slt="1.7" data-slh="1.4"><a href="/instrument/136/">
-<img src="bilder/05.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Stratocaster 36</span><span class="ik-unter">1974 · 2,90 kg</span><span class="ik-art">E-Gitarre · Neuwertig</span><span class="ik-mw"><i>1974</i> · <i>2,90 kg</i> · <i>Sattel 41,0 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 20,5 / 22,1 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,7 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1974</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>2,90</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>41,0</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>20,5 / 22,1</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,7 / 1,4</span><span class="ik-preis">Reserviert</span></div></a></li>
+<li class="ik" data-id="101" data-typ="e-gitarre" data-marke="Fender" data-status="verfuegbar" data-preis="3000-5000" data-jahr="vor-1970" data-gewicht="3.5-4" data-korpus="Strat" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Gut" data-sammlung="vor-1980" data-pickups="" data-hals="" data-elektronik="" data-such="fender stratocaster surf green · 1963 · 3,52 kg fender usa strat e-gitarren" data-p="3099" data-j="1963" data-kg="3.52" data-sb="42.5" data-neu="1" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/101.html">
+<img src="bilder/start-21.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Stratocaster</span><span class="ik-unter">Surf Green · 1963 · 3,52 kg</span><span class="ik-art">E-Gitarre · Gut</span><span class="ik-mw"><i>1963</i> · <i>3,52 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1963</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,52</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">3.099 €</span></div></a></li>
+<li class="ik" data-id="102" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2010" data-gewicht="ueber-4" data-korpus="Singlecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="sammlerstuecke" data-pickups="" data-hals="" data-elektronik="" data-such="gibson custom shop ’60 les paul honeyburst · 2012 · 4,02 kg gibson usa singlecut e-gitarren" data-p="4299" data-j="2012" data-kg="4.02" data-sb="42.5" data-neu="2" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/102.html">
+<img src="bilder/start-22.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson Custom Shop ’60 Les Paul</span><span class="ik-unter">Honeyburst · 2012 · 4,02 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2012</i> · <i>4,02 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2012</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>4,02</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">4.299 €</span></div></a></li>
+<li class="ik" data-id="103" data-typ="akustikgitarre" data-marke="Bourgeois" data-status="verfuegbar" data-preis="1500-3000" data-jahr="2020" data-gewicht="unter-3" data-korpus="OM" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Neuwertig" data-sammlung="limitierte-auflagen" data-cutaway="Mit Cutaway" data-decke="Adirondack-Fichte" data-bodenzargen="Koa" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="bourgeois ltd om hawaiian natural · 2025 · 1,82 kg bourgeois usa om adirondack-fichte koa akustikgitarren" data-p="2699" data-j="2025" data-kg="1.82" data-sb="44.5" data-neu="3" data-h1="21.8" data-h12="24.2" data-slt="2.3" data-slh="1.8"><a href="../instrument/103.html">
+<img src="bilder/start-23.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Bourgeois LTD OM Hawaiian</span><span class="ik-unter">Natural · 2025 · 1,82 kg</span><span class="ik-art">Akustikgitarre · Neuwertig</span><span class="ik-mw"><i>2025</i> · <i>1,82 kg</i> · <i>Sattel 44,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,8 / 24,2 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,3 / 1,8 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2025</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>1,82</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>44,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,8 / 24,2</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,3 / 1,8</span><span class="ik-preis">2.699 €</span></div></a></li>
+<li class="ik res" data-id="104" data-typ="e-gitarre" data-marke="Gibson" data-status="reserviert" data-preis="ueber-5000" data-jahr="vor-1970" data-gewicht="3.5-4" data-korpus="Semi-Hollow" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Gut" data-sammlung="semiakustik" data-pickups="" data-hals="" data-elektronik="" data-such="gibson es-335 td sunburst · 1968 · 3,70 kg gibson usa semi-hollow e-gitarren" data-p="5799" data-j="1968" data-kg="3.7" data-sb="42.5" data-neu="4" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/104.html">
+<img src="bilder/start-24.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson ES-335 TD</span><span class="ik-unter">Sunburst · 1968 · 3,70 kg</span><span class="ik-art">E-Gitarre · Gut</span><span class="ik-mw"><i>1968</i> · <i>3,70 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1968</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,70</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">Reserviert</span></div></a></li>
+<li class="ik" data-id="105" data-typ="e-gitarre" data-marke="Suhr" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2020" data-gewicht="3-3.5" data-korpus="Strat" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="edelstahlbuende" data-pickups="" data-hals="" data-elektronik="" data-such="suhr classic s hss sonic blue · 2024 · 3,48 kg suhr usa strat e-gitarren" data-p="3099" data-j="2024" data-kg="3.48" data-sb="42.5" data-neu="5" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/105.html">
+<img src="bilder/start-25.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Suhr Classic S HSS</span><span class="ik-unter">Sonic Blue · 2024 · 3,48 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2024</i> · <i>3,48 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2024</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,48</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">3.099 €</span></div></a></li>
+<li class="ik" data-id="106" data-typ="e-bass" data-marke="Sandberg" data-status="verfuegbar" data-preis="bis-1500" data-jahr="2020" data-gewicht="3.5-4" data-korpus="Jazz Bass" data-saiten="4" data-hand="rechts" data-herkunft="Germany" data-zustand="Sehr gut" data-sammlung="deutsche-hersteller" data-pickups="" data-hals="" data-elektronik="" data-such="sandberg tm-4 rosewood creme · 2022 · 3,95 kg sandberg germany jazz bass e-bässe" data-p="1499" data-j="2022" data-kg="3.95" data-sb="41.5" data-neu="6" data-h1="21.9" data-h12="24" data-slt="2.4" data-slh="2"><a href="../instrument/106.html">
+<img src="bilder/start-26.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Sandberg TM-4</span><span class="ik-unter">Rosewood Creme · 2022 · 3,95 kg</span><span class="ik-art">E-Bass · Sehr gut</span><span class="ik-mw"><i>2022</i> · <i>3,95 kg</i> · <i>Sattel 41,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,9 / 24,0 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,4 / 2,0 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2022</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,95</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>41,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,9 / 24,0</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,4 / 2,0</span><span class="ik-preis">1.499 €</span></div></a></li>
+<li class="ik" data-id="107" data-typ="e-gitarre" data-marke="Whitfill" data-status="verfuegbar" data-preis="1500-3000" data-jahr="2020" data-gewicht="3-3.5" data-korpus="Tele" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Neuwertig" data-sammlung="relic-aged" data-pickups="" data-hals="" data-elektronik="" data-such="whitfill standard t butterscotch · 2025 · 3,30 kg whitfill usa tele e-gitarren" data-p="2299" data-j="2025" data-kg="3.3" data-sb="42.5" data-neu="7" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/107.html">
+<img src="bilder/start-27.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Whitfill Standard T</span><span class="ik-unter">Butterscotch · 2025 · 3,30 kg</span><span class="ik-art">E-Gitarre · Neuwertig</span><span class="ik-mw"><i>2025</i> · <i>3,30 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2025</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,30</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">2.299 €</span></div></a></li>
+<li class="ik" data-id="108" data-typ="e-gitarre" data-marke="PRS" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2020" data-gewicht="3-3.5" data-korpus="Doublecut" data-saiten="6" data-hand="links" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="left-hand" data-pickups="" data-hals="" data-elektronik="" data-such="prs custom 24 wood library lh vintage yellow · 2024 · 3,40 kg prs usa doublecut e-gitarren" data-p="4299" data-j="2024" data-kg="3.4" data-sb="42.5" data-neu="8" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/108.html">
+<img src="bilder/start-28.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">PRS Custom 24 Wood Library LH</span><span class="ik-unter">Vintage Yellow · 2024 · 3,40 kg</span><span class="ik-art">E-Gitarre · Lefthand · Sehr gut</span><span class="ik-mw"><i>2024</i> · <i>3,40 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2024</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,40</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">4.299 €</span></div></a></li>
+<li class="ik" data-id="109" data-typ="e-gitarre" data-marke="Fender" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2010" data-gewicht="3.5-4" data-korpus="Offset" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="offset" data-pickups="" data-hals="" data-elektronik="" data-such="fender custom shop ’62 jazzmaster shell pink · 2019 · 3,61 kg fender usa offset e-gitarren" data-p="4490" data-j="2019" data-kg="3.61" data-sb="42.5" data-neu="9" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/109.html">
+<img src="bilder/04.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Custom Shop ’62 Jazzmaster</span><span class="ik-unter">Shell Pink · 2019 · 3,61 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2019</i> · <i>3,61 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2019</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,61</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">4.490 €</span></div></a></li>
+<li class="ik" data-id="110" data-typ="e-gitarre" data-marke="Ruokangas" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2020" data-gewicht="3-3.5" data-korpus="Singlecut" data-saiten="6" data-hand="rechts" data-herkunft="Finland" data-zustand="Sehr gut" data-sammlung="besondere-hoelzer" data-pickups="" data-hals="" data-elektronik="" data-such="ruokangas unicorn thermo aged · 2021 · 3,20 kg ruokangas finland singlecut e-gitarren" data-p="6900" data-j="2021" data-kg="3.2" data-sb="42.5" data-neu="10" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/110.html">
+<img src="bilder/05.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Ruokangas Unicorn</span><span class="ik-unter">Thermo Aged · 2021 · 3,20 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2021</i> · <i>3,20 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2021</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,20</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">6.900 €</span></div></a></li>
+<li class="ik" data-id="111" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2010" data-gewicht="unter-3" data-korpus="Semi-Hollow" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="semiakustik" data-pickups="" data-hals="" data-elektronik="" data-such="gibson es-330 vos sunburst · 2016 · 2,95 kg gibson usa semi-hollow e-gitarren" data-p="3290" data-j="2016" data-kg="2.95" data-sb="42.5" data-neu="11" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/111.html">
+<img src="bilder/06.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson ES-330 VOS</span><span class="ik-unter">Sunburst · 2016 · 2,95 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2016</i> · <i>2,95 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2016</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>2,95</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">3.290 €</span></div></a></li>
+<li class="ik" data-id="112" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2010" data-gewicht="3.5-4" data-korpus="Semi-Hollow" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="semiakustik" data-pickups="" data-hals="" data-elektronik="" data-such="gibson es-335 ’59 reissue vintage burst · 2018 · 3,75 kg gibson usa semi-hollow e-gitarren" data-p="5490" data-j="2018" data-kg="3.75" data-sb="42.5" data-neu="12" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/112.html">
+<img src="bilder/07.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson ES-335 ’59 Reissue</span><span class="ik-unter">Vintage Burst · 2018 · 3,75 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2018</i> · <i>3,75 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2018</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,75</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">5.490 €</span></div></a></li>
+<li class="ik" data-id="113" data-typ="e-gitarre" data-marke="Mayones" data-status="verfuegbar" data-preis="1500-3000" data-jahr="2020" data-gewicht="3-3.5" data-korpus="Superstrat" data-saiten="7" data-hand="rechts" data-herkunft="Poland" data-zustand="Sehr gut" data-sammlung="7-und-8-saiter" data-pickups="" data-hals="" data-elektronik="" data-such="mayones duvell 7 purple burl · 2020 · 3,40 kg mayones poland superstrat e-gitarren" data-p="2890" data-j="2020" data-kg="3.4" data-sb="42.5" data-neu="13" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/113.html">
+<img src="bilder/08.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Mayones Duvell 7</span><span class="ik-unter">Purple Burl · 2020 · 3,40 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2020</i> · <i>3,40 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2020</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,40</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">2.890 €</span></div></a></li>
+<li class="ik" data-id="114" data-typ="e-bass" data-marke="Sandberg" data-status="verfuegbar" data-preis="1500-3000" data-jahr="2010" data-gewicht="ueber-4" data-korpus="Jazz Bass" data-saiten="5" data-hand="rechts" data-herkunft="Germany" data-zustand="Sehr gut" data-sammlung="besondere-hoelzer" data-pickups="" data-hals="" data-elektronik="" data-such="sandberg california vs 5 teal burl · 2019 · 4,30 kg sandberg germany jazz bass e-bässe" data-p="2190" data-j="2019" data-kg="4.3" data-sb="41.5" data-neu="14" data-h1="21.9" data-h12="24" data-slt="2.4" data-slh="2"><a href="../instrument/114.html">
+<img src="bilder/09.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Sandberg California VS 5</span><span class="ik-unter">Teal Burl · 2019 · 4,30 kg</span><span class="ik-art">E-Bass · Sehr gut</span><span class="ik-mw"><i>2019</i> · <i>4,30 kg</i> · <i>Sattel 41,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,9 / 24,0 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,4 / 2,0 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2019</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>4,30</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>41,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,9 / 24,0</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,4 / 2,0</span><span class="ik-preis">2.190 €</span></div></a></li>
+<li class="ik" data-id="115" data-typ="akustikgitarre" data-marke="Taylor" data-status="verfuegbar" data-preis="1500-3000" data-jahr="2010" data-gewicht="unter-3" data-korpus="Grand Auditorium" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="team-favoriten" data-cutaway="Mit Cutaway" data-decke="Rotzeder" data-bodenzargen="Ostindischer Palisander" data-bauweise="" data-tonabnehmer="Mit Preamp" data-such="taylor 714ce natural · 2017 · 2,20 kg taylor usa grand auditorium rotzeder ostindischer palisander akustikgitarren" data-p="2390" data-j="2017" data-kg="2.2" data-sb="44.5" data-neu="15" data-h1="21.8" data-h12="24.2" data-slt="2.3" data-slh="1.8"><a href="../instrument/115.html">
+<img src="bilder/10.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Taylor 714ce</span><span class="ik-unter">Natural · 2017 · 2,20 kg</span><span class="ik-art">Akustikgitarre · Sehr gut</span><span class="ik-mw"><i>2017</i> · <i>2,20 kg</i> · <i>Sattel 44,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,8 / 24,2 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,3 / 1,8 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2017</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>2,20</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>44,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,8 / 24,2</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,3 / 1,8</span><span class="ik-preis">2.390 €</span></div></a></li>
+<li class="ik" data-id="116" data-typ="e-gitarre" data-marke="Ibanez" data-status="verfuegbar" data-preis="1500-3000" data-jahr="2020" data-gewicht="3.5-4" data-korpus="Superstrat" data-saiten="7" data-hand="rechts" data-herkunft="Japan" data-zustand="Sehr gut" data-sammlung="7-und-8-saiter" data-pickups="" data-hals="" data-elektronik="" data-such="ibanez rg prestige 7 burl top · 2021 · 3,50 kg ibanez japan superstrat e-gitarren" data-p="1890" data-j="2021" data-kg="3.5" data-sb="42.5" data-neu="16" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/116.html">
+<img src="bilder/11.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Ibanez RG Prestige 7</span><span class="ik-unter">Burl Top · 2021 · 3,50 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2021</i> · <i>3,50 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2021</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,50</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">1.890 €</span></div></a></li>
+<li class="ik" data-id="117" data-typ="akustikgitarre" data-marke="National" data-status="verfuegbar" data-preis="1500-3000" data-jahr="2010" data-gewicht="unter-3" data-korpus="Single Cutaway" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="hybridgitarren" data-cutaway="Ohne Cutaway" data-decke="Ahorn" data-bodenzargen="Ahorn, laminiert" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="national resolectric white · 2015 · 2,90 kg national usa single cutaway ahorn ahorn, laminiert akustikgitarren" data-p="1990" data-j="2015" data-kg="2.9" data-sb="44.5" data-neu="17" data-h1="21.8" data-h12="24.2" data-slt="2.3" data-slh="1.8"><a href="../instrument/117.html">
+<img src="bilder/13.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">National Resolectric</span><span class="ik-unter">White · 2015 · 2,90 kg</span><span class="ik-art">Akustikgitarre · Sehr gut</span><span class="ik-mw"><i>2015</i> · <i>2,90 kg</i> · <i>Sattel 44,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,8 / 24,2 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,3 / 1,8 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2015</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>2,90</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>44,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,8 / 24,2</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,3 / 1,8</span><span class="ik-preis">1.990 €</span></div></a></li>
+<li class="ik" data-id="118" data-typ="e-gitarre" data-marke="Gibson" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2010" data-gewicht="ueber-4" data-korpus="Singlecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="sammlerstuecke" data-pickups="" data-hals="" data-elektronik="" data-such="gibson les paul standard ’59 reissue lemon burst · 2013 · 4,10 kg gibson usa singlecut e-gitarren" data-p="5990" data-j="2013" data-kg="4.1" data-sb="42.5" data-neu="18" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/118.html">
+<img src="bilder/15.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Gibson Les Paul Standard ’59 Reissue</span><span class="ik-unter">Lemon Burst · 2013 · 4,10 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2013</i> · <i>4,10 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2013</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>4,10</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">5.990 €</span></div></a></li>
+<li class="ik" data-id="119" data-typ="e-bass" data-marke="Fender" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2020" data-gewicht="3.5-4" data-korpus="Precision Bass" data-saiten="4" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="fender-custom-shop" data-pickups="" data-hals="" data-elektronik="" data-such="fender custom shop ’64 precision bass seafoam green · 2020 · 3,98 kg fender usa precision bass e-bässe" data-p="3690" data-j="2020" data-kg="3.98" data-sb="41.5" data-neu="19" data-h1="21.9" data-h12="24" data-slt="2.4" data-slh="2"><a href="../instrument/119.html">
+<img src="bilder/18.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Custom Shop ’64 Precision Bass</span><span class="ik-unter">Seafoam Green · 2020 · 3,98 kg</span><span class="ik-art">E-Bass · Sehr gut</span><span class="ik-mw"><i>2020</i> · <i>3,98 kg</i> · <i>Sattel 41,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,9 / 24,0 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,4 / 2,0 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2020</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,98</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>41,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,9 / 24,0</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,4 / 2,0</span><span class="ik-preis">3.690 €</span></div></a></li>
+<li class="ik" data-id="120" data-typ="e-gitarre" data-marke="PRS" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2010" data-gewicht="3-3.5" data-korpus="Doublecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="team-favoriten" data-pickups="" data-hals="" data-elektronik="" data-such="prs custom 24 10-top charcoal burst · 2018 · 3,45 kg prs usa doublecut e-gitarren" data-p="3390" data-j="2018" data-kg="3.45" data-sb="42.5" data-neu="20" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/120.html">
+<img src="bilder/19.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">PRS Custom 24 10-Top</span><span class="ik-unter">Charcoal Burst · 2018 · 3,45 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2018</i> · <i>3,45 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2018</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,45</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">3.390 €</span></div></a></li>
+<li class="ik" data-id="121" data-typ="e-gitarre" data-marke="Collings" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2010" data-gewicht="3-3.5" data-korpus="Singlecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="semiakustik" data-pickups="" data-hals="" data-elektronik="" data-such="collings i-35 lc natural mahogany · 2019 · 3,10 kg collings usa singlecut e-gitarren" data-p="4790" data-j="2019" data-kg="3.1" data-sb="42.5" data-neu="21" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/121.html">
+<img src="bilder/20.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Collings I-35 LC</span><span class="ik-unter">Natural Mahogany · 2019 · 3,10 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2019</i> · <i>3,10 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2019</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,10</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">4.790 €</span></div></a></li>
+<li class="ik" data-id="122" data-typ="e-gitarre" data-marke="Fender" data-status="verfuegbar" data-preis="ueber-5000" data-jahr="2020" data-gewicht="3.5-4" data-korpus="Strat" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="fender-custom-shop" data-pickups="" data-hals="" data-elektronik="" data-such="fender custom shop stratocaster snakeskin · 2022 · 3,58 kg fender usa strat e-gitarren" data-p="5290" data-j="2022" data-kg="3.58" data-sb="42.5" data-neu="22" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/122.html">
+<img src="bilder/21.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fender Custom Shop Stratocaster</span><span class="ik-unter">Snakeskin · 2022 · 3,58 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2022</i> · <i>3,58 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2022</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,58</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">5.290 €</span></div></a></li>
+<li class="ik" data-id="123" data-typ="akustikgitarre" data-marke="Martin" data-status="verfuegbar" data-preis="1500-3000" data-jahr="2010" data-gewicht="unter-3" data-korpus="Dreadnought" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="team-favoriten" data-cutaway="Ohne Cutaway" data-decke="Sitka-Fichte" data-bodenzargen="Ostindischer Palisander" data-bauweise="" data-tonabnehmer="Ohne Tonabnehmer" data-such="martin d-28 sunburst · 2014 · 2,15 kg martin usa dreadnought sitka-fichte ostindischer palisander akustikgitarren" data-p="2690" data-j="2014" data-kg="2.15" data-sb="44.5" data-neu="23" data-h1="21.8" data-h12="24.2" data-slt="2.3" data-slh="1.8"><a href="../instrument/123.html">
+<img src="bilder/24.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Martin D-28</span><span class="ik-unter">Sunburst · 2014 · 2,15 kg</span><span class="ik-art">Akustikgitarre · Sehr gut</span><span class="ik-mw"><i>2014</i> · <i>2,15 kg</i> · <i>Sattel 44,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,8 / 24,2 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 2,3 / 1,8 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2014</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>2,15</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>44,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,8 / 24,2</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>2,3 / 1,8</span><span class="ik-preis">2.690 €</span></div></a></li>
+<li class="ik" data-id="124" data-typ="e-gitarre" data-marke="Heritage" data-status="verfuegbar" data-preis="1500-3000" data-jahr="2020" data-gewicht="ueber-4" data-korpus="Singlecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="besondere-hoelzer" data-pickups="" data-hals="" data-elektronik="" data-such="heritage h-150 custom core tobacco burst · 2021 · 4,05 kg heritage usa singlecut e-gitarren" data-p="2590" data-j="2021" data-kg="4.05" data-sb="42.5" data-neu="24" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/124.html">
+<img src="bilder/25.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Heritage H-150 Custom Core</span><span class="ik-unter">Tobacco Burst · 2021 · 4,05 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2021</i> · <i>4,05 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2021</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>4,05</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">2.590 €</span></div></a></li>
+<li class="ik" data-id="125" data-typ="e-gitarre" data-marke="Fano" data-status="verfuegbar" data-preis="1500-3000" data-jahr="2010" data-gewicht="3-3.5" data-korpus="Singlecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="relic-aged" data-pickups="" data-hals="" data-elektronik="" data-such="fano sp6 standard tobacco burst · 2017 · 3,35 kg fano usa singlecut e-gitarren" data-p="2290" data-j="2017" data-kg="3.35" data-sb="42.5" data-neu="25" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/125.html">
+<img src="bilder/26.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Fano SP6 Standard</span><span class="ik-unter">Tobacco Burst · 2017 · 3,35 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2017</i> · <i>3,35 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2017</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,35</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">2.290 €</span></div></a></li>
+<li class="ik" data-id="127" data-typ="e-gitarre" data-marke="PRS" data-status="verfuegbar" data-preis="3000-5000" data-jahr="2020" data-gewicht="3.5-4" data-korpus="Singlecut" data-saiten="6" data-hand="rechts" data-herkunft="USA" data-zustand="Sehr gut" data-sammlung="team-favoriten" data-pickups="" data-hals="" data-elektronik="" data-such="prs mccarty 594 singlecut faded whale blue · 2020 · 3,85 kg prs usa singlecut e-gitarren" data-p="3790" data-j="2020" data-kg="3.85" data-sb="42.5" data-neu="26" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/127.html">
+<img src="bilder/28.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">PRS McCarty 594 Singlecut</span><span class="ik-unter">Faded Whale Blue · 2020 · 3,85 kg</span><span class="ik-art">E-Gitarre · Sehr gut</span><span class="ik-mw"><i>2020</i> · <i>3,85 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>2020</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,85</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">3.790 €</span></div></a></li>
+<li class="ik" data-id="128" data-typ="e-gitarre" data-marke="Ibanez" data-status="verfuegbar" data-preis="3000-5000" data-jahr="1990" data-gewicht="3.5-4" data-korpus="Superstrat" data-saiten="6" data-hand="rechts" data-herkunft="Japan" data-zustand="Gut" data-sammlung="signature-modelle" data-pickups="" data-hals="" data-elektronik="" data-such="ibanez jem 77 floral pattern · 1991 · 3,60 kg ibanez japan superstrat e-gitarren" data-p="3490" data-j="1991" data-kg="3.6" data-sb="42.5" data-neu="27" data-h1="21.4" data-h12="23.6" data-slt="1.8" data-slh="1.4"><a href="../instrument/128.html">
+<img src="bilder/29.jpg" alt="" width="640" height="427" loading="lazy"><div class="ik-text"><span class="ik-name">Ibanez JEM 77</span><span class="ik-unter">Floral Pattern · 1991 · 3,60 kg</span><span class="ik-art">E-Gitarre · Gut</span><span class="ik-mw"><i>1991</i> · <i>3,60 kg</i> · <i>Sattel 42,5 mm</i> · <i>Hals<span class="vh"> (1. / 12. Bund, mm)</span> 21,4 / 23,6 mm</i> · <i>Saitenlage<span class="vh"> (12. Bund, tief / hoch, mm)</span> 1,8 / 1,4 mm</i></span><span class="lz" data-sp="j"><span class="vh">Baujahr: </span>1991</span><span class="lz" data-sp="kg"><span class="vh">Gewicht (kg): </span>3,60</span><span class="lz" data-sp="sb"><span class="vh">Sattelbreite (mm): </span>42,5</span><span class="lz" data-sp="hals"><span class="vh">Halsstärke (1. / 12. Bund, mm): </span>21,4 / 23,6</span><span class="lz" data-sp="lage"><span class="vh">Saitenlage (12. Bund, tief / hoch, mm): </span>1,8 / 1,4</span><span class="ik-preis">3.490 €</span></div></a></li>
       </ul>
       <div class="leer" id="bfLeer" hidden>
         <b>Gerade ist unser Bestand leer.</b>
         <p>Schau bald wieder vorbei oder wirf einen Blick in die Sold Gallery.</p>
-        <a class="pill p2" href="http://localhost:8765/sold/">Zur Sold Gallery</a>
+        <a class="pill p2" href="../sold/de.html">Zur Sold Gallery</a>
       </div>
       <div class="mehr" id="bfMehr" hidden><span class="hinweis" id="bfMehrText"></span><button class="pill p2" type="button" id="bfMehrKnopf">Weitere Instrumente laden</button></div>
       <p class="klein unten">Abholung im Showroom in Paderborn-Schloß Neuhaus oder versicherter Versand.</p>
@@ -648,19 +1149,48 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
   var BAU={};
   /* 1.3.1 (N13-01): Verlässt man ein Eingabefeld mit einem Klick oder Fingertipp, wartet der Neuaufbau, bis dieser Klick
      angekommen ist. Sonst ersetzt der Neuaufbau den gedrückten Knopf und der erste Klick geht verloren. */
-  var druck=false,nachDruck=false,druckUhr=null;
-  function druckEnde(){clearTimeout(druckUhr);druckUhr=null;setTimeout(function(){druck=false;if(nachDruck){nachDruck=false;neu();}},0);}
+  var druck=false,nachDruck=false,druckUhr=null,druckZiel=null;
+  var ZUSATZ=['Shift','Control','Alt','AltGraph','Meta','OS','CapsLock','Fn','FnLock','Hyper','Super','Symbol','NumLock','ScrollLock','SymbolLock'];   /* 1.3.5 (T1-06) */
+  var zwLauf=false;
+  /* 1.3.7 (N19-01): Breite eines Knopfs für die Dauer des Drucks festhalten (der Neuaufbau danach legt neue Knöpfe an) */
+  /* 1.3.8 (N20-04): genaue Breite (getBoundingClientRect, keine Rundung), border-box, nicht schrumpfen; der Zähler vorne in der
+     Zeile wird mit festgehalten; nach dem Loslassen oder Abbruch werden alle Festlegungen aufgehoben. */
+  function halteBreite(b){if(!b||b.getAttribute('data-bw')){return;}var w=b.getBoundingClientRect().width,h=b.getBoundingClientRect().height;b.style.boxSizing='border-box';b.style.width=w+'px';b.style.height=h+'px';   /* 1.4.0 (N22-10): auch die Höhe */b.style.flex='0 0 auto';b.style.whiteSpace='nowrap';b.style.overflow='hidden';b.style.textOverflow='ellipsis';b.setAttribute('data-bw','1');}
+  function loeseBreiten(){[].forEach.call(root.querySelectorAll('[data-bw]'),function(b){['boxSizing','width','height','flex','whiteSpace','overflow','textOverflow'].forEach(function(k){b.style[k]='';});b.removeAttribute('data-bw');});}
+  function halteStelle(z,y0){if(!z||y0===null||!z.isConnected){return;}var rz=z.getBoundingClientRect();if(!rz.width&&!rz.height){return;}   /* 1.4.1 (N23-12): nur ein sichtbares Ziel */var dy=rz.top-y0;if(Math.abs(dy)<0.5){return;}
+    var c=z.parentElement;while(c&&c!==document.body){var st=getComputedStyle(c);if(/(auto|scroll)/.test(st.overflowY)&&c.scrollHeight>c.clientHeight){c.scrollTop+=dy;return;}c=c.parentElement;}
+    window.scrollBy(0,dy);}   /* 1.3.6 (N18-01): nur der Zwischenstand während eines langen Drucks hält Knöpfe fest */
+  function gedrueckt(box){return !!(zwLauf&&druck&&druckZiel&&box&&box.contains(druckZiel));}
+  function druckEnde(){clearTimeout(druckUhr);druckUhr=null;setTimeout(function(){druck=false;druckZiel=null;loeseBreiten();if(nachDruck){nachDruck=false;neu();}},0);}
   /* 1.3.2 (N14-03): jeder neue Druck verwirft den alten Zeitgeber; spätestens 1,5 s nach dem Drücken wird nachgeholt.
      1.3.3 (N15-02): dabei nur Treffer, Zahlen und Adresse nachführen; gedrückte Knöpfe bleiben im Dokument, der volle
      Neuaufbau folgt nach dem Loslassen (Klick, Loslassen ohne Klick, Abbruch, Fokusverlust). */
-  function druckZwischen(){druckUhr=null;if(nachDruck&&druck){seite=1;zeige();schreibeUrl();schnell();}}
-  function druckBeginn(){druck=true;clearTimeout(druckUhr);druckUhr=setTimeout(druckZwischen,1500);}
+  /* 1.3.4 (N16-01): Zwischenstand führt auch Zahlen, aktive Filter und Filterzähler nach (vorhandene Knöpfe bleiben),
+     und läuft erneut, solange der Druck hängt – so kommt auch eine Eingabe nach dem ersten Ablauf an. */
+  function druckZwischen(){druckUhr=null;if(!druck){return;}
+    var mehrZiel=druckZiel&&druckZiel.closest&&druckZiel.closest('#bfMehrKnopf');   /* 1.3.7 (N19-02): nur der Knopf, nicht der Zähler */   /* 1.3.6 (N18-04): Ladeknopf bleibt stehen */
+    /* 1.3.9 (N21-07): liegt das Ziel in der Ergebniszeile, aber nicht bei den Filterknöpfen (z. B. Raster/Liste), wird
+       die Knopfzeile erst nach dem Loslassen umgebaut; der Zähler behält seine Breite. So rückt das Ziel nicht weg. */
+    var zeileZiel=druckZiel&&druckZiel.closest&&druckZiel.closest('.ergebnis')&&!druckZiel.closest('#bfAktiv');
+    /* 1.4.0 (N22-10): der Knopf „… Instrumente zeigen“ behält Breite und Höhe; danach wird das gedrückte Ziel wieder an
+       seine alte Bildschirmstelle gerückt (Rollen der umgebenden Fläche), falls darüber etwas Höhe gewonnen oder verloren hat */
+    var y0=druckZiel&&druckZiel.isConnected?druckZiel.getBoundingClientRect().top:null;
+    if(nachDruck&&!mehrZiel){zwLauf=true;try{halteBreite(document.getElementById('bfFilterFertig'));seite=1;zahlenNach();if(zeileZiel){halteBreite(document.getElementById('bfAnzahl'));}else{aktiv();}zeige();schreibeUrl();schnell();halteStelle(druckZiel,y0);}finally{zwLauf=false;}}
+    druckUhr=setTimeout(druckZwischen,1500);}
+  function druckBeginn(e){druck=true;druckZiel=e&&e.target&&e.target.nodeType===1?e.target:null;clearTimeout(druckUhr);druckUhr=setTimeout(druckZwischen,1500);}
+  /* Zahlen an den vorhandenen Filterknöpfen nachführen, ohne Knöpfe zu ersetzen */
+  function zahlenNach(){
+    var box=document.getElementById('bfFacetten');if(!box){return;}
+    FAC.forEach(function(x){if(x.s||!gilt(x)){return;}
+      var zaehl={};karten.forEach(function(k){if(!passt(k,x.k)){return;}werte(k,x.k).forEach(function(w){zaehl[w]=(zaehl[w]||0)+1;});});
+      [].forEach.call(box.querySelectorAll('.chip[data-fk]'),function(b){if(b.getAttribute('data-fk')!==x.k){return;}halteBreite(b);var z=b.querySelector('.z');if(z){z.textContent=String(zaehl[b.getAttribute('data-fw')]||0);}});});
+  }
   document.addEventListener('pointerdown',druckBeginn,true);
   document.addEventListener('mousedown',druckBeginn,true);
   document.addEventListener('click',druckEnde,true);
   ['pointercancel','touchcancel'].forEach(function(t){document.addEventListener(t,druckEnde,true);});
   window.addEventListener('blur',function(){if(druck){druckEnde();}});
-  document.addEventListener('keydown',function(){if(druck){druckEnde();}},true);   /* 1.3.3: Tastatureingabe beendet einen hängenden Druck */
+  document.addEventListener('keydown',function(e){if(druck&&ZUSATZ.indexOf(e.key)<0){druckEnde();}},true);   /* 1.3.3: Tastatureingabe beendet einen hängenden Druck; 1.3.4 (N16-02): Zusatztasten allein nicht */
   document.addEventListener('visibilitychange',function(){if(druck){druckEnde();}});
   ['pointerup','mouseup','touchend'].forEach(function(t){document.addEventListener(t,function(){clearTimeout(druckUhr);druckUhr=setTimeout(druckEnde,500);},true);});
   function neuSicher(){if(druck){nachDruck=true;}else{neu();}}
@@ -749,7 +1279,7 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
         var filtere=function(){var q=norm(fs.value.trim());suchMerk[x.k]=fs.value;[].forEach.call(c.querySelectorAll('.chip'),function(b){b.hidden=q?norm(b.firstChild.textContent).indexOf(q)<0:false;});};
         fs.addEventListener('input',filtere);d.appendChild(fs);setTimeout(filtere,0);}
       sichtbarOpts.forEach(function(w){var an=gew.indexOf(w)>-1;
-        c.appendChild(chip(lbl(x,w),zaehl[w]||0,an,function(){var i=gew.indexOf(w);if(i>-1){gew.splice(i,1);}else{gew.push(w);}neu();}));});
+        var fb=chip(lbl(x,w),zaehl[w]||0,an,function(){var i=gew.indexOf(w);if(i>-1){gew.splice(i,1);}else{gew.push(w);}neu();});fb.setAttribute('data-fk',x.k);fb.setAttribute('data-fw',w);c.appendChild(fb);});
       d.appendChild(c);
       if(x.grenze&&opts.length>x.grenze){var mb=el('button','textknopf mehrknopf',alleMerk[x.k]?T.weniger:T.alleN(opts.length));mb.type='button';
         mb.addEventListener('click',function(){alleMerk[x.k]=!alleMerk[x.k];facetten();});d.appendChild(mb);}
@@ -764,24 +1294,43 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
   /* Aktive Filter als Chips zum Entfernen; dieselbe Liste beschreibt den Hinweis „Keine genauen Treffer für …“ */
   function aktiveListe(){
     var a=[];
-    if(zustand.typ.length&&!FIXTYP){a.push({t:zustand.typ.map(function(t){return TYP[t]||t;}).join(', '),typ:true,st:6,weg:function(){setzeTyp([]);}});}
-    FF.forEach(function(x){if(!gilt(x)){return;}zustand.f[x.k].forEach(function(w){a.push({t:lbl(x,w),g:x.t,st:x.k==='marke'?4:(x.k==='hand'?0:3),weg:function(){var g=zustand.f[x.k];g.splice(g.indexOf(w),1);neu();}});});});
+    if(zustand.typ.length&&!FIXTYP){a.push({key:'typ',t:zustand.typ.map(function(t){return TYP[t]||t;}).join(', '),typ:true,st:6,weg:function(){setzeTyp([]);}});}
+    FF.forEach(function(x){if(!gilt(x)){return;}zustand.f[x.k].forEach(function(w){a.push({key:'f:'+x.k+':'+w,t:lbl(x,w),g:x.t,st:x.k==='marke'?4:(x.k==='hand'?0:3),weg:function(){var g=zustand.f[x.k],i=g.indexOf(w);if(i<0){return;}g.splice(i,1);neu();}});});});
     /* Marken aus dem Lesezeichen, die gerade nicht im Bestand sind: bleiben stehen, damit das Lesezeichen wieder greift */
     /* F05: Werte aus dem Lesezeichen, die gerade nicht im Bestand sind, bleiben stehen (Nulltreffer, dann Lockerung) */
-    FF.forEach(function(x){if(!gilt(x)){return;}zustand.fremd[x.k].forEach(function(s){a.push({t:eigen(x.labels,s)?x.labels[s]:s.split('-').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join(' '),g:x.t,st:x.k==='marke'?4:(x.k==='hand'?0:3),weg:function(){var f=zustand.fremd[x.k];f.splice(f.indexOf(s),1);neu();}});});});
-    ['preis','sattel','kg'].forEach(function(n){if(spAktiv(n)){a.push({t:spTxt(n),g:SP[n].t,st:n==='preis'?1:2,weg:function(){zustand[n]={von:null,bis:null};neu();}});}});
-    if(zustand.verf){a.push({t:T.verfChip,st:0,weg:function(){zustand.verf=false;neu();}});}
-    if(zustand.q){a.push({t:'„'+zustand.q+'“',g:T.suche,st:5,weg:function(){zustand.q='';suchWorte=[];document.getElementById('bfSuche').value='';neu();}});}
+    FF.forEach(function(x){if(!gilt(x)){return;}zustand.fremd[x.k].forEach(function(s){a.push({key:'x:'+x.k+':'+s,t:eigen(x.labels,s)?x.labels[s]:s.split('-').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join(' '),g:x.t,st:x.k==='marke'?4:(x.k==='hand'?0:3),weg:function(){var f=zustand.fremd[x.k],i=f.indexOf(s);if(i<0){return;}f.splice(i,1);neu();}});});});
+    ['preis','sattel','kg'].forEach(function(n){if(spAktiv(n)){a.push({key:'sp:'+n,t:spTxt(n),g:SP[n].t,st:n==='preis'?1:2,weg:function(){zustand[n]={von:null,bis:null};neu();}});}});
+    if(zustand.verf){a.push({key:'verf',t:T.verfChip,st:0,weg:function(){zustand.verf=false;neu();}});}
+    if(zustand.q){a.push({key:'q',t:'„'+zustand.q+'“',g:T.suche,st:5,weg:function(){zustand.q='';suchWorte=[];document.getElementById('bfSuche').value='';neu();}});}
     return a;
   }
   function aktiv(){
-    var box=document.getElementById('bfAktiv');box.innerHTML='';
-    var a=aktiveListe(),n=0;
-    a.forEach(function(e){if(e.typ){return;} /* Typ steht schon in der Typzeile */
-      n++;var b=chip(e.t+' ×',null,false,e.weg);b.removeAttribute('aria-pressed');b.setAttribute('aria-label',(e.g?e.g+': ':'')+e.t+T.entfernen);box.appendChild(b);});
-    if(n>1||(n&&zustand.typ.length&&!FIXTYP)){var t=el('button','textknopf',T.zuruecksetzen);t.type='button';t.addEventListener('click',reset);box.appendChild(t);}
+    /* 1.3.6 (N18-01, N18-03): Im Zwischenstand eines langen Drucks bleiben alle Knöpfe an ihrem Platz: vorhandene werden
+       nachgeführt, weggefallene unsichtbar und ohne Wirkung, neue hinten angehängt. Sonst immer vollständiger Neuaufbau. */
+    var box=document.getElementById('bfAktiv');
+    var a=aktiveListe().filter(function(e){return !e.typ;}),n=a.length;   /* Typ steht schon in der Typzeile */
+    var mitReset=n>1||(n&&zustand.typ.length&&!FIXTYP);
+    var setze=function(b,e){b.firstChild.textContent=e.t+' ×';b.setAttribute('aria-label',(e.g?e.g+': ':'')+e.t+T.entfernen);b._weg=e.weg;
+      b.style.visibility='';b.removeAttribute('aria-hidden');b.removeAttribute('tabindex');};
+    var knopf=function(e){var b=chip(e.t+' ×',null,false,function(){if(b._weg){b._weg();}});b.removeAttribute('aria-pressed');b.setAttribute('data-ak',e.key);setze(b,e);return b;};
+    var resetKnopf=function(){var t=el('button','textknopf',T.zuruecksetzen);t.type='button';t.setAttribute('data-ak','reset');t.addEventListener('click',function(){if(t.style.visibility!=='hidden'){reset();}});return t;};
+    if(gedrueckt(box)){
+      var da={},soll={};[].forEach.call(box.children,function(c){da[c.getAttribute('data-ak')]=c;});
+      halteBreite(document.getElementById('bfAnzahl'));Object.keys(da).forEach(function(k){halteBreite(da[k]);});   /* 1.3.7 (N19-01); 1.3.8 (N20-04): Zähler davor mit */
+      a.forEach(function(e){soll[e.key]=1;if(da[e.key]){setze(da[e.key],e);}else{box.appendChild(knopf(e));}});
+      Object.keys(da).forEach(function(k){var c=da[k];
+        if(k==='reset'){c.style.visibility=mitReset?'':'hidden';return;}
+        if(!soll[k]){c._weg=null;c.style.visibility='hidden';c.setAttribute('aria-hidden','true');c.setAttribute('tabindex','-1');}});
+      if(mitReset&&!da.reset){box.appendChild(resetKnopf());}
+    }else{
+      box.innerHTML='';
+      a.forEach(function(e){box.appendChild(knopf(e));});
+      if(mitReset){box.appendChild(resetKnopf());}
+    }
     document.getElementById('bfFilterZahl').textContent=n?String(n):'';
   }
+
+
 
   /* Sortierung */
   var zufall={};karten.forEach(function(k,i){zufall[i]=Math.random();k._i=i;});
@@ -821,11 +1370,13 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
     alle.forEach(function(k){k.hidden=true;});
     treffer.forEach(function(k,i){k.hidden=i>=sichtbar;});
     var hin=document.getElementById('bfAehnlich');
-    if(stufeJetzt>0){var al=aktiveListe(),b=al.map(function(e){return e.t;}).join(' · '),ohne=al.filter(function(e){return e.st&&e.st<=stufeJetzt;}).map(function(e){return e.t;}).join(' · ');hin.innerHTML='';
+    var hinHalten=gedrueckt(hin)||gedrueckt(lkopf);   /* 1.3.5 (T1-01): gedrückter Knopf der Hilfe bleibt bis zum Loslassen; 1.4.2 (N24-15): ebenso während eines Drucks im Listenkopf (kein Höhenwechsel darüber) */
+    if(hinHalten){}
+    else if(stufeJetzt>0){var al=aktiveListe(),b=al.map(function(e){return e.t;}).join(' · '),ohne=al.filter(function(e){return e.st&&e.st<=stufeJetzt;}).map(function(e){return e.t;}).join(' · ');hin.innerHTML='';
       hin.appendChild(el('b',null,b?T.keine(b):T.keineKurz));if(ohne){hin.appendChild(el('p',null,T.ohne(ohne)));}hin.hidden=false;}
     else{hin.hidden=true;}
     /* Nichts gefunden, obwohl es Instrumente gibt: Grund ist eine harte Bedingung (sofort verfügbar, Ausrichtung) */
-    if(!treffer.length&&alle.length){var hart=[];
+    if(!hinHalten&&!treffer.length&&alle.length){var hart=[];
       if(zustand.verf){hart.push({t:T.verfChip,weg:function(){zustand.verf=false;neu();}});}
       var hx=FF.filter(function(x){return x.k==='hand';})[0];
       zustand.f.hand.concat(zustand.fremd.hand).forEach(function(w){hart.push({t:lbl(hx,w),weg:function(){zustand.f.hand=[];zustand.fremd.hand=[];neu();}});});
@@ -854,7 +1405,7 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
   var lkopf=document.getElementById('bfLKopf');   /* 1.3.1: Spaltenköpfe der Messwert-Liste sortieren; zweiter Klick dreht die Richtung */
   /* 1.3.2 (N14-04): Spalten ohne Wert in der aktuellen Auswahl ausblenden; Kopf und Zeilen bekommen dieselbe Spaltenvorlage */
   var SPB={j:54,kg:54,sb:80,hals:96,lage:84},SPA={j:['j'],kg:['kg'],sb:['sb'],hals:['h1','h12'],lage:['slt','slh']};
-  function spalten(vis){if(!lkopf){return;}var da={},aus=[],tpl='76px minmax(150px,1fr)';
+  function spalten(vis){if(!lkopf){return;}if(gedrueckt(lkopf)){return;}   /* 1.4.1 (N23-12): während eines langen Drucks im Listenkopf bleiben die Spalten stehen */var da={},aus=[],tpl='76px minmax(150px,1fr)';
     Object.keys(SPB).forEach(function(sp){if(!lkopf.querySelector('[data-sp="'+sp+'"]')){return;}
       da[sp]=vis.some(function(k){return SPA[sp].some(function(a){return parseFloat(k.getAttribute('data-'+a))>0;});});
       if(da[sp]){tpl+=' '+SPB[sp]+'px';}else{aus.push(sp);}});
@@ -960,9 +1511,11 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
 
   /* Ereignisse */
   document.getElementById('bfSort').addEventListener('change',function(){sortiere();neu();});
-  document.getElementById('bfMehrKnopf').addEventListener('click',function(){seite++;zeige();schreibeUrl();});
+  document.getElementById('bfMehrKnopf').addEventListener('click',function(){var qNeu=suchFeld.value.trim().slice(0,80);clearTimeout(suchT);suchT=null;if(qNeu!==zustand.q){setzeSuche();}   /* 1.3.7 (N19-02): laufende Sucheingabe zuerst abschließen; 1.3.8 (N20-05): Zeitgeber immer löschen */
+    if(nachDruck){nachDruck=false;neu();}if(document.getElementById('bfMehr').hidden){return;}seite++;zeige();schreibeUrl();});   /* 1.3.8 (N20-05): nie weiterblättern, wenn der Knopf inzwischen ausgeblendet ist */   /* 1.3.6 (N18-04): nur weiterblättern, wenn es weitere Treffer gibt */   /* 1.3.5 (T1-03): offene Filteränderung zuerst abschließen */
   var suchFeld=document.getElementById('bfSuche'),suchT=null;
-  function setzeSuche(){zustand.q=suchFeld.value.trim().slice(0,80);suchWorte=norm(zustand.q).split(/\s+/).filter(Boolean);neuSicher();}
+  function setzeSuche(){var q=suchFeld.value.trim().slice(0,80);if(q===zustand.q){return;}   /* 1.3.9 (N21-07): unveränderter Suchbegriff (etwa nur ein Leerzeichen) baut nichts neu */
+    zustand.q=q;suchWorte=norm(zustand.q).split(/\s+/).filter(Boolean);neuSicher();}
   suchFeld.addEventListener('input',function(){clearTimeout(suchT);suchT=setTimeout(setzeSuche,180);});
   suchFeld.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();clearTimeout(suchT);setzeSuche();}});
   root.querySelectorAll('[data-reset]').forEach(function(b){b.addEventListener('click',reset);});
@@ -1027,4 +1580,149 @@ transition:background .15s ease,color .15s ease,border-color .15s ease}
   window.bfBestand={adresse:adresse,zustand:zustand,stufe:function(){return stufeJetzt;}};
 })();</script>
 </div>
+</main><!-- BIGFOOT · CODE-BLOCK FOOTER · v15 (06.12.2026, Entwurf: Eine bleibt.) · Avada Layout Section „NEU – Footer“ -->
+<style>
+#bf-fuss{
+  --f-grund:#1F1813; --f-text:#EEEAE3; --f-text-2:#A8A096; --f-linie:rgba(238,234,227,.12); --f-messing:#C2A06A;
+  background:var(--f-grund); color:var(--f-text);
+  font-family:"Bigfoot Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  border-top:1px solid var(--f-linie);
+}
+#bf-fuss *,#bf-fuss *::before,#bf-fuss *::after{box-sizing:border-box}
+#bf-fuss a{color:inherit;text-decoration:none}
+#bf-fuss a:hover{color:#FFFFFF}
+#bf-fuss a:focus-visible,#bf-fuss button:focus-visible{outline:2px solid var(--f-messing);outline-offset:3px;border-radius:6px}
+#bf-fuss .f-innen{max-width:1320px;margin:0 auto;padding:0 28px}
+
+#bf-fuss .f-logozeile{display:inline-block;padding-top:72px;line-height:0}
+#bf-fuss .f-logo-gross{display:block;width:280px;height:auto;overflow:visible}
+
+/* Spalten */
+#bf-fuss .f-spalten{display:grid;grid-template-columns:1.3fr 4fr;gap:36px;padding:52px 0 56px;margin-top:44px;border-top:1px solid var(--f-linie)}
+#bf-fuss .f-linkgruppen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+#bf-fuss .f-linkgruppen a{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+#bf-fuss h2{margin:0 0 16px;font-size:15px;font-weight:600;color:var(--f-messing);letter-spacing:0}
+#bf-fuss ul{list-style:none;margin:0;padding:0}
+#bf-fuss li{margin:0 0 10px}
+#bf-fuss .f-spalten a,#bf-fuss address{font-size:15.5px;line-height:1.5;color:var(--f-text)}
+#bf-fuss address{font-style:normal}
+#bf-fuss .f-zeiten{margin:14px 0 0;font-size:14.5px;line-height:1.6;color:var(--f-text-2)}
+#bf-fuss .f-zeiten strong{color:var(--f-text);font-weight:500}
+#bf-fuss .f-kontakt{margin-top:14px;display:grid;gap:4px}
+#bf-fuss .f-zeiten{max-width:300px}
+#bf-fuss .f-spalten .f-pill{display:inline-flex;align-items:center;height:40px;margin-top:22px;padding:0 18px;border-radius:999px;background:var(--f-text);color:var(--f-grund);font-size:14px;font-weight:600}
+#bf-fuss .f-spalten .f-pill:hover{background:#FFFFFF;color:var(--f-grund)}
+
+/* Schlussleiste */
+#bf-fuss .f-schluss{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:26px 0 34px;border-top:1px solid var(--f-linie);font-size:14.5px;color:var(--f-text-2)}
+#bf-fuss .f-recht{display:flex;flex-wrap:wrap;gap:8px 24px;margin-left:auto}
+#bf-fuss .f-recht a,#bf-fuss .f-cookie{color:var(--f-text);font:inherit;background:none;border:0;padding:0;cursor:pointer}
+#bf-fuss .f-recht a:hover,#bf-fuss .f-cookie:hover{color:var(--f-text)}
+
+@media (max-width:1000px){
+    #bf-fuss .f-logozeile{padding-top:52px}
+  #bf-fuss .f-spalten{margin-top:36px}
+  #bf-fuss .f-logo-gross{width:220px}
+  #bf-fuss .f-spalten{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+  #bf-fuss .f-linkgruppen{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
+}
+@media (max-width:640px){
+  #bf-fuss .f-innen{padding:0 20px}
+  #bf-fuss .f-spalten{grid-template-columns:1fr;gap:40px;padding:44px 0}
+  #bf-fuss .f-linkgruppen{gap:32px 20px}
+  #bf-fuss .f-recht{margin-left:0;width:100%}
+}
+@media (max-width:359px){
+  #bf-fuss .f-linkgruppen{grid-template-columns:1fr}
+}
+</style>
+
+<footer id="bf-fuss" lang="de">
+  <div class="f-innen">
+    <a class="f-logozeile" href="../start/de.html" aria-label="Bigfoot Guitars – zur Startseite"><svg class="f-logo-gross" viewBox="0 -12 7524 1640" overflow="visible" role="img" aria-label="Bigfoot Guitars – Selected, Plek optimized" xmlns="http://www.w3.org/2000/svg"><g fill="#FFFFFF">
+    <g transform="translate(-97.0,810.0)">
+      <path d="M97.0 0.0H343.0C507.0 0.0 625.0 -70.0 625.0 -216.0C625.0 -316.0 564.0 -374.0 480.0 -391.0V-396.0C547.0 -418.0 585.0 -485.0 585.0 -556.0C585.0 -688.0 476.0 -737.0 326.0 -737.0H97.0ZM213.0 -429.0V-646.0H315.0C419.0 -646.0 471.0 -616.0 471.0 -540.0C471.0 -471.0 424.0 -429.0 312.0 -429.0ZM213.0 -91.0V-341.0H330.0C447.0 -341.0 511.0 -304.0 511.0 -222.0C511.0 -132.0 445.0 -91.0 330.0 -91.0Z M794.0 0.0H909.0V-551.0H794.0ZM852.0 -653.0C894.0 -653.0 923.0 -680.0 923.0 -723.0C923.0 -763.0 894.0 -791.0 852.0 -791.0C809.0 -791.0 780.0 -763.0 780.0 -723.0C780.0 -680.0 809.0 -653.0 852.0 -653.0Z M1311.0 247.0C1487.0 247.0 1598.0 161.0 1598.0 54.0C1598.0 -39.0 1530.0 -79.0 1401.0 -79.0H1299.0C1229.0 -79.0 1207.0 -101.0 1207.0 -133.0C1207.0 -160.0 1220.0 -175.0 1237.0 -190.0C1261.0 -180.0 1290.0 -174.0 1314.0 -174.0C1429.0 -174.0 1520.0 -243.0 1520.0 -364.0C1520.0 -405.0 1505.0 -441.0 1485.0 -464.0H1589.0V-551.0H1394.0C1373.0 -558.0 1345.0 -564.0 1314.0 -564.0C1200.0 -564.0 1101.0 -491.0 1101.0 -367.0C1101.0 -301.0 1136.0 -249.0 1174.0 -220.0V-216.0C1142.0 -195.0 1112.0 -158.0 1112.0 -114.0C1112.0 -70.0 1134.0 -41.0 1162.0 -22.0V-18.0C1111.0 13.0 1082.0 56.0 1082.0 102.0C1082.0 198.0 1178.0 247.0 1311.0 247.0ZM1314.0 -249.0C1257.0 -249.0 1210.0 -293.0 1210.0 -367.0C1210.0 -441.0 1256.0 -483.0 1314.0 -483.0C1372.0 -483.0 1418.0 -440.0 1418.0 -367.0C1418.0 -293.0 1371.0 -249.0 1314.0 -249.0ZM1327.0 171.0C1236.0 171.0 1181.0 138.0 1181.0 85.0C1181.0 57.0 1194.0 29.0 1227.0 5.0C1250.0 11.0 1275.0 13.0 1301.0 13.0H1384.0C1450.0 13.0 1486.0 27.0 1486.0 73.0C1486.0 124.0 1423.0 171.0 1327.0 171.0Z M1684.0 -458.0H1759.0V0.0H1874.0V-458.0H1985.0V-551.0H1874.0V-620.0C1874.0 -686.0 1898.0 -718.0 1947.0 -718.0C1966.0 -718.0 1988.0 -714.0 2007.0 -705.0L2030.0 -792.0C2005.0 -802.0 1971.0 -810.0 1933.0 -810.0C1811.0 -810.0 1759.0 -732.0 1759.0 -619.0V-550.0L1684.0 -544.0Z M2347.0 14.0C2483.0 14.0 2605.0 -92.0 2605.0 -275.0C2605.0 -458.0 2483.0 -564.0 2347.0 -564.0C2210.0 -564.0 2087.0 -458.0 2087.0 -275.0C2087.0 -92.0 2210.0 14.0 2347.0 14.0ZM2347.0 -82.0C2260.0 -82.0 2206.0 -158.0 2206.0 -275.0C2206.0 -391.0 2260.0 -469.0 2347.0 -469.0C2433.0 -469.0 2487.0 -391.0 2487.0 -275.0C2487.0 -158.0 2433.0 -82.0 2347.0 -82.0Z M3002.0 14.0C3138.0 14.0 3260.0 -92.0 3260.0 -275.0C3260.0 -458.0 3138.0 -564.0 3002.0 -564.0C2865.0 -564.0 2742.0 -458.0 2742.0 -275.0C2742.0 -92.0 2865.0 14.0 3002.0 14.0ZM3002.0 -82.0C2915.0 -82.0 2861.0 -158.0 2861.0 -275.0C2861.0 -391.0 2915.0 -469.0 3002.0 -469.0C3088.0 -469.0 3142.0 -391.0 3142.0 -275.0C3142.0 -158.0 3088.0 -82.0 3002.0 -82.0Z M3621.0 14.0C3661.0 14.0 3699.0 3.0 3729.0 -7.0L3708.0 -92.0C3692.0 -86.0 3668.0 -79.0 3650.0 -79.0C3592.0 -79.0 3569.0 -113.0 3569.0 -179.0V-458.0H3712.0V-551.0H3569.0V-703.0H3473.0L3460.0 -551.0L3374.0 -544.0V-458.0H3454.0V-180.0C3454.0 -64.0 3498.0 14.0 3621.0 14.0Z"/>
+      <rect x="3955.0" y="-810.0" width="26" height="1057.0"/>
+      <path d="M4567.0 13.0C4664.0 13.0 4740.0 -21.0 4786.0 -69.0V-363.0H4559.0V-312.0H4728.0V-93.0C4695.0 -60.0 4635.0 -41.0 4573.0 -41.0C4409.0 -41.0 4313.0 -168.0 4313.0 -366.0C4313.0 -564.0 4415.0 -688.0 4577.0 -688.0C4655.0 -688.0 4706.0 -655.0 4743.0 -615.0L4777.0 -654.0C4738.0 -696.0 4675.0 -742.0 4576.0 -742.0C4384.0 -742.0 4251.0 -598.0 4251.0 -365.0C4251.0 -133.0 4380.0 13.0 4567.0 13.0Z M5157.0 13.0C5231.0 13.0 5286.0 -28.0 5338.0 -88.0H5340.0L5345.0 0.0H5395.0V-534.0H5336.0V-143.0C5276.0 -71.0 5231.0 -39.0 5170.0 -39.0C5088.0 -39.0 5054.0 -90.0 5054.0 -200.0V-534.0H4995.0V-193.0C4995.0 -55.0 5047.0 13.0 5157.0 13.0Z M5633.0 0.0H5691.0V-534.0H5633.0ZM5663.0 -658.0C5689.0 -658.0 5709.0 -676.0 5709.0 -707.0C5709.0 -735.0 5689.0 -754.0 5663.0 -754.0C5636.0 -754.0 5617.0 -735.0 5617.0 -707.0C5617.0 -676.0 5636.0 -658.0 5663.0 -658.0Z M6080.0 13.0C6104.0 13.0 6138.0 4.0 6169.0 -7.0L6155.0 -53.0C6137.0 -44.0 6110.0 -37.0 6090.0 -37.0C6019.0 -37.0 6001.0 -80.0 6001.0 -147.0V-484.0H6154.0V-534.0H6001.0V-687.0H5952.0L5945.0 -534.0L5861.0 -528.0V-484.0H5943.0V-151.0C5943.0 -53.0 5975.0 13.0 6080.0 13.0Z M6440.0 13.0C6509.0 13.0 6572.0 -24.0 6625.0 -68.0H6629.0L6635.0 0.0H6683.0V-338.0C6683.0 -456.0 6638.0 -547.0 6510.0 -547.0C6424.0 -547.0 6350.0 -505.0 6310.0 -478.0L6335.0 -435.0C6373.0 -462.0 6433.0 -496.0 6503.0 -496.0C6604.0 -496.0 6626.0 -414.0 6624.0 -335.0C6390.0 -309.0 6285.0 -252.0 6285.0 -135.0C6285.0 -35.0 6354.0 13.0 6440.0 13.0ZM6452.0 -37.0C6392.0 -37.0 6343.0 -64.0 6343.0 -138.0C6343.0 -219.0 6414.0 -269.0 6624.0 -292.0V-119.0C6562.0 -65.0 6511.0 -37.0 6452.0 -37.0Z M6909.0 0.0H6967.0V-358.0C7007.0 -457.0 7063.0 -493.0 7110.0 -493.0C7131.0 -493.0 7142.0 -490.0 7159.0 -484.0L7171.0 -536.0C7154.0 -544.0 7138.0 -547.0 7117.0 -547.0C7055.0 -547.0 7003.0 -501.0 6966.0 -435.0H6964.0L6957.0 -534.0H6909.0Z M7439.0 13.0C7557.0 13.0 7621.0 -57.0 7621.0 -139.0C7621.0 -242.0 7532.0 -271.0 7450.0 -302.0C7388.0 -325.0 7330.0 -348.0 7330.0 -406.0C7330.0 -454.0 7367.0 -498.0 7446.0 -498.0C7498.0 -498.0 7536.0 -477.0 7572.0 -450.0L7602.0 -490.0C7563.0 -523.0 7506.0 -547.0 7447.0 -547.0C7334.0 -547.0 7272.0 -481.0 7272.0 -403.0C7272.0 -311.0 7357.0 -279.0 7435.0 -250.0C7496.0 -228.0 7564.0 -199.0 7564.0 -136.0C7564.0 -81.0 7523.0 -36.0 7441.0 -36.0C7369.0 -36.0 7320.0 -64.0 7275.0 -102.0L7243.0 -60.0C7292.0 -20.0 7361.0 13.0 7439.0 13.0Z"/>
+    </g>
+    <g transform="translate(0,1280.0) scale(0.40000)">
+      <path d="M304.0 13.0C457.0 13.0 553.0 -79.0 553.0 -195.0C553.0 -304.0 487.0 -354.0 402.0 -391.0L298.0 -436.0C241.0 -460.0 176.0 -487.0 176.0 -559.0C176.0 -624.0 230.0 -665.0 313.0 -665.0C381.0 -665.0 435.0 -639.0 480.0 -597.0L528.0 -656.0C477.0 -709.0 400.0 -746.0 313.0 -746.0C180.0 -746.0 82.0 -665.0 82.0 -552.0C82.0 -445.0 163.0 -393.0 231.0 -364.0L336.0 -318.0C406.0 -287.0 459.0 -263.0 459.0 -187.0C459.0 -116.0 402.0 -68.0 305.0 -68.0C229.0 -68.0 155.0 -104.0 103.0 -159.0L48.0 -95.0C111.0 -29.0 200.0 13.0 304.0 13.0Z M913.2 0.0H1346.2V-79.0H1005.2V-346.0H1283.2V-425.0H1005.2V-655.0H1335.2V-733.0H913.2Z M1718.5 0.0H2131.5V-79.0H1810.5V-733.0H1718.5Z M2477.8 0.0H2910.8V-79.0H2569.8V-346.0H2847.8V-425.0H2569.8V-655.0H2899.8V-733.0H2477.8Z M3559.0 13.0C3654.0 13.0 3726.0 -25.0 3784.0 -92.0L3733.0 -151.0C3686.0 -99.0 3633.0 -68.0 3563.0 -68.0C3423.0 -68.0 3335.0 -184.0 3335.0 -369.0C3335.0 -552.0 3428.0 -665.0 3566.0 -665.0C3629.0 -665.0 3677.0 -637.0 3716.0 -596.0L3766.0 -656.0C3724.0 -703.0 3654.0 -746.0 3565.0 -746.0C3379.0 -746.0 3240.0 -603.0 3240.0 -366.0C3240.0 -128.0 3376.0 13.0 3559.0 13.0Z M4289.2 0.0H4382.2V-655.0H4604.2V-733.0H4067.2V-655.0H4289.2Z M4952.5 0.0H5385.5V-79.0H5044.5V-346.0H5322.5V-425.0H5044.5V-655.0H5374.5V-733.0H4952.5Z M5757.8 0.0H5944.8C6165.8 0.0 6285.8 -137.0 6285.8 -369.0C6285.8 -603.0 6165.8 -733.0 5940.8 -733.0H5757.8ZM5849.8 -76.0V-658.0H5932.8C6105.8 -658.0 6190.8 -555.0 6190.8 -369.0C6190.8 -184.0 6105.8 -76.0 5932.8 -76.0Z M7277.2 -293.0C7313.2 -293.0 7344.2 -323.0 7344.2 -363.0C7344.2 -405.0 7313.2 -434.0 7277.2 -434.0C7241.2 -434.0 7212.2 -405.0 7212.2 -363.0C7212.2 -323.0 7241.2 -293.0 7277.2 -293.0Z M8319.8 0.0H8411.8V-292.0H8532.8C8693.8 -292.0 8802.8 -363.0 8802.8 -518.0C8802.8 -678.0 8692.8 -733.0 8528.8 -733.0H8319.8ZM8411.8 -367.0V-658.0H8516.8C8645.8 -658.0 8710.8 -625.0 8710.8 -518.0C8710.8 -413.0 8649.8 -367.0 8520.8 -367.0Z M9169.0 0.0H9582.0V-79.0H9261.0V-733.0H9169.0Z M9928.2 0.0H10361.2V-79.0H10020.2V-346.0H10298.2V-425.0H10020.2V-655.0H10350.2V-733.0H9928.2Z M10733.5 0.0H10825.5V-232.0L10951.5 -382.0L11171.5 0.0H11274.5L11009.5 -455.0L11239.5 -733.0H11134.5L10827.5 -365.0H10825.5V-733.0H10733.5Z M12306.0 13.0C12490.0 13.0 12619.0 -134.0 12619.0 -369.0C12619.0 -604.0 12490.0 -746.0 12306.0 -746.0C12122.0 -746.0 11993.0 -604.0 11993.0 -369.0C11993.0 -134.0 12122.0 13.0 12306.0 13.0ZM12306.0 -68.0C12174.0 -68.0 12088.0 -186.0 12088.0 -369.0C12088.0 -552.0 12174.0 -665.0 12306.0 -665.0C12438.0 -665.0 12524.0 -552.0 12524.0 -369.0C12524.0 -186.0 12438.0 -68.0 12306.0 -68.0Z M12994.2 0.0H13086.2V-292.0H13207.2C13368.2 -292.0 13477.2 -363.0 13477.2 -518.0C13477.2 -678.0 13367.2 -733.0 13203.2 -733.0H12994.2ZM13086.2 -367.0V-658.0H13191.2C13320.2 -658.0 13385.2 -625.0 13385.2 -518.0C13385.2 -413.0 13324.2 -367.0 13195.2 -367.0Z M13995.5 0.0H14088.5V-655.0H14310.5V-733.0H13773.5V-655.0H13995.5Z M14658.8 0.0H14750.8V-733.0H14658.8Z M15168.0 0.0H15251.0V-406.0C15251.0 -469.0 15245.0 -558.0 15239.0 -622.0H15243.0L15302.0 -455.0L15441.0 -74.0H15503.0L15641.0 -455.0L15700.0 -622.0H15704.0C15699.0 -558.0 15692.0 -469.0 15692.0 -406.0V0.0H15778.0V-733.0H15667.0L15527.0 -341.0C15510.0 -291.0 15495.0 -239.0 15476.0 -188.0H15472.0C15454.0 -239.0 15438.0 -291.0 15419.0 -341.0L15279.0 -733.0H15168.0Z M16196.2 0.0H16288.2V-733.0H16196.2Z M16654.5 0.0H17160.5V-79.0H16768.5L17155.5 -678.0V-733.0H16689.5V-655.0H17041.5L16654.5 -56.0Z M17524.8 0.0H17957.8V-79.0H17616.8V-346.0H17894.8V-425.0H17616.8V-655.0H17946.8V-733.0H17524.8Z M18330.0 0.0H18517.0C18738.0 0.0 18858.0 -137.0 18858.0 -369.0C18858.0 -603.0 18738.0 -733.0 18513.0 -733.0H18330.0ZM18422.0 -76.0V-658.0H18505.0C18678.0 -658.0 18763.0 -555.0 18763.0 -369.0C18763.0 -184.0 18678.0 -76.0 18505.0 -76.0Z" transform="translate(-48.0,746.0)"/>
+    </g>
+  </g></svg></a>
+    <div class="f-spalten">
+      <div class="f-besuch">
+        <h2>Besuch</h2>
+        <address>Bigfoot Guitars<br>Residenzstraße 3<br>33104 Paderborn-Schloß Neuhaus</address>
+        <p class="f-zeiten"><strong>Kein Laden. Ein Termin.</strong><br>Meist sind wir Mo–Fr 10–18 und Sa 10–16 Uhr da. Verbindlich ist immer der vereinbarte Termin.</p>
+        <div class="f-kontakt">
+          <a href="tel:+4952549273057">05254 9273057</a>
+          <a href="mailto:info@bigfoot-guitars.de">info@bigfoot-guitars.de</a>
+        </div>
+        <a class="f-pill" href="../kontakt/de.html?anlass=termin">Termin vereinbaren</a>
+      </div>
+      <div class="f-linkgruppen">
+        <div>
+          <h2>Instrumente</h2>
+          <ul>
+            <li><a href="../instrumente/de.html">Alle Instrumente</a></li>
+            <li><a href="../duell/de.html">Eine bleibt.</a></li>
+            <li><a href="../instrumente/de.html">Sammlungen</a></li>
+            <li><a href="../sold/de.html">Sold Gallery</a></li>
+            <li><a href="../verkaufen/de.html">Instrument verkaufen</a></li>
+            <li><a href="../seriennummern/de.html">Seriennummern-Decoder</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Werkstatt</h2>
+          <ul>
+            <li><a href="../werkstatt/de.html">Werkstattleistungen</a></li>
+            <li><a href="../plek/de.html">PLEK</a></li>
+            <li><a href="../plek-kann/de.html">Was die PLEK kann</a></li>
+            <li><a href="../plek-scan/de.html">PLEK-Scan lesen</a></li>
+            <li><a href="../gauge/de.html">Neck Relief Tool</a></li>
+            <li><a href="../schwarz/de.html">Schwarz Guitarparts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Prüfen &amp; Bewerten</h2>
+          <ul>
+            <li><a href="../verified/de.html">Bigfoot Verified</a></li>
+            <li><a href="../expertise/de.html">Expertise</a></li>
+            <li><a href="../rosewood/de.html">Brazilian Rosewood</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Bigfoot</h2>
+          <ul>
+            <li><a href="../ueber-uns/de.html">Über uns</a></li>
+            <li><a href="../ueber-uns/de.html#jobs">Jobs</a></li>
+            <li><a href="../kontakt/de.html">Kontakt</a></li>
+            <li><a href="../bildlizenzen/de.html">Bildlizenzen</a></li>
+            <li><a href="https://reverb.com/de/shop/bigfoot-guitars" target="_blank" rel="noopener">Reverb</a></li>
+            <li><a href="https://www.instagram.com/bigfootguitars" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/Bigfoot-Guitars" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-schluss">
+      <span>© <span class="f-jahr">2026</span> Bigfoot Guitars</span>
+      <nav class="f-recht" aria-label="Rechtliches">
+        <a href="../impressum/de.html">Impressum</a>
+        <a href="../datenschutz/de.html">Datenschutz</a>
+        <a href="../agb/de.html">AGB</a>
+        <a href="../widerruf/de.html">Widerruf</a>
+        <!-- Borlabs Cookie 3: die Klasse borlabs-cookie-open-dialog-preferences öffnet den Einstellungsdialog -->
+        <button class="f-cookie borlabs-cookie-open-dialog-preferences" type="button">Cookie-Einstellungen</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var j = document.querySelector('#bf-fuss .f-jahr');
+  if (j) { j.textContent = String(new Date().getFullYear()); }
+})();
+</script>
 </body></html>

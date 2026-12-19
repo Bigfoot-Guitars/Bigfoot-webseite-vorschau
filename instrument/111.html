@@ -1,0 +1,1040 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2016 Gibson ES-330 VOS Sunburst · Bigfoot Guitars</title><style>html,body{margin:0;background:#141110}body>#bf-kopf{position:sticky!important;top:0!important;z-index:100}</style></head><body><script>window.BF_SPRACHE={"aktuell": "de", "de": "../instrument/111.html"};</script><!-- BIGFOOT · CODE-BLOCK HEADER · v15 (06.12.2026, Entwurf: Eine bleibt. im Menü) · Avada Layout Section „NEU – Header“ · Headerhöhe 77 px Desktop / 73 px mobil (= --kopfhoehe), Mobilmenü bis 1260 px -->
+<style>
+/* Bigfoot Sans – selbst gehostet (Dateien per WP-Dateimanager nach /wp-content/uploads/fonts/bigfoot-sans/).
+   Steht im Header-Block, weil der Header auf jeder Seite lädt. Relative Pfade, keine Domain. */
+@font-face{font-family:"Bigfoot Sans";src:url("/wp-content/uploads/fonts/bigfoot-sans/BigfootSans-Variable.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Bigfoot Sans";src:url("/wp-content/uploads/fonts/bigfoot-sans/BigfootSans-Italic-Variable.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+
+#bf-kopf{
+  --k-grund:#1F1813; --k-flaeche:#271E17; --k-text:#EEEAE3; --k-text-2:#A8A096;
+  --k-linie:rgba(238,234,227,.12); --k-messing:#C2A06A; --k-hoehe:76px;
+  position:relative; z-index:50; background:var(--k-grund); color:var(--k-text);
+  font-family:"Bigfoot Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  border-bottom:1px solid var(--k-linie);
+}
+#bf-kopf *,#bf-kopf *::before,#bf-kopf *::after{box-sizing:border-box}
+#bf-kopf a{color:inherit;text-decoration:none}
+#bf-kopf [hidden]{display:none!important}
+#bf-kopf .k-innen{max-width:1320px;margin:0 auto;height:var(--k-hoehe);padding:0 28px;display:flex;align-items:center;gap:28px}
+
+/* Wortmarke: Original-SVG inline (weiße Fassung) */
+#bf-kopf .k-marke{display:flex;align-items:center;flex-shrink:0;line-height:0}
+#bf-kopf .k-logo{display:block;width:212px;height:auto;overflow:visible}
+@media (max-width:1260px){#bf-kopf .k-logo{width:204px}}
+@media (max-width:359px){#bf-kopf .k-logo{width:172px}#bf-kopf .k-innen{gap:8px}}
+#bf-kopf .k-wort{display:flex;align-items:center;font-size:23px;letter-spacing:-.03em}
+#bf-kopf .k-wort b{font-weight:650}
+#bf-kopf .k-wort i{font-style:normal;font-weight:400}
+#bf-kopf .k-strich{display:inline-block;width:1px;height:.95em;background:currentColor;margin:0 .32em;opacity:.7}
+#bf-kopf .k-claim{font-size:10.5px;color:var(--k-text-2);margin-top:6px;letter-spacing:.01em}
+
+/* Hauptmenü */
+#bf-kopf .k-nav{margin-left:auto;height:100%}
+#bf-kopf .k-liste{display:flex;align-items:stretch;height:100%;margin:0;padding:0;list-style:none;gap:2px}
+#bf-kopf .k-punkt{position:relative;display:flex;align-items:center}
+#bf-kopf .k-link{display:flex;align-items:center;gap:6px;height:100%;padding:0 11px;white-space:nowrap;font:inherit;font-size:15px;font-weight:500;color:var(--k-text);background:none;border:0;cursor:pointer;position:relative}
+#bf-kopf .k-link::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--k-messing);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+#bf-kopf:not(.tafel-offen) .k-link:hover::after,#bf-kopf .k-link[aria-current="page"]::after,#bf-kopf .k-punkt.ist-aktiv>.k-link::after,#bf-kopf .k-punkt.offen>.k-link::after{transform:scaleX(1)}
+#bf-kopf .k-pfeil{width:9px;height:9px;opacity:.6;transition:transform .2s}
+#bf-kopf .k-punkt.offen .k-pfeil{transform:rotate(180deg)}
+
+/* Aufklapp-Tafel */
+#bf-kopf .k-tafel{position:absolute;top:100%;left:0;min-width:320px;padding:12px;margin:0;list-style:none;background:var(--k-flaeche);border:1px solid var(--k-linie);border-top:0;border-radius:0 0 14px 14px;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s,transform .16s,visibility .16s}
+#bf-kopf .k-punkt.offen .k-tafel{opacity:1;visibility:visible;transform:none;transition:opacity .16s,transform .16s,visibility 0s}
+/* Ohne JavaScript: Tafeln per Maus und Tastatur (Fallback). Mit JavaScript steuert ausschließlich das Script. */
+#bf-kopf:not(.js) .k-punkt:hover .k-tafel,#bf-kopf:not(.js) .k-punkt:focus-within .k-tafel{opacity:1;visibility:visible;transform:none}
+#bf-kopf:not(.js) .k-suche{display:none}
+#bf-kopf .k-tafel a{display:block;padding:10px 12px;border-radius:10px}
+#bf-kopf .k-tafel a:hover{background:rgba(238,234,227,.06)}
+#bf-kopf .k-tafel strong{display:block;font-size:15px;font-weight:600}
+#bf-kopf .k-tafel span{display:block;font-size:13px;color:var(--k-text-2);margin-top:2px;line-height:1.35}
+
+/* Aktionen rechts */
+#bf-kopf .k-aktionen{display:flex;align-items:center;gap:10px;flex-shrink:0}
+#bf-kopf .k-rund{width:42px;height:42px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:none;border:1px solid var(--k-linie);color:var(--k-text);cursor:pointer}
+#bf-kopf .k-rund:hover{border-color:var(--k-text-2)}
+#bf-kopf .k-rund svg{width:18px;height:18px}
+#bf-kopf .k-pill{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;background:var(--k-text);color:var(--k-grund);font-size:14.5px;font-weight:600;white-space:nowrap}
+#bf-kopf .k-pill:hover{background:#FFFFFF}
+#bf-kopf .k-burger{display:none}
+#bf-kopf .k-nojs{display:none;align-items:center;height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--k-linie);font-size:15px;font-weight:600;color:var(--k-text)}
+
+/* Suchfeld */
+#bf-kopf .k-suchfeld{display:none;position:absolute;left:0;right:0;top:100%;background:var(--k-flaeche);border-bottom:1px solid var(--k-linie);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#bf-kopf.such-offen .k-suchfeld{display:block}
+#bf-kopf .k-suchform{max-width:1320px;margin:0 auto;padding:22px 28px;display:flex;align-items:center;gap:16px}
+#bf-kopf .k-suchlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#bf-kopf .k-suchinput{flex:1;min-width:0;font:inherit;font-size:22px;letter-spacing:-.02em;color:var(--k-text);background:transparent;border:0;border-bottom:1px solid var(--k-linie);padding:10px 2px;border-radius:0;-webkit-appearance:none;appearance:none}
+#bf-kopf .k-suchinput::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+#bf-kopf .k-suchinput::placeholder{color:var(--k-text-2)}
+#bf-kopf .k-suchinput:focus{outline:none;border-bottom-color:var(--k-messing)}
+#bf-kopf .k-suchknopf{border:0;cursor:pointer;font-family:inherit}
+#bf-kopf.such-offen .k-suche{border-color:var(--k-text-2)}
+@media (max-width:1260px){#bf-kopf .k-suchform{padding:16px 18px;gap:10px}#bf-kopf .k-suchinput{font-size:18px}#bf-kopf .k-suchfeld .k-pill{display:inline-flex}}
+#bf-kopf a:focus-visible,#bf-kopf button:focus-visible{outline:2px solid var(--k-messing);outline-offset:3px;border-radius:8px}
+
+/* Mobil-Tafel */
+#bf-kopf .k-mobil{display:none}
+@media (max-width:1260px){
+  #bf-kopf{--k-hoehe:72px}
+  #bf-kopf .k-innen{padding:0 18px;gap:12px}
+  #bf-kopf .k-nav,#bf-kopf .k-pill{display:none}
+  #bf-kopf .k-aktionen{margin-left:auto}
+  #bf-kopf .k-burger{display:inline-flex}
+  #bf-kopf .k-burger .k-auf,#bf-kopf.menue-offen .k-burger .k-zu{display:none}
+  #bf-kopf.menue-offen .k-burger .k-auf{display:inline}
+  #bf-kopf .k-wort{font-size:20px}
+  #bf-kopf .k-claim{font-size:9.5px;margin-top:5px}
+  #bf-kopf .k-mobil{position:fixed;left:0;right:0;top:var(--k-hoehe);bottom:0;background:var(--k-grund);overflow-y:auto;padding:8px 18px 32px;border-top:1px solid var(--k-linie)}
+  #bf-kopf.menue-offen .k-mobil{display:block}
+  /* Ohne JavaScript: Burger aus, stattdessen ein Link zur Navigation im Footer */
+  #bf-kopf:not(.js) .k-burger{display:none}
+  #bf-kopf:not(.js) .k-nojs{display:inline-flex}
+  #bf-kopf .k-mobil details{border-bottom:1px solid var(--k-linie)}
+  #bf-kopf .k-mobil summary,#bf-kopf .k-mobil>a{display:flex;justify-content:space-between;align-items:center;padding:18px 2px;font-size:20px;font-weight:600;letter-spacing:-.02em;list-style:none;cursor:pointer}
+  #bf-kopf .k-mobil>a{border-bottom:1px solid var(--k-linie)}
+  #bf-kopf .k-mobil summary::-webkit-details-marker{display:none}
+  #bf-kopf .k-mobil summary .k-pfeil{width:12px;height:12px}
+  #bf-kopf .k-mobil details[open] summary .k-pfeil{transform:rotate(180deg)}
+  #bf-kopf .k-mobil details a{display:block;padding:10px 2px 10px 14px;font-size:16px;color:var(--k-text-2)}
+  #bf-kopf .k-mobil details div{padding-bottom:14px}
+  #bf-kopf .k-mobil .k-pill{display:flex;justify-content:center;margin-top:26px;height:52px;font-size:16px}
+  #bf-kopf .k-mobil .k-kontaktzeile{margin-top:18px;font-size:14px;color:var(--k-text-2);line-height:1.6;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){#bf-kopf *{transition:none!important}}
+
+/* v11–v13 · Sprachumschalter DE/EN: erscheint nur, wenn es die andere Fassung gibt (window.BF_SPRACHE aus dem Plugin „Bigfoot Seiten“) */
+#bf-kopf .k-sprache{width:42px;height:42px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--k-linie);color:var(--k-text);font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none}
+#bf-kopf .k-sprache:hover{border-color:var(--k-text-2)}
+#bf-kopf .k-sprache[hidden]{display:none}
+@media (max-width:389px){#bf-kopf .k-sprache{display:none}}
+/* v12 · Sprachknopf mit Fahne (Felix 6.12.): Fahne abgedunkelt im Kreis, Kürzel weiß darüber */
+#bf-kopf .k-sprache{position:relative;overflow:hidden;padding:0}
+#bf-kopf .k-sprache .k-fahne{position:absolute;inset:0;opacity:.55}
+#bf-kopf .k-sprache .k-fahne svg{display:block}
+#bf-kopf .k-sprache b{position:relative;color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;text-shadow:0 0 3px rgba(0,0,0,.9),0 0 1px #000}
+/* 390–429 px mit Sprachknopf: 14 + 184 Logo + 10 + 3 × 42 + 2 × 6 + 14 = 360 px (Prüfbericht 06.12., F08 nachgemessen) */
+@media (min-width:390px) and (max-width:429px){#bf-kopf .k-logo{width:184px}#bf-kopf .k-aktionen{gap:6px}#bf-kopf .k-innen{padding:0 14px;gap:10px}}
+@media (max-width:379px){#bf-kopf .k-logo{width:166px}#bf-kopf .k-innen{padding:0 12px;gap:8px}#bf-kopf .k-aktionen{gap:6px}}
+@media (max-width:330px){#bf-kopf .k-logo{width:150px}}
+@media (min-width:1261px) and (max-width:1359px){#bf-kopf .k-link{padding:0 8px}#bf-kopf .k-innen{gap:20px}}
+
+#bf-kopf .k-mobil .k-sprache-mobil{display:block;margin-top:14px;text-align:center;font-size:15px;color:var(--k-text-2)}
+#bf-kopf .k-mobil .k-sprache-mobil[hidden]{display:none}
+</style>
+
+<header id="bf-kopf">
+  <div class="k-innen">
+    <a class="k-marke" href="../start/de.html" aria-label="Bigfoot Guitars – zur Startseite">
+      <svg class="k-logo" viewBox="0 -12 7524 1640" overflow="visible" role="img" aria-label="Bigfoot Guitars – Selected, Plek optimized" xmlns="http://www.w3.org/2000/svg"><g fill="#FFFFFF">
+    <g transform="translate(-97.0,810.0)">
+      <path d="M97.0 0.0H343.0C507.0 0.0 625.0 -70.0 625.0 -216.0C625.0 -316.0 564.0 -374.0 480.0 -391.0V-396.0C547.0 -418.0 585.0 -485.0 585.0 -556.0C585.0 -688.0 476.0 -737.0 326.0 -737.0H97.0ZM213.0 -429.0V-646.0H315.0C419.0 -646.0 471.0 -616.0 471.0 -540.0C471.0 -471.0 424.0 -429.0 312.0 -429.0ZM213.0 -91.0V-341.0H330.0C447.0 -341.0 511.0 -304.0 511.0 -222.0C511.0 -132.0 445.0 -91.0 330.0 -91.0Z M794.0 0.0H909.0V-551.0H794.0ZM852.0 -653.0C894.0 -653.0 923.0 -680.0 923.0 -723.0C923.0 -763.0 894.0 -791.0 852.0 -791.0C809.0 -791.0 780.0 -763.0 780.0 -723.0C780.0 -680.0 809.0 -653.0 852.0 -653.0Z M1311.0 247.0C1487.0 247.0 1598.0 161.0 1598.0 54.0C1598.0 -39.0 1530.0 -79.0 1401.0 -79.0H1299.0C1229.0 -79.0 1207.0 -101.0 1207.0 -133.0C1207.0 -160.0 1220.0 -175.0 1237.0 -190.0C1261.0 -180.0 1290.0 -174.0 1314.0 -174.0C1429.0 -174.0 1520.0 -243.0 1520.0 -364.0C1520.0 -405.0 1505.0 -441.0 1485.0 -464.0H1589.0V-551.0H1394.0C1373.0 -558.0 1345.0 -564.0 1314.0 -564.0C1200.0 -564.0 1101.0 -491.0 1101.0 -367.0C1101.0 -301.0 1136.0 -249.0 1174.0 -220.0V-216.0C1142.0 -195.0 1112.0 -158.0 1112.0 -114.0C1112.0 -70.0 1134.0 -41.0 1162.0 -22.0V-18.0C1111.0 13.0 1082.0 56.0 1082.0 102.0C1082.0 198.0 1178.0 247.0 1311.0 247.0ZM1314.0 -249.0C1257.0 -249.0 1210.0 -293.0 1210.0 -367.0C1210.0 -441.0 1256.0 -483.0 1314.0 -483.0C1372.0 -483.0 1418.0 -440.0 1418.0 -367.0C1418.0 -293.0 1371.0 -249.0 1314.0 -249.0ZM1327.0 171.0C1236.0 171.0 1181.0 138.0 1181.0 85.0C1181.0 57.0 1194.0 29.0 1227.0 5.0C1250.0 11.0 1275.0 13.0 1301.0 13.0H1384.0C1450.0 13.0 1486.0 27.0 1486.0 73.0C1486.0 124.0 1423.0 171.0 1327.0 171.0Z M1684.0 -458.0H1759.0V0.0H1874.0V-458.0H1985.0V-551.0H1874.0V-620.0C1874.0 -686.0 1898.0 -718.0 1947.0 -718.0C1966.0 -718.0 1988.0 -714.0 2007.0 -705.0L2030.0 -792.0C2005.0 -802.0 1971.0 -810.0 1933.0 -810.0C1811.0 -810.0 1759.0 -732.0 1759.0 -619.0V-550.0L1684.0 -544.0Z M2347.0 14.0C2483.0 14.0 2605.0 -92.0 2605.0 -275.0C2605.0 -458.0 2483.0 -564.0 2347.0 -564.0C2210.0 -564.0 2087.0 -458.0 2087.0 -275.0C2087.0 -92.0 2210.0 14.0 2347.0 14.0ZM2347.0 -82.0C2260.0 -82.0 2206.0 -158.0 2206.0 -275.0C2206.0 -391.0 2260.0 -469.0 2347.0 -469.0C2433.0 -469.0 2487.0 -391.0 2487.0 -275.0C2487.0 -158.0 2433.0 -82.0 2347.0 -82.0Z M3002.0 14.0C3138.0 14.0 3260.0 -92.0 3260.0 -275.0C3260.0 -458.0 3138.0 -564.0 3002.0 -564.0C2865.0 -564.0 2742.0 -458.0 2742.0 -275.0C2742.0 -92.0 2865.0 14.0 3002.0 14.0ZM3002.0 -82.0C2915.0 -82.0 2861.0 -158.0 2861.0 -275.0C2861.0 -391.0 2915.0 -469.0 3002.0 -469.0C3088.0 -469.0 3142.0 -391.0 3142.0 -275.0C3142.0 -158.0 3088.0 -82.0 3002.0 -82.0Z M3621.0 14.0C3661.0 14.0 3699.0 3.0 3729.0 -7.0L3708.0 -92.0C3692.0 -86.0 3668.0 -79.0 3650.0 -79.0C3592.0 -79.0 3569.0 -113.0 3569.0 -179.0V-458.0H3712.0V-551.0H3569.0V-703.0H3473.0L3460.0 -551.0L3374.0 -544.0V-458.0H3454.0V-180.0C3454.0 -64.0 3498.0 14.0 3621.0 14.0Z"/>
+      <rect x="3955.0" y="-810.0" width="26" height="1057.0"/>
+      <path d="M4567.0 13.0C4664.0 13.0 4740.0 -21.0 4786.0 -69.0V-363.0H4559.0V-312.0H4728.0V-93.0C4695.0 -60.0 4635.0 -41.0 4573.0 -41.0C4409.0 -41.0 4313.0 -168.0 4313.0 -366.0C4313.0 -564.0 4415.0 -688.0 4577.0 -688.0C4655.0 -688.0 4706.0 -655.0 4743.0 -615.0L4777.0 -654.0C4738.0 -696.0 4675.0 -742.0 4576.0 -742.0C4384.0 -742.0 4251.0 -598.0 4251.0 -365.0C4251.0 -133.0 4380.0 13.0 4567.0 13.0Z M5157.0 13.0C5231.0 13.0 5286.0 -28.0 5338.0 -88.0H5340.0L5345.0 0.0H5395.0V-534.0H5336.0V-143.0C5276.0 -71.0 5231.0 -39.0 5170.0 -39.0C5088.0 -39.0 5054.0 -90.0 5054.0 -200.0V-534.0H4995.0V-193.0C4995.0 -55.0 5047.0 13.0 5157.0 13.0Z M5633.0 0.0H5691.0V-534.0H5633.0ZM5663.0 -658.0C5689.0 -658.0 5709.0 -676.0 5709.0 -707.0C5709.0 -735.0 5689.0 -754.0 5663.0 -754.0C5636.0 -754.0 5617.0 -735.0 5617.0 -707.0C5617.0 -676.0 5636.0 -658.0 5663.0 -658.0Z M6080.0 13.0C6104.0 13.0 6138.0 4.0 6169.0 -7.0L6155.0 -53.0C6137.0 -44.0 6110.0 -37.0 6090.0 -37.0C6019.0 -37.0 6001.0 -80.0 6001.0 -147.0V-484.0H6154.0V-534.0H6001.0V-687.0H5952.0L5945.0 -534.0L5861.0 -528.0V-484.0H5943.0V-151.0C5943.0 -53.0 5975.0 13.0 6080.0 13.0Z M6440.0 13.0C6509.0 13.0 6572.0 -24.0 6625.0 -68.0H6629.0L6635.0 0.0H6683.0V-338.0C6683.0 -456.0 6638.0 -547.0 6510.0 -547.0C6424.0 -547.0 6350.0 -505.0 6310.0 -478.0L6335.0 -435.0C6373.0 -462.0 6433.0 -496.0 6503.0 -496.0C6604.0 -496.0 6626.0 -414.0 6624.0 -335.0C6390.0 -309.0 6285.0 -252.0 6285.0 -135.0C6285.0 -35.0 6354.0 13.0 6440.0 13.0ZM6452.0 -37.0C6392.0 -37.0 6343.0 -64.0 6343.0 -138.0C6343.0 -219.0 6414.0 -269.0 6624.0 -292.0V-119.0C6562.0 -65.0 6511.0 -37.0 6452.0 -37.0Z M6909.0 0.0H6967.0V-358.0C7007.0 -457.0 7063.0 -493.0 7110.0 -493.0C7131.0 -493.0 7142.0 -490.0 7159.0 -484.0L7171.0 -536.0C7154.0 -544.0 7138.0 -547.0 7117.0 -547.0C7055.0 -547.0 7003.0 -501.0 6966.0 -435.0H6964.0L6957.0 -534.0H6909.0Z M7439.0 13.0C7557.0 13.0 7621.0 -57.0 7621.0 -139.0C7621.0 -242.0 7532.0 -271.0 7450.0 -302.0C7388.0 -325.0 7330.0 -348.0 7330.0 -406.0C7330.0 -454.0 7367.0 -498.0 7446.0 -498.0C7498.0 -498.0 7536.0 -477.0 7572.0 -450.0L7602.0 -490.0C7563.0 -523.0 7506.0 -547.0 7447.0 -547.0C7334.0 -547.0 7272.0 -481.0 7272.0 -403.0C7272.0 -311.0 7357.0 -279.0 7435.0 -250.0C7496.0 -228.0 7564.0 -199.0 7564.0 -136.0C7564.0 -81.0 7523.0 -36.0 7441.0 -36.0C7369.0 -36.0 7320.0 -64.0 7275.0 -102.0L7243.0 -60.0C7292.0 -20.0 7361.0 13.0 7439.0 13.0Z"/>
+    </g>
+    <g transform="translate(0,1280.0) scale(0.40000)">
+      <path d="M304.0 13.0C457.0 13.0 553.0 -79.0 553.0 -195.0C553.0 -304.0 487.0 -354.0 402.0 -391.0L298.0 -436.0C241.0 -460.0 176.0 -487.0 176.0 -559.0C176.0 -624.0 230.0 -665.0 313.0 -665.0C381.0 -665.0 435.0 -639.0 480.0 -597.0L528.0 -656.0C477.0 -709.0 400.0 -746.0 313.0 -746.0C180.0 -746.0 82.0 -665.0 82.0 -552.0C82.0 -445.0 163.0 -393.0 231.0 -364.0L336.0 -318.0C406.0 -287.0 459.0 -263.0 459.0 -187.0C459.0 -116.0 402.0 -68.0 305.0 -68.0C229.0 -68.0 155.0 -104.0 103.0 -159.0L48.0 -95.0C111.0 -29.0 200.0 13.0 304.0 13.0Z M913.2 0.0H1346.2V-79.0H1005.2V-346.0H1283.2V-425.0H1005.2V-655.0H1335.2V-733.0H913.2Z M1718.5 0.0H2131.5V-79.0H1810.5V-733.0H1718.5Z M2477.8 0.0H2910.8V-79.0H2569.8V-346.0H2847.8V-425.0H2569.8V-655.0H2899.8V-733.0H2477.8Z M3559.0 13.0C3654.0 13.0 3726.0 -25.0 3784.0 -92.0L3733.0 -151.0C3686.0 -99.0 3633.0 -68.0 3563.0 -68.0C3423.0 -68.0 3335.0 -184.0 3335.0 -369.0C3335.0 -552.0 3428.0 -665.0 3566.0 -665.0C3629.0 -665.0 3677.0 -637.0 3716.0 -596.0L3766.0 -656.0C3724.0 -703.0 3654.0 -746.0 3565.0 -746.0C3379.0 -746.0 3240.0 -603.0 3240.0 -366.0C3240.0 -128.0 3376.0 13.0 3559.0 13.0Z M4289.2 0.0H4382.2V-655.0H4604.2V-733.0H4067.2V-655.0H4289.2Z M4952.5 0.0H5385.5V-79.0H5044.5V-346.0H5322.5V-425.0H5044.5V-655.0H5374.5V-733.0H4952.5Z M5757.8 0.0H5944.8C6165.8 0.0 6285.8 -137.0 6285.8 -369.0C6285.8 -603.0 6165.8 -733.0 5940.8 -733.0H5757.8ZM5849.8 -76.0V-658.0H5932.8C6105.8 -658.0 6190.8 -555.0 6190.8 -369.0C6190.8 -184.0 6105.8 -76.0 5932.8 -76.0Z M7277.2 -293.0C7313.2 -293.0 7344.2 -323.0 7344.2 -363.0C7344.2 -405.0 7313.2 -434.0 7277.2 -434.0C7241.2 -434.0 7212.2 -405.0 7212.2 -363.0C7212.2 -323.0 7241.2 -293.0 7277.2 -293.0Z M8319.8 0.0H8411.8V-292.0H8532.8C8693.8 -292.0 8802.8 -363.0 8802.8 -518.0C8802.8 -678.0 8692.8 -733.0 8528.8 -733.0H8319.8ZM8411.8 -367.0V-658.0H8516.8C8645.8 -658.0 8710.8 -625.0 8710.8 -518.0C8710.8 -413.0 8649.8 -367.0 8520.8 -367.0Z M9169.0 0.0H9582.0V-79.0H9261.0V-733.0H9169.0Z M9928.2 0.0H10361.2V-79.0H10020.2V-346.0H10298.2V-425.0H10020.2V-655.0H10350.2V-733.0H9928.2Z M10733.5 0.0H10825.5V-232.0L10951.5 -382.0L11171.5 0.0H11274.5L11009.5 -455.0L11239.5 -733.0H11134.5L10827.5 -365.0H10825.5V-733.0H10733.5Z M12306.0 13.0C12490.0 13.0 12619.0 -134.0 12619.0 -369.0C12619.0 -604.0 12490.0 -746.0 12306.0 -746.0C12122.0 -746.0 11993.0 -604.0 11993.0 -369.0C11993.0 -134.0 12122.0 13.0 12306.0 13.0ZM12306.0 -68.0C12174.0 -68.0 12088.0 -186.0 12088.0 -369.0C12088.0 -552.0 12174.0 -665.0 12306.0 -665.0C12438.0 -665.0 12524.0 -552.0 12524.0 -369.0C12524.0 -186.0 12438.0 -68.0 12306.0 -68.0Z M12994.2 0.0H13086.2V-292.0H13207.2C13368.2 -292.0 13477.2 -363.0 13477.2 -518.0C13477.2 -678.0 13367.2 -733.0 13203.2 -733.0H12994.2ZM13086.2 -367.0V-658.0H13191.2C13320.2 -658.0 13385.2 -625.0 13385.2 -518.0C13385.2 -413.0 13324.2 -367.0 13195.2 -367.0Z M13995.5 0.0H14088.5V-655.0H14310.5V-733.0H13773.5V-655.0H13995.5Z M14658.8 0.0H14750.8V-733.0H14658.8Z M15168.0 0.0H15251.0V-406.0C15251.0 -469.0 15245.0 -558.0 15239.0 -622.0H15243.0L15302.0 -455.0L15441.0 -74.0H15503.0L15641.0 -455.0L15700.0 -622.0H15704.0C15699.0 -558.0 15692.0 -469.0 15692.0 -406.0V0.0H15778.0V-733.0H15667.0L15527.0 -341.0C15510.0 -291.0 15495.0 -239.0 15476.0 -188.0H15472.0C15454.0 -239.0 15438.0 -291.0 15419.0 -341.0L15279.0 -733.0H15168.0Z M16196.2 0.0H16288.2V-733.0H16196.2Z M16654.5 0.0H17160.5V-79.0H16768.5L17155.5 -678.0V-733.0H16689.5V-655.0H17041.5L16654.5 -56.0Z M17524.8 0.0H17957.8V-79.0H17616.8V-346.0H17894.8V-425.0H17616.8V-655.0H17946.8V-733.0H17524.8Z M18330.0 0.0H18517.0C18738.0 0.0 18858.0 -137.0 18858.0 -369.0C18858.0 -603.0 18738.0 -733.0 18513.0 -733.0H18330.0ZM18422.0 -76.0V-658.0H18505.0C18678.0 -658.0 18763.0 -555.0 18763.0 -369.0C18763.0 -184.0 18678.0 -76.0 18505.0 -76.0Z" transform="translate(-48.0,746.0)"/>
+    </g>
+  </g></svg>
+    </a>
+
+    <nav class="k-nav" aria-label="Hauptmenü">
+      <ul class="k-liste">
+        <li class="k-punkt">
+          <button class="k-link" type="button" aria-expanded="false" aria-controls="k-t1">Instrumente
+            <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <ul class="k-tafel" id="k-t1">
+            <li><a href="../instrumente/de.html"><strong>Alle Instrumente</strong><span>Der ganze Bestand mit Filtern</span></a></li>
+            <li><a href="../instrumente/de.html?sort=neu"><strong>Neu im Bestand</strong><span>Die neuesten Zugänge</span></a></li>
+            <li><a href="../duell/de.html"><strong>Eine bleibt.</strong><span>Zwei nebeneinander vergleichen, bis Deine übrig ist</span></a></li>
+            <li><a href="../instrumente/de.html"><strong>Sammlungen</strong><span>Unter 3 Kilo, Left Hand, Japan-Klassiker …</span></a></li>
+            <li><a href="../sold/de.html"><strong>Sold Gallery</strong><span>Was schon ein neues Zuhause hat</span></a></li>
+            <li><a href="../seriennummern/de.html"><strong>Seriennummern-Decoder</strong><span>Baujahr und Herkunft bestimmen</span></a></li>
+          </ul>
+        </li>
+        <li class="k-punkt">
+          <button class="k-link" type="button" aria-expanded="false" aria-controls="k-t2">Werkstatt
+            <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <ul class="k-tafel" id="k-t2">
+            <li><a href="../werkstatt/de.html"><strong>Werkstattleistungen</strong><span>Setup-Optimierung und Reparatur</span></a></li>
+            <li><a href="../plek/de.html"><strong>PLEK</strong><span>Wie wir messen und entscheiden</span></a></li>
+            <li><a href="../plek-kann/de.html"><strong>Was die PLEK kann</strong><span>Und was nicht: Einsatzfälle und Irrtümer</span></a></li>
+            <li><a href="../plek-scan/de.html"><strong>PLEK-Scan lesen</strong><span>Deinen Messbericht verstehen</span></a></li>
+            <li><a href="../gauge/de.html"><strong>Neck Relief Tool</strong><span>Halskrümmung selbst prüfen</span></a></li>
+            <li><a href="../schwarz/de.html"><strong>Schwarz Guitarparts</strong><span>St.Helens-Parts, bei uns eingebaut</span></a></li>
+          </ul>
+        </li>
+        <li class="k-punkt">
+          <button class="k-link" type="button" aria-expanded="false" aria-controls="k-t4">Prüfen &amp; Bewerten
+            <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <ul class="k-tafel" id="k-t4">
+            <li><a href="../verified/de.html"><strong>Bigfoot Verified</strong><span>Prüfung und Dokumentation</span></a></li>
+            <li><a href="../expertise/de.html"><strong>Expertise</strong><span>Bewertung und Gutachten</span></a></li>
+            <li><a href="../rosewood/de.html"><strong>Brazilian Rosewood</strong><span>CITES-Dokumentation</span></a></li>
+          </ul>
+        </li>
+        <li class="k-punkt"><a class="k-link" href="../verkaufen/de.html">Verkaufen</a></li>
+        <li class="k-punkt">
+          <button class="k-link" type="button" aria-expanded="false" aria-controls="k-t3">Über uns
+            <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <ul class="k-tafel" id="k-t3">
+            <li><a href="../ueber-uns/de.html"><strong>Team und Werkstatt</strong><span>Wer bei Bigfoot arbeitet</span></a></li>
+            <li><a href="../praesentation/de.html"><strong>So fotografieren wir</strong><span>Unsere Fotodokumentation</span></a></li>
+            <li><a href="../ueber-uns/de.html#jobs"><strong>Jobs</strong><span>Wir suchen Verstärkung</span></a></li>
+          </ul>
+        </li>
+        <li class="k-punkt"><a class="k-link" href="../kontakt/de.html">Kontakt</a></li>
+      </ul>
+    </nav>
+
+    <div class="k-aktionen">
+      <button class="k-rund k-suche" type="button" aria-label="Suche öffnen" aria-expanded="false" aria-controls="k-suchfeld">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <a class="k-sprache" href="#" hidden hreflang="en" lang="en-GB" aria-label="English version"><span class="k-fahne"><svg viewBox="0 0 60 30" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="k-fahne-uk"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#k-fahne-uk)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></span><b>EN</b></a>
+      <a class="k-pill" href="../kontakt/de.html?anlass=termin">Termin vereinbaren</a>
+      <button class="k-rund k-burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="k-mobil">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path class="k-zu" d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="k-auf" d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <a class="k-nojs" href="#bf-fuss">Menü</a>
+    </div>
+  </div>
+
+
+  <!-- SUCHE: vorerst WordPress-Suche (/?s=). Später hier die KI-Suche anschließen. -->
+  <div class="k-suchfeld" id="k-suchfeld">
+    <form class="k-suchform" role="search" method="get" action="/">
+      <label class="k-suchlabel" for="k-suchinput">Suche</label>
+      <input class="k-suchinput" id="k-suchinput" type="search" name="s" placeholder="Modell, Marke oder Leistung" autocomplete="off">
+      <button class="k-pill k-suchknopf" type="submit">Suchen</button>
+    </form>
+  </div>
+  <nav class="k-mobil" id="k-mobil" aria-label="Hauptmenü">
+    <details><summary>Instrumente <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+      <div><a href="../instrumente/de.html">Alle Instrumente</a><a href="../instrumente/de.html?sort=neu">Neu im Bestand</a><a href="../duell/de.html">Eine bleibt.</a><a href="../instrumente/de.html">Sammlungen</a><a href="../sold/de.html">Sold Gallery</a><a href="../seriennummern/de.html">Seriennummern-Decoder</a></div></details>
+    <details><summary>Werkstatt <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+      <div><a href="../werkstatt/de.html">Werkstattleistungen</a><a href="../plek/de.html">PLEK</a><a href="../plek-kann/de.html">Was die PLEK kann</a><a href="../plek-scan/de.html">PLEK-Scan lesen</a><a href="../gauge/de.html">Neck Relief Tool</a><a href="../schwarz/de.html">Schwarz Guitarparts</a></div></details>
+    <details><summary>Prüfen &amp; Bewerten <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+      <div><a href="../verified/de.html">Bigfoot Verified</a><a href="../expertise/de.html">Expertise</a><a href="../rosewood/de.html">Brazilian Rosewood</a></div></details>
+    <a href="../verkaufen/de.html">Verkaufen</a>
+    <details><summary>Über uns <svg class="k-pfeil" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+      <div><a href="../ueber-uns/de.html">Team und Werkstatt</a><a href="../praesentation/de.html">So fotografieren wir</a><a href="../ueber-uns/de.html#jobs">Jobs</a></div></details>
+    <a href="../kontakt/de.html">Kontakt</a>
+    <a class="k-pill" href="../kontakt/de.html?anlass=termin">Termin vereinbaren</a>
+    <p class="k-kontaktzeile">05254 9273057 · info@bigfoot-guitars.de</p>
+    <a class="k-sprache-mobil" href="#" hidden hreflang="en" lang="en-GB">English version</a>
+  </nav>
+</header>
+
+<script>
+(function(){
+  var kopf = document.getElementById('bf-kopf');
+  if (!kopf) { return; }
+  kopf.classList.add('js');
+
+  var punkte = kopf.querySelectorAll('.k-punkt');
+  var burger = kopf.querySelector('.k-burger');
+  var suche = kopf.querySelector('.k-suche');
+  var suchform = kopf.querySelector('.k-suchform');
+  var suchinput = kopf.querySelector('.k-suchinput');
+  var mobil = kopf.querySelector('.k-mobil');
+  var wurzel = document.documentElement;
+  var mausMedia = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
+  var mobilMedia = window.matchMedia ? window.matchMedia('(max-width: 1260px)') : null;
+  var gesperrt = false;
+  var vorherOverflow = '';
+
+  function istMobil(){ return mobilMedia ? mobilMedia.matches : false; }
+  function hatMaus(){ return mausMedia ? mausMedia.matches : false; }
+  function knopfVon(p){ return p.querySelector('button.k-link'); }
+
+  /* ---------- Tafeln (Desktop) ---------- */
+  function tafelZu(p){
+    if (p.timer) { clearTimeout(p.timer); p.timer = null; }
+    p.classList.remove('offen');
+    p.removeAttribute('data-weg');
+    var b = knopfVon(p);
+    if (b) { b.setAttribute('aria-expanded','false'); }
+    if (!kopf.querySelector('.k-punkt.offen')) { kopf.classList.remove('tafel-offen'); }
+  }
+  function alleZu(ausser){
+    for (var i = 0; i < punkte.length; i++) {
+      if (punkte[i] !== ausser) { tafelZu(punkte[i]); }
+    }
+  }
+  function tafelAuf(p, weg){
+    alleZu(p);
+    sucheZu(false);
+    p.classList.add('offen');
+    p.setAttribute('data-weg', weg);
+    var b = knopfVon(p);
+    if (b) { b.setAttribute('aria-expanded','true'); }
+    kopf.classList.add('tafel-offen');
+  }
+
+  /* ---------- Scrollsperre: nur die eigene Sperre setzen und aufheben ---------- */
+  function sperren(){
+    if (gesperrt) { return; }
+    vorherOverflow = wurzel.style.overflow;
+    wurzel.style.overflow = 'hidden';
+    gesperrt = true;
+  }
+  function entsperren(){
+    if (!gesperrt) { return; }
+    wurzel.style.overflow = vorherOverflow;
+    gesperrt = false;
+  }
+
+  /* ---------- Suche ---------- */
+  function sucheZu(fokus){
+    if (!kopf.classList.contains('such-offen')) { return; }
+    kopf.classList.remove('such-offen');
+    if (suche) {
+      suche.setAttribute('aria-expanded','false');
+      suche.setAttribute('aria-label','Suche öffnen');
+      if (fokus) { suche.focus(); }
+    }
+  }
+  function sucheAuf(){
+    alleZu(null);
+    mobilZu(false);
+    kopf.classList.add('such-offen');
+    if (suche) { suche.setAttribute('aria-expanded','true'); suche.setAttribute('aria-label','Suche schließen'); }
+    if (suchinput) { suchinput.focus(); }
+  }
+
+  /* ---------- Mobilmenü ---------- */
+  function mobilOben(){
+    if (!mobil) { return; }
+    var unten = Math.round(kopf.getBoundingClientRect().bottom);
+    if (unten < 0) { unten = 0; }
+    mobil.style.top = unten + 'px';
+  }
+  function mobilZu(fokus){
+    if (!kopf.classList.contains('menue-offen')) { return; }
+    kopf.classList.remove('menue-offen');
+    entsperren();
+    if (burger) {
+      burger.setAttribute('aria-expanded','false');
+      burger.setAttribute('aria-label','Menü öffnen');
+      if (fokus) { burger.focus(); }
+    }
+  }
+  function mobilAuf(){
+    alleZu(null);
+    sucheZu(false);
+    mobilOben();
+    kopf.classList.add('menue-offen');
+    sperren();
+    if (burger) { burger.setAttribute('aria-expanded','true'); burger.setAttribute('aria-label','Menü schließen'); }
+  }
+
+  /* ---------- Ereignisse: Menüpunkte ---------- */
+  for (var i = 0; i < punkte.length; i++) {
+    (function(p){
+      var knopf = knopfVon(p);
+      if (!knopf) { return; }
+      knopf.addEventListener('click', function(){
+        if (p.classList.contains('offen')) {
+          if (p.getAttribute('data-weg') === 'maus') { p.setAttribute('data-weg','klick'); }
+          else { tafelZu(p); }
+        } else {
+          tafelAuf(p, 'klick');
+        }
+      });
+      p.addEventListener('mouseenter', function(){
+        p.mausDrin = true;
+        if (!hatMaus()) { return; }
+        if (istMobil()) { return; }
+        if (kopf.classList.contains('such-offen')) { return; }
+        if (p.timer) { clearTimeout(p.timer); p.timer = null; }
+        if (!p.classList.contains('offen')) { tafelAuf(p, 'maus'); }
+      });
+      /* Regel: Eine Tafel schließt erst, wenn weder Maus noch Fokus im Menüpunkt sind.
+         Per Klick angeheftete Tafeln schließen nicht beim Wegbewegen der Maus,
+         sondern bei Fokusverlust, zweitem Klick, Klick daneben oder Escape. */
+      p.addEventListener('mouseleave', function(){
+        p.mausDrin = false;
+        if (p.getAttribute('data-weg') !== 'maus') { return; }
+        if (p.timer) { clearTimeout(p.timer); }
+        p.timer = setTimeout(function(){
+          p.timer = null;
+          if (p.mausDrin) { return; }
+          if (p.contains(document.activeElement)) { return; }
+          tafelZu(p);
+        }, 160);
+      });
+      p.addEventListener('focusout', function(){
+        setTimeout(function(){
+          if (!p.classList.contains('offen')) { return; }
+          if (p.contains(document.activeElement)) { return; }
+          if (p.mausDrin) { return; }
+          tafelZu(p);
+        }, 0);
+      });
+    })(punkte[i]);
+  }
+
+  /* ---------- Ereignisse: Suche, Burger, Mobil-Links ---------- */
+  if (suche) {
+    suche.addEventListener('click', function(){
+      if (kopf.classList.contains('such-offen')) { sucheZu(false); } else { sucheAuf(); }
+    });
+  }
+  if (suchform) {
+    suchform.addEventListener('submit', function(e){
+      var wert = suchinput ? suchinput.value.replace(/^\s+|\s+$/g, '') : '';
+      if (wert === '') { e.preventDefault(); if (suchinput) { suchinput.focus(); } }
+    });
+  }
+  if (burger) {
+    burger.addEventListener('click', function(){
+      if (kopf.classList.contains('menue-offen')) { mobilZu(false); } else { mobilAuf(); }
+    });
+  }
+  if (mobil) {
+    var mobilLinks = mobil.querySelectorAll('a');
+    for (var m = 0; m < mobilLinks.length; m++) {
+      mobilLinks[m].addEventListener('click', function(){ mobilZu(false); });
+    }
+  }
+
+  /* Klick außerhalb des Headers schließt Tafeln und Suche */
+  document.addEventListener('click', function(e){
+    if (kopf.contains(e.target)) { return; }
+    alleZu(null);
+    sucheZu(false);
+  });
+
+  /* Tastatur: Escape mit Fokusrückgabe, Tab bleibt im offenen Mobilmenü */
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      var offen = kopf.querySelector('.k-punkt.offen');
+      if (offen) { tafelZu(offen); var b = knopfVon(offen); if (b) { b.focus(); } return; }
+      if (kopf.classList.contains('such-offen')) { sucheZu(true); return; }
+      if (kopf.classList.contains('menue-offen')) { mobilZu(true); }
+      return;
+    }
+    if (e.key !== 'Tab') { return; }
+    if (!kopf.classList.contains('menue-offen')) { return; }
+    var ziele = [burger];
+    var innen = mobil.querySelectorAll('a[href], summary, button');
+    for (var z = 0; z < innen.length; z++) {
+      if (innen[z].offsetParent !== null) { ziele.push(innen[z]); }
+    }
+    var erstes = ziele[0];
+    var letztes = ziele[ziele.length - 1];
+    var aktiv = document.activeElement;
+    /* Liegt der Fokus außerhalb des Headers (z. B. in einem Cookie-Dialog), hat dieser Vorrang */
+    if (aktiv) {
+      if (aktiv !== document.body) {
+        if (!kopf.contains(aktiv)) { return; }
+      }
+    }
+    var drin = false;
+    for (var k = 0; k < ziele.length; k++) { if (ziele[k] === aktiv) { drin = true; } }
+    if (!drin) { e.preventDefault(); erstes.focus(); return; }
+    if (e.shiftKey) {
+      if (aktiv === erstes) { e.preventDefault(); letztes.focus(); }
+    } else {
+      if (aktiv === letztes) { e.preventDefault(); erstes.focus(); }
+    }
+  });
+
+  /* Wechsel zwischen Mobil und Desktop: Zustände bereinigen */
+  function layoutWechsel(){
+    if (istMobil()) { alleZu(null); } else { mobilZu(false); }
+  }
+  if (mobilMedia) {
+    if (mobilMedia.addEventListener) { mobilMedia.addEventListener('change', layoutWechsel); }
+    else if (mobilMedia.addListener) { mobilMedia.addListener(layoutWechsel); }
+  }
+  function geometrie(){
+    if (kopf.classList.contains('menue-offen')) { mobilOben(); }
+  }
+  window.addEventListener('resize', geometrie);
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', geometrie); }
+
+  /* Borlabs-Cookie-Dialog öffnet sich: Navigation, Suche und Fokusbegrenzung freigeben */
+  window.addEventListener('borlabs-cookie-dialog-opening', function(){
+    alleZu(null);
+    sucheZu(false);
+    mobilZu(false);
+  });
+
+  /* Aktuelle Seite markieren: je Navigation genau ein Ziel (Desktop und Mobil),
+     übergeordnete Rubrik separat per Klasse. Wird bei Hashwechsel neu ausgewertet. */
+  function markiereIn(liste){
+    var pfad = location.pathname;
+    var anker = location.hash;
+    var mitAnker = null;
+    var ohneAnker = null;
+    for (var j = 0; j < liste.length; j++) {
+      liste[j].removeAttribute('aria-current');
+      var href = liste[j].getAttribute('href');
+      if (!href) { continue; }
+      var teile = href.split('#');
+      if (teile[0] !== pfad) { continue; }
+      if (teile.length > 1) {
+        if (mitAnker === null) { if (anker === '#' + teile[1]) { mitAnker = liste[j]; } }
+      } else {
+        if (ohneAnker === null) { ohneAnker = liste[j]; }
+      }
+    }
+    var ziel = mitAnker ? mitAnker : ohneAnker;
+    if (ziel) { ziel.setAttribute('aria-current','page'); }
+  }
+  function markiere(){
+    markiereIn(kopf.querySelectorAll('.k-nav a'));
+    markiereIn(kopf.querySelectorAll('.k-mobil a'));
+    var pfad = location.pathname;
+    for (var r = 0; r < punkte.length; r++) {
+      punkte[r].classList.remove('ist-aktiv');
+      var unter = punkte[r].querySelectorAll('.k-tafel a');
+      for (var u = 0; u < unter.length; u++) {
+        var ziel = unter[u].getAttribute('href').split('#')[0];
+        if (ziel !== '/') {
+          if (pfad.indexOf(ziel) === 0) { punkte[r].classList.add('ist-aktiv'); }
+        }
+      }
+    }
+  }
+  markiere();
+  window.addEventListener('hashchange', markiere);
+})();
+
+/* v14 · Sprachumschalter: nur eigene Adressen (aufgelöst und nach Origin geprüft); Angaben spätestens bis DOMContentLoaded */
+(function(){try{
+  function eigen(z){
+    if(typeof z!=='string'||!z||/[\\\s\u0000-\u001f\u007f]/.test(z)) return '';
+    var u; try{u=new URL(z,location.origin);}catch(e){return '';}
+    if(u.protocol!=='https:'&&u.protocol!=='http:') return '';
+    if(u.origin!==location.origin&&!/^https:\/\/(www\.)?bigfoot-guitars\.de$/.test(u.origin)) return '';
+    return u.href;
+  }
+  function setze(){
+    var d=window.BF_SPRACHE, k=document.getElementById('bf-kopf'); if(!k||!d) return false;
+    var nach=d.aktuell==='en'?'de':'en', ziel=eigen(d[nach]); if(!ziel) return true;
+    [].forEach.call(k.querySelectorAll('.k-sprache,.k-sprache-mobil'),function(a){a.href=ziel;a.hidden=false;});
+    return true;
+  }
+  if(!setze()&&document.readyState==='loading'){document.addEventListener('DOMContentLoaded',setze);}
+}catch(e){}})();
+</script>
+<main style="min-height:60vh"><div id="bf-artikel" style="--honey:#d9a441;--honey-soft:rgba(217,164,65,.13);--honey-line:rgba(217,164,65,.4)">
+<style>#bf-artikel{--ink:#141110;--panel:#1c1814;--panel-2:#241e17;--line:rgba(243,239,230,.09);--cream:#f3efe6;--muted:#b3aa99;--maxw:1180px;
+  background:var(--ink);color:var(--cream);font-family:-apple-system,'SF Pro Text','SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16.5px;line-height:1.68;-webkit-font-smoothing:antialiased;margin:0;padding:0}
+#bf-artikel *{margin:0;padding:0;box-sizing:border-box}
+#bf-artikel a{color:inherit}
+#bf-artikel img{display:block;max-width:100%;height:auto;background:var(--panel)}
+#bf-artikel .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+#bf-artikel .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;padding:56px 24px 64px;max-width:var(--maxw);margin:0 auto;align-items:start}
+#bf-artikel .hero-img{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;position:relative}
+#bf-artikel .hero-img img{width:100%;height:auto}
+#bf-artikel .hero-img::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 100%, var(--honey-soft), transparent 70%);pointer-events:none}
+#bf-artikel .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--honey);margin-bottom:16px}
+#bf-artikel h1{letter-spacing:-.045em;font-family:-apple-system,'SF Pro Display','SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:650;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.02;letter-spacing:-.045em;margin-bottom:8px;color:var(--cream)}
+#bf-artikel h1 em{font-style:normal;color:var(--honey);display:block;font-family:-apple-system,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:.42em;font-weight:500;letter-spacing:.16em;text-transform:uppercase;margin-top:12px}
+#bf-artikel .lead{color:var(--muted);margin:20px 0 26px;max-width:48ch}
+#bf-artikel .facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+#bf-artikel .fact{font-size:.78rem;letter-spacing:.05em;border:1px solid var(--line);border-radius:99px;padding:6px 14px;color:var(--cream);background:var(--panel)}
+#bf-artikel .fact.hl{border-color:var(--honey-line);color:var(--honey)}
+#bf-artikel .buybox{border:1px solid var(--line);border-radius:6px;background:linear-gradient(160deg,var(--panel-2),var(--panel));padding:26px 28px}
+#bf-artikel .price{font-family:-apple-system,'SF Pro Display','SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:650;letter-spacing:-.04em;font-size:2.4rem;line-height:1;color:var(--cream)}
+#bf-artikel .tax{font-size:.75rem;color:var(--muted);margin-top:6px}
+#bf-artikel .cta-row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+#bf-artikel .btn{flex:1;min-width:150px;text-align:center;text-decoration:none;font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;padding:14px 20px;border-radius:4px;transition:transform .15s ease,box-shadow .15s ease}
+#bf-artikel .btn-primary{background:var(--honey);color:#201505}
+#bf-artikel .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 24px var(--honey-line)}
+#bf-artikel .btn-ghost{border:1px solid var(--line);color:var(--cream);background:none;cursor:pointer;font-family:inherit}
+#bf-artikel .btn-ghost:hover{border-color:var(--honey-line)}
+#bf-artikel .ship{font-size:.78rem;color:var(--muted);margin-top:16px;line-height:1.5}
+#bf-artikel section{padding:64px 0;border-top:1px solid var(--line)}
+#bf-artikel .sec-label{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--honey);margin-bottom:28px}
+#bf-artikel h2{font-family:-apple-system,'SF Pro Display','SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:650;letter-spacing:-.035em;font-size:1.85rem;margin:-18px 0 28px;color:var(--cream)}
+#bf-artikel .prose{max-width:76ch}
+#bf-artikel .prose p{margin-bottom:1.2em;color:#e7e2d6}
+
+#bf-artikel .desc-img{margin-top:40px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+#bf-artikel .desc-img img{width:100%;height:auto}
+#bf-artikel .spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#bf-artikel .spec-card{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:24px 26px}
+#bf-artikel .spec-card h3{font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line);font-family:inherit}
+#bf-artikel .spec-card dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;font-size:.92rem}
+#bf-artikel .spec-card dt{color:var(--muted)} #bf-artikel .spec-card dd{text-align:right;font-weight:500}
+#bf-artikel .spec-card dd.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+#bf-artikel .plek{border:1px solid var(--honey-line);border-radius:8px;background:radial-gradient(80% 120% at 100% 0%, var(--honey-soft), transparent 60%),linear-gradient(180deg,var(--panel-2),var(--panel));padding:40px 42px}
+#bf-artikel .plek-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+#bf-artikel .plek-head h2{margin:0;font-size:1.5rem}
+#bf-artikel .plek-serial{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem;color:var(--muted);letter-spacing:.08em}
+#bf-artikel .plek-sub{color:var(--muted);font-size:.9rem;margin-bottom:28px}
+#bf-artikel .plek-vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:30px}
+#bf-artikel .pv{background:var(--ink);padding:20px 18px}
+#bf-artikel .pv b{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:500;font-size:1.45rem;color:var(--honey);margin-bottom:6px;white-space:nowrap}
+#bf-artikel .pv span{font-size:.74rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;line-height:1.4;display:block}
+#bf-artikel .plek p{color:#e7e2d6;margin-bottom:1.1em;max-width:72ch}
+#bf-artikel .plek .works{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;color:var(--cream);border-left:2px solid var(--honey);padding:4px 0 4px 16px;margin:22px 0}
+#bf-artikel .plek .works em{color:var(--muted);font-style:normal;display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+#bf-artikel .plek-cta{display:inline-block;margin-top:6px;font-size:.88rem;font-weight:600;color:var(--honey);text-decoration:none;border-bottom:1px solid var(--honey-line);padding-bottom:2px}
+#bf-artikel .plek-cta:hover{border-color:var(--honey)}
+#bf-artikel .offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+#bf-artikel .offer-card{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:30px 32px}
+#bf-artikel .offer-card h3{font-family:-apple-system,'SF Pro Display','SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:600;font-size:1.25rem;margin-bottom:10px;color:var(--cream)}
+#bf-artikel .offer-card>p{color:#e7e2d6;font-size:.95rem;margin-bottom:14px}
+#bf-artikel .offer-list{list-style:none;margin:0 0 20px}
+#bf-artikel .offer-list li{color:var(--muted);font-size:.88rem;padding:7px 0 7px 22px;position:relative;border-top:1px solid var(--line)}
+#bf-artikel .offer-list li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:99px;background:var(--honey)}
+#bf-artikel .offer-note{font-size:.75rem;color:var(--muted);margin-top:14px}
+#bf-artikel .btn-offer{display:inline-block;text-decoration:none;font-weight:600;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;padding:12px 22px;border-radius:4px;background:var(--honey);color:#201505;border:none;cursor:pointer;font-family:inherit;transition:transform .15s ease}
+#bf-artikel .btn-offer:hover{transform:translateY(-1px)}
+#bf-artikel .btn-offer.ghost{background:none;border:1px solid var(--honey-line);color:var(--honey)}
+#bf-artikel .tradein-form{display:none;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+#bf-artikel .tradein-form.open{display:block}
+#bf-artikel .tf-field{margin-bottom:14px}
+#bf-artikel .tf-field label{display:block;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+#bf-artikel .tf-field input,#bf-artikel .tf-field select,#bf-artikel .tf-field textarea{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:4px;color:var(--cream);font-family:inherit;font-size:.92rem;padding:11px 13px}
+#bf-artikel .tf-field textarea{min-height:80px;resize:vertical}
+#bf-artikel .tf-field input:focus,#bf-artikel .tf-field select:focus,#bf-artikel .tf-field textarea:focus{outline:none;border-color:var(--honey-line)}
+#bf-artikel .tf-hint{font-size:.75rem;color:var(--muted);margin:10px 0 16px}
+#bf-artikel .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#bf-artikel .gal button{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--panel);cursor:pointer;padding:0;aspect-ratio:1/1;transition:border-color .15s ease,transform .15s ease}
+#bf-artikel .gal button:hover{border-color:var(--honey-line);transform:translateY(-2px)}
+#bf-artikel .gal img{width:100%;height:100%;object-fit:cover}
+#bf-artikel .lb{position:fixed;inset:0;z-index:100000;background:rgba(16,13,11,.96);display:none;align-items:center;justify-content:center}
+#bf-artikel .lb.open{display:flex}
+#bf-artikel .lb img{max-width:min(92vw,1100px);max-height:86vh;border-radius:4px;background:transparent}
+#bf-artikel .lb-btn{position:absolute;background:none;border:1px solid var(--line);color:var(--cream);border-radius:99px;width:46px;height:46px;font-size:1.2rem;cursor:pointer}
+#bf-artikel .lb-btn:hover{border-color:var(--honey-line);color:var(--honey)}
+#bf-artikel .lb-close{top:22px;right:22px} #bf-artikel .lb-prev{left:22px;top:50%;transform:translateY(-50%)} #bf-artikel .lb-next{right:22px;top:50%;transform:translateY(-50%)}
+#bf-artikel .lb-count{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;color:var(--muted)}
+#bf-artikel .bottom-cta{text-align:center;padding:72px 24px;border-top:1px solid var(--line)}
+#bf-artikel .bottom-cta h2{margin:0 0 10px} #bf-artikel .bottom-cta p{color:var(--muted);margin-bottom:28px}
+#bf-artikel .bottom-cta .cta-row{justify-content:center;max-width:520px;margin:0 auto}
+#bf-artikel .neck-widget{--nw-label:#b3aa99;--nw-value:#9fc9ce;--nw-line:rgba(243,239,230,.14);--nw-draw:#cfc9bb;--nw-draw-faint:rgba(207,201,187,.35);border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:26px 26px 20px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#bf-artikel .neck-widget .head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px 16px;padding-bottom:16px;border-bottom:1px solid var(--nw-line)}
+#bf-artikel .neck-widget .head .title{font-size:13px;font-weight:700;color:var(--cream);letter-spacing:.4em;text-transform:uppercase;padding-top:2px}
+#bf-artikel .neck-widget .head .meta{font-size:11px;color:var(--nw-value);letter-spacing:.12em;text-align:right;line-height:1.9}
+#bf-artikel .neck-widget .head .meta .l{color:var(--nw-label)}
+#bf-artikel .neck-widget .profiles{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center;padding-top:12px}
+#bf-artikel .neck-widget .profiles>div{flex:1 1 260px;max-width:320px}
+#bf-artikel .neck-widget svg{display:block;width:100%;height:auto}
+#bf-artikel .neck-widget svg text{font-family:inherit}
+#bf-artikel .neck-widget .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding-top:14px;border-top:1px solid var(--nw-line);margin-top:18px;font-size:10px;color:var(--nw-label);letter-spacing:.1em}
+#bf-artikel .brw{border:1px solid var(--honey-line);border-radius:8px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:36px 38px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:start}
+#bf-artikel .brw p{color:#e7e2d6;font-size:.94rem;margin-bottom:1em} #bf-artikel .brw p:last-child{margin-bottom:0}
+#bf-artikel .brw .cites-tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--honey);margin-bottom:10px}
+#bf-artikel .brw-service{border-left:2px solid var(--honey);padding-left:22px}
+#bf-artikel .brw-service h3{font-family:-apple-system,'SF Pro Display','SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:600;font-size:1.1rem;margin-bottom:10px;color:var(--cream)}
+#bf-artikel .brw-service p{font-size:.9rem;color:var(--muted)} #bf-artikel .brw-service .btn-offer{margin-top:14px}
+#bf-artikel .order-config{display:none;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)} #bf-artikel .order-config.open{display:block}
+#bf-artikel .oc-step{margin-bottom:18px}
+#bf-artikel .oc-step label.head-l{display:block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+#bf-artikel .order-config select{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:4px;color:var(--cream);font-family:inherit;font-size:.9rem;padding:10px 12px}
+#bf-artikel .order-config select:focus{outline:none;border-color:var(--honey-line)}
+#bf-artikel .oc-addon{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:6px;padding:14px 16px;cursor:pointer}
+#bf-artikel .oc-addon:hover{border-color:var(--honey-line)}
+#bf-artikel .oc-addon input{width:17px;height:17px;accent-color:var(--honey);margin-top:2px;cursor:pointer;flex:none}
+#bf-artikel .oc-addon b{display:block;font-size:.9rem;font-weight:600} #bf-artikel .oc-addon span{font-size:.78rem;color:var(--muted)}
+#bf-artikel .oc-addon .pr{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;color:var(--honey);white-space:nowrap}
+#bf-artikel .oc-note{font-size:.76rem;color:var(--muted);border-left:2px solid var(--honey);padding:4px 0 4px 12px;margin:16px 0}
+#bf-artikel .oc-sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+#bf-artikel .oc-sum .lbl{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#bf-artikel .oc-sum .val{font-family:-apple-system,'SF Pro Display','SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:600;font-size:1.5rem}
+#bf-artikel .oc-send{width:100%;margin-top:14px;background:var(--honey);color:#201505;border:none;border-radius:4px;font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;padding:14px;cursor:pointer;font-family:inherit}
+#bf-artikel .oc-send:hover{transform:translateY(-1px)}
+#bf-artikel .btn.btn-primary{border:none;cursor:pointer;font-family:inherit}
+#bf-artikel .brw-acc{border:1px solid var(--honey-line);border-radius:8px;overflow:hidden;background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+#bf-artikel .brw-acc-head{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;text-align:left;background:none;border:none;color:var(--cream);cursor:pointer;padding:24px 28px;font-family:inherit;text-transform:none;letter-spacing:0}
+#bf-artikel .brw-acc-head b{display:block;font-family:-apple-system,'SF Pro Display','SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:600;font-size:1.2rem;margin-bottom:4px}
+#bf-artikel .brw-acc-head small{display:block;font-size:.85rem;color:var(--muted);font-weight:400}
+#bf-artikel .brw-acc-head:hover .brw-chevron{border-color:var(--honey);color:var(--honey)}
+#bf-artikel .brw-chevron{flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--muted);transition:transform .2s ease}
+#bf-artikel .brw-acc.open .brw-chevron{transform:rotate(45deg);border-color:var(--honey);color:var(--honey)}
+#bf-artikel .brw-body{display:none;padding:0 28px 28px} #bf-artikel .brw-acc.open .brw-body{display:block}
+#bf-artikel .brw-body .brw{border:none;background:none;padding:6px 0 0}
+#bf-artikel .acc-stack{display:grid;gap:14px}
+#bf-artikel .plek-acc{background:none;border-color:var(--line);margin:4px 0 20px}
+#bf-artikel .plek-acc .brw-acc-head{padding:15px 20px} #bf-artikel .plek-acc .brw-acc-head b{font-size:.98rem;margin-bottom:0}
+#bf-artikel .plek-acc .brw-chevron{width:28px;height:28px;font-size:1rem} #bf-artikel .plek-acc .brw-body{padding:0 20px 16px}
+@media (max-width:900px){#bf-artikel .brw{grid-template-columns:1fr;padding:26px 24px}#bf-artikel .brw-service{border-left:none;border-top:1px solid var(--line);padding:22px 0 0}}
+@media (max-width:900px){#bf-artikel .hero{grid-template-columns:1fr;gap:32px;padding-top:32px}#bf-artikel .spec-grid{grid-template-columns:1fr}#bf-artikel .plek-vals{grid-template-columns:repeat(2,minmax(0,1fr))}#bf-artikel .plek{padding:28px 24px}#bf-artikel .gal{grid-template-columns:repeat(3,minmax(0,1fr))}#bf-artikel .offer-grid{grid-template-columns:1fr}#bf-artikel .offer-card{padding:24px 22px}}
+@media (max-width:540px){#bf-artikel .gal{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+
+<div class="hero">
+  <div class="hero-img"><img src="../instrumente/bilder/06.jpg" loading="eager" decoding="async" fetchpriority="high"></div>
+  <div>
+    <div class="eyebrow">Made in USA · 2016 · Sehr gut</div>    <h1>Gibson ES-330 VOS<em>Sunburst</em></h1>
+    <p class="lead">Vollhohle Semiakustik mit P-90-Biss – leicht, luftig und überraschend vielseitig.</p>    <div class="facts"><span class="fact hl">Plek-optimiert</span><span class="fact">2,95 kg</span><span class="fact">Semiakustik</span><span class="fact">Koffer</span></div>    <div class="buybox">
+              <div class="price">3.290 €</div>
+        <div class="tax">Differenzbesteuert nach §25a UStG · Serial GI1679009</div>
+                <div class="cta-row"><button class="btn btn-primary" type="button" id="bfOcToggle" aria-expanded="false" aria-controls="bfOrderConfig">Kaufanfrage</button><a class="btn btn-ghost" href="../kontakt/de.html?wahl=bestellung&amp;art=beratung&amp;instrument=2016%20Gibson%20ES-330%20VOS%20Sunburst%20%28Serial%20GI1679009%29">Anfrage stellen</a></div>
+        <div class="order-config" id="bfOrderConfig">
+          <div class="oc-step"><label class="head-l" for="bfOcTuning">1 · Stimmung</label><select id="bfOcTuning"><option selected>Standard E (wie eingestellt)</option><option>Eb – Halbton tiefer</option><option>D-Standard – Ganzton tiefer</option><option>Drop D</option><option>Drop C#</option><option>Drop C</option><option>Open G</option><option>Open D</option><option>Andere (bitte bei Bestellung angeben)</option></select></div>
+          <div class="oc-step"><label class="head-l" for="bfOcSatz">2 · Saitensatz</label><select id="bfOcSatz">
+            <option>08–38</option><option>09–42</option><option>09–46</option><option selected>10–46 (wie montiert)</option><option>10–48</option><option>10–52</option><option>11–49</option><option>11–54</option><option>12–54 Flatwound</option>            <option>Anderer (bitte bei Bestellung angeben)</option></select></div>
+                    <input type="checkbox" id="bfOcGauge" hidden disabled>          <div class="oc-step"><span class="head-l">3 · Zahlung</span><label class="oc-addon"><input type="checkbox" id="bfOcRaten"> <span>Ich interessiere mich für eine Zahlung in Raten über PayPal</span></label></div>          <div class="oc-note" id="bfOcNote" style="display:none">Weicht Deine Auswahl vom montierten Setup ab, stellen wir das Instrument vor dem Versand auf der Plek-Station entsprechend ein – ohne Aufpreis.</div>
+          <div class="oc-sum"><span class="lbl">Gesamt</span><span class="val" id="bfOcTotal">3.290 €</span></div>
+                    <button class="oc-send" type="button" id="bfOcSend">Weiter zur Kaufanfrage</button>
+          <p class="tf-hint" style="margin-top:10px">Du landest auf unserem Kontaktformular — Instrument und Deine Setup-Wünsche sind dort schon eingetragen. Eine Kaufanfrage ist noch keine verbindliche Bestellung.</p>
+                  </div>
+                          <p class="ship">Im Lieferumfang: Koffer. Versicherter Versand oder Abholung in Paderborn.</p>    </div>
+  </div>
+</div>
+
+
+<section><div class="wrap">
+  <div class="sec-label">Das Instrument</div>
+  <div class="desc-grid"><div class="prose"><p>Die ES-330 ist die vollhohle Schwester der ES-335. Sie klingt offener und reagiert lebendig auf den Anschlag.</p><p>Wir haben das Setup auf 10-46 eingestellt und die Bünde auf der Plek abgerichtet.</p></div></div>
+  </div></section>
+
+<section><div class="wrap">
+  <div class="sec-label">Spezifikationen</div>
+  <h2>Alle Daten im Überblick</h2>
+  <div class="spec-grid">
+        <div class="spec-card"><h3>Überblick</h3><dl>
+      <dt>Baujahr</dt><dd>2016, Made in USA</dd><dt>Seriennummer</dt><dd class="mono">GI1679009</dd><dt>Finish</dt><dd>Sunburst, VOS</dd><dt>Gewicht</dt><dd class="mono">2.95 kg</dd><dt>Zustand</dt><dd>Sehr gut</dd>    </dl></div>
+        <div class="spec-card"><h3>Korpus &amp; Hals</h3><dl>
+      <dt>Bauweise</dt><dd>Semi-Hollow</dd><dt>Korpusform</dt><dd>Semi-Hollow</dd><dt>Korpus</dt><dd>Ahorn, laminiert, vollhohl</dd><dt>Hals</dt><dd>Mahagoni, C</dd><dt>Halsbefestigung</dt><dd>Eingeleimt</dd><dt>Griffbrett</dt><dd>Palisander</dd><dt>Inlays</dt><dd>Blocks</dd><dt>Bünde</dt><dd>22 Medium Jumbo Frets</dd><dt>Radius</dt><dd class="mono">9,5″</dd><dt>Mensur</dt><dd class="mono">628 mm</dd><dt>Sattelbreite</dt><dd class="mono">42.5 mm</dd><dt>Sattel</dt><dd>Knochen</dd>    </dl></div>
+        <div class="spec-card"><h3>Elektronik</h3><dl>
+      <dt>Pickups</dt><dd>2× P-90</dd><dt>Schaltung</dt><dd>3-Wege</dd><dt>Regler</dt><dd>2× Volume, 2× Tone</dd>    </dl></div>
+        <div class="spec-card"><h3>Hardware &amp; Lieferumfang</h3><dl>
+      <dt>Brücke</dt><dd>ABR-1, Trapez-Saitenhalter</dd><dt>Mechaniken</dt><dd>Gotoh Vintage</dd><dt>Koffer</dt><dd>Koffer</dd>    </dl></div>
+      </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="plek">
+    <div class="plek-head"><h2>Plek-Protokoll</h2><div class="plek-serial">Serial GI1679009 · Bezug: aktuell montierter Saitensatz</div></div>
+    <p class="plek-sub">Vermessen, analysiert und eingestellt auf unserer Plek-Station – mit der Erfahrung von über 12.000 Optimierungen.</p>
+    <div class="plek-vals" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="pv"><b>1.8 mm</b><span>Saitenlage 12. Bund<br>tiefe E-Saite</span></div><div class="pv"><b>1.4 mm</b><span>Saitenlage 12. Bund<br>hohe e-Saite</span></div><div class="pv"><b>10-46</b><span>Saitensatz</span></div><div class="pv"><b>9,5″–12″</b><span>Radius, gemessen oberhalb<br>1. Bund / letzter Bund</span></div></div>    <div class="works"><em>Von uns durchgeführte Arbeiten</em>Plek-Analyse · Bundabrichtung · Setup</div>    <div class="brw-acc plek-acc"><button class="brw-acc-head" type="button" aria-expanded="false"><span><b>Wie wir vermessen und einstellen</b></span><span class="brw-chevron" aria-hidden="true">+</span></button>
+      <div class="brw-body">
+        <p>Jedes Instrument wird bei uns auf der Plek-Station vermessen, analysiert und frisch eingestellt. Wenn es für ein optimales Setup erforderlich ist, richten wir die Bünde ab – mit dem Ziel, nur so viel Material wie nötig abzutragen und gleichzeitig eine möglichst saubere, gleichmäßige Bespielbarkeit über das gesamte Griffbrett zu erreichen. Die Plek-Station arbeitet dabei wie eine CNC und ist extrem präzise.</p>
+        <p>Der Vorteil für Dich liegt nicht nur in perfekt aufbereiteten Bünden, sondern vor allem im idealen Zusammenspiel aus Halskrümmung, Bundverlauf, Sattel, Saitenlage und verwendetem Saitensatz. Genau deshalb beziehen sich die Werte oben immer auf den aktuell montierten Saitensatz. Unsere Setups orientieren sich daran, wie die meisten Spieler ein solches Instrument nutzen und erwarten würden – ob flacher, höher, mit anderer Saitenstärke oder spezieller Spielweise: Sprich uns einfach vor dem Versand an, wir setzen das gern nach Möglichkeit um.</p>
+      </div></div>
+    <a class="plek-cta" href="../plek/de.html">Wir optimieren auch Dein Instrument – zur Werkstatt →</a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-label">Halsprofil</div>
+  <div class="neck-widget" id="bfNeckWidget" data-nw="{&quot;mensur&quot;:628,&quot;sattel&quot;:42.5,&quot;b1&quot;:42.6,&quot;b12&quot;:52.4,&quot;t1&quot;:21.4,&quot;t12&quot;:23.6,&quot;r1&quot;:9.5,&quot;r12&quot;:12,&quot;profil&quot;:&quot;C&quot;}"><noscript>Halsprofil-Darstellung benötigt JavaScript.</noscript></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-label">Gut zu wissen</div>
+  <div class="acc-stack">
+    <div class="brw-acc"><button class="brw-acc-head" type="button" aria-expanded="false"><span><b>Inzahlungnahme</b><small>Du hast noch ein Instrument, das Platz machen soll? Wir nehmen es in Zahlung.</small></span><span class="brw-chevron" aria-hidden="true">+</span></button>
+      <div class="brw-body">
+        <p style="color:#e7e2d6;font-size:.95rem;margin-bottom:14px">Fair bewertet auf Basis der aktuellen Marktlage. Im Formular fragen wir Hersteller, Modell, Zustand, Modifikationen und Fotos ab — je genauer Deine Angaben, desto schneller unser Angebot. Diese ES-330 VOS ist dort bereits als Wunschinstrument eingetragen.</p>
+        <a class="btn-offer" href="../kontakt/de.html?wahl=inzahlungnahme&amp;instrument=2016%20Gibson%20ES-330%20VOS%20Sunburst%20%28Serial%20GI1679009%29">Inzahlungnahme anfragen</a>      </div></div>
+    <div class="brw-acc"><button class="brw-acc-head" type="button" aria-expanded="false"><span><b>Kommissionsverkauf</b><small>Du willst, dass wir Dein Instrument genauso anbieten wie dieses hier?</small></span><span class="brw-chevron" aria-hidden="true">+</span></button>
+      <div class="brw-body">
+        <p style="color:#e7e2d6;font-size:.95rem;margin-bottom:14px">Mit Plek-Aufbereitung, professionellen Fotos und ausführlicher Beschreibung – dann melde Dich bei uns.</p>
+        <ul class="offer-list"><li>Plek-Vermessung, Setup und ausführliche Dokumentation Deines Instruments</li><li>Professionelle Fotos und Vermarktung über unsere Website, Reverb und Vintage&amp;Rare</li><li>15 % Provision auf den erzielten Verkaufspreis, es gilt eine Mindestgebühr</li><li>Sichere Abwicklung von Zahlung und Versand über uns</li></ul>
+        <a class="btn-offer ghost" href="../kontakt/de.html?wahl=kommission&amp;instrument=2016%20Gibson%20ES-330%20VOS%20Sunburst%20%28Serial%20GI1679009%29">Kommissionsverkauf anfragen</a>        <p class="offer-note">Die genauen Konditionen besprechen wir individuell – abhängig von Instrument und erwartetem Verkaufspreis.</p>
+      </div></div>
+          </div>
+</div></section>
+
+
+<div class="bottom-cta">
+  <h2>Interesse an dieser ES-330 VOS?</h2>
+  <p>Stell Deine unverbindliche Bestellanfrage oder Deine Fragen – wir beraten Dich gern persönlich.</p>
+  <div class="cta-row">
+        <a class="btn btn-primary" href="#bf-artikel" onclick="var t=document.getElementById('bfOcToggle');if(t&&!document.getElementById('bfOrderConfig').classList.contains('open'))t.click();">Bestellanfrage · 3.290 €</a>    <a class="btn btn-ghost" href="../kontakt/de.html?wahl=bestellung&amp;art=beratung&amp;instrument=2016%20Gibson%20ES-330%20VOS%20Sunburst%20%28Serial%20GI1679009%29">Frage stellen</a>  </div>
+</div>
+
+<div class="lb" id="bfLb" aria-hidden="true"><button class="lb-btn lb-close" type="button" aria-label="Schließen">✕</button><button class="lb-btn lb-prev" type="button" aria-label="Zurück">‹</button><img id="bfLbImg" alt=""><button class="lb-btn lb-next" type="button" aria-label="Weiter">›</button><div class="lb-count" id="bfLbCount"></div></div>
+<script>var BF_KAUF_URL="../kontakt/de.html?wahl=bestellung&art=kaufanfrage&instrument=2016%20Gibson%20ES-330%20VOS%20Sunburst%20%28Serial%20GI1679009%29",BF_INSTR="2016 Gibson ES-330 VOS Sunburst (Serial GI1679009)",BF_EINGEBETTET=false,BF_INSTRUMENT="2016 Gibson ES-330 VOS Sunburst (Serial GI1679009)",BF_PREIS=3290,BF_NRG_PREIS=129,BF_TAX="Differenzbesteuert nach §25a UStG",BF_VERKAUFT=false,BF_ARTIKEL="";(function(){
+  var w = document.getElementById('bf-artikel'); if (!w) return;
+  var btns = Array.prototype.slice.call(w.querySelectorAll('#bfGallery button')), lb = document.getElementById('bfLb'), img = document.getElementById('bfLbImg'), cnt = document.getElementById('bfLbCount'), cur = 0;
+  function zeige(i){ cur = (i + btns.length) % btns.length; img.src = btns[cur].getAttribute('data-full'); img.alt = (btns[cur].querySelector('img') || {}).alt || ''; cnt.textContent = (cur + 1) + ' / ' + btns.length; }
+  function open(i){ zeige(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+  function close(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+  btns.forEach(function(b, i){ b.addEventListener('click', function(){ open(i); }); });
+  if (lb) {
+    lb.querySelector('.lb-close').addEventListener('click', close);
+    lb.querySelector('.lb-prev').addEventListener('click', function(){ zeige(cur - 1); });
+    lb.querySelector('.lb-next').addEventListener('click', function(){ zeige(cur + 1); });
+    lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+    document.addEventListener('keydown', function(e){ if (!lb.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') zeige(cur - 1); if (e.key === 'ArrowRight') zeige(cur + 1); });
+  }
+  Array.prototype.forEach.call(w.querySelectorAll('.brw-acc-head'), function(btn){ btn.addEventListener('click', function(){ var acc = btn.closest('.brw-acc'); var o = acc.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }); });
+  /* Bestell-Konfigurator */
+  var ocT = document.getElementById('bfOcToggle'), ocP = document.getElementById('bfOrderConfig');
+  if (ocT && ocP) {
+    var note = document.getElementById('bfOcNote'), total = document.getElementById('bfOcTotal'), tun = document.getElementById('bfOcTuning'), satz = document.getElementById('bfOcSatz'), raten = document.getElementById('bfOcRaten'), gauge = document.getElementById('bfOcGauge');
+    /* 0.4.19 (W-14/B-16, N20-11): ein Text und dieselben Einzelwerte aus derselben Auswahl */
+    var setupTeile = function(){ return ['Setup-Wunsch: Stimmung ' + txt(tun), 'Saitensatz ' + txt(satz), (gauge.disabled ? '' : 'Neck Relief Gauge: ' + (gauge.checked ? 'ja (+' + BF_NRG_PREIS + ' €)' : 'nein')), (raten && raten.checked ? 'Interesse an Ratenzahlung über PayPal: ja' : '')]; };
+    var setupWerte = function(){ return { setup_stimmung: txt(tun), setup_saitensatz: txt(satz), zubehoer_gauge: gauge.disabled ? '' : (gauge.checked ? 'ja' : 'nein'), ratenzahlung_interesse: raten && raten.checked ? 'ja' : 'nein' }; };
+    var txt = function(sel){ return sel.options[sel.selectedIndex].text; };
+    var fmt = function(n){ return n.toLocaleString('de-DE') + '\u2009\u20AC'; };
+    ocT.addEventListener('click', function(){ var o = ocP.classList.toggle('open'); ocT.setAttribute('aria-expanded', o ? 'true' : 'false'); ocT.textContent = o ? 'Konfiguration einklappen' : 'Kaufanfrage'; });
+    function upd(){ var ab = tun.selectedIndex !== 0 || txt(satz).indexOf('wie montiert') === -1; note.style.display = ab ? 'block' : 'none'; total.textContent = BF_PREIS > 0 ? fmt(BF_PREIS + (gauge.checked ? BF_NRG_PREIS : 0)) : ('Preis auf Anfrage' + (gauge.checked ? ' + ' + fmt(BF_NRG_PREIS) : '')); }
+    [tun, satz, gauge, raten].forEach(function(el){ if (el) el.addEventListener('change', upd); });
+    var ocSend = document.getElementById('bfOcSend');
+    if (ocSend) ocSend.addEventListener('click', function(){
+      var teile = setupTeile(), werte = setupWerte(), extra = '&quelle=artikelseite' + (BF_ARTIKEL ? '&artikel=' + encodeURIComponent(BF_ARTIKEL) : '');
+      Object.keys(werte).forEach(function(k){ if (werte[k] !== '') extra += '&' + k + '=' + encodeURIComponent(werte[k]); });
+      var sum = BF_PREIS > 0 ? ' — Gesamt ' + fmt(BF_PREIS + (gauge.checked ? BF_NRG_PREIS : 0)) : '';
+      window.location.href = BF_KAUF_URL + extra + '&nachricht=' + encodeURIComponent(teile.filter(Boolean).join(' · ') + sum + '. Bitte um Bestätigung von Verfügbarkeit, Zahlung und Versand.');
+    });
+  }
+  /* Eingebettete CF7-Formulare: öffnen, Anliegen setzen, Instrument und Nachricht vorbefüllen */
+  if (BF_EINGEBETTET) {
+    var fb = document.getElementById('bfFormBereich'), ft = document.getElementById('bfFormTitel');
+    /* 0.4.16 (T3-03): Beschriftung je Sprache (CF7 schreibt die Beschriftung als Wert, die Kennung steht hinter dem |) */
+    var BF_ART = { 'Kaufanfrage': ['Kaufanfrage', 'Purchase enquiry'], 'Beratung & Fragen': ['Beratung & Fragen', 'Advice & questions'] };
+    function setRadio(root, name, wert){ var el = null; (BF_ART[wert] || [wert]).some(function(w){ el = root.querySelector('input[name="' + name + '"][value="' + w + '"]'); return !!el; }); if (el) { el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); } }
+    /* 0.4.14 (G): Automatik-Teil in eigenem Kasten, das Nachrichtenfeld gehört nur dem Kunden.
+       Beim Absenden (vor Contact Form 7, Erfassung am Formularbereich) kommt der Kasten vor den Freitext. */
+    function setzeNachricht(root, text){
+      var ta = root.querySelector('textarea[name="nachricht"]'); if (!ta) return;
+      var box = root.querySelector('.bf-auto-teil');
+      /* 0.4.23 (N24-19): ein noch ausstehender Kaufzusatz der letzten Sendung wird beim Wechsel sofort entfernt (nur wenn das
+         Feld seitdem niemand geändert hat) */
+      if (box && box._offen) { if (ta.value === box._offen.kombi) ta.value = box._offen.frei; box._offen = null; }
+      if (!box) {
+        box = document.createElement('div'); box.className = 'bf-auto-teil'; box.setAttribute('aria-live', 'polite');
+        var w = ta.closest('.wpcf7-form-control-wrap') || ta; w.parentNode.insertBefore(box, w);
+        root.addEventListener('submit', function(){
+          var a = box.getAttribute('data-text') || ''; if (!a) return;
+          var frei = ta.value;
+          if (frei === a) frei = ''; else if (frei.indexOf(a + '\n\n') === 0) frei = frei.slice(a.length + 2);   // schon vorangestellt (schnelles Doppelklicken)
+          var kombi = a + (frei.replace(/\s+/g, '') ? '\n\n' + frei : '');
+          ta.value = kombi; box._offen = { kombi: kombi, frei: frei };   // 0.4.23 (N24-19): an genau diese Sendung gebunden
+          setTimeout(function(){ var o = box._offen; if (o && ta.value === o.kombi) ta.value = o.frei; box._offen = null; }, 0);
+        }, true);
+      }
+      box.setAttribute('data-text', text || ''); box.textContent = text || ''; box.hidden = !text;
+    }
+    /* 0.4.19 (N20-11): versteckte Einzelfelder immer aus der aktuellen Auswahl; bei „Beratung“ leer – nie eine fremde Vorbelegung */
+    function felderSetzen(art){
+      if (!fb) return;
+      var werte = (ocP && art === 'kaufanfrage') ? setupWerte() : { setup_stimmung: '', setup_saitensatz: '', zubehoer_gauge: '', ratenzahlung_interesse: '' };
+      werte.quelle = 'artikelseite';
+      Object.keys(werte).forEach(function(k){ var el = fb.querySelector('input[name="' + k + '"]'); if (el) el.value = werte[k]; });
+    }
+    /* 0.4.20 (N21-13): nach dem Zurücksetzen (CF7 nach dem Senden, Reset) die komplette Anfrage wie beim Öffnen aufbauen */
+    if (fb) fb.addEventListener('reset', function(){ setTimeout(function(){ var a = fb.getAttribute('data-art'); if (a) anfrageAufbauen(a, bfAnlass); }, 0); }, true);
+    function setupText(){ if (!ocP) return ''; var teile = setupTeile(); var sum = BF_PREIS > 0 ? ' — Gesamt ' + fmt(BF_PREIS + (gauge.checked ? BF_NRG_PREIS : 0)) : ''; return teile.filter(Boolean).join(' · ') + sum + '. Bitte um Bestätigung von Verfügbarkeit, Zahlung und Versand.'; }
+    function ausblenden(){
+      ['input[name="bestellung-art"]', 'input[name="instrument-interesse"]'].forEach(function(sel){ var el = fb.querySelector(sel); if (el) { var feld = el.closest('.bfai-field, .feld'); if (feld) feld.classList.add('bf-aus'); } });   // 0.4.17 (N18-12): auch .feld der Vorlagen
+      var g1 = fb.querySelector('.bf5-gruppe-1'); if (g1) g1.classList.add('bf-aus');
+      /* 0.4.17 (N18-12): verkauft → keine Kaufanfrage möglich */
+      if (BF_VERKAUFT) BF_ART['Kaufanfrage'].forEach(function(w){ var k = fb.querySelector('input[name="bestellung-art"][value="' + w + '"]'); if (k) { k.disabled = true; k.checked = false; var l = k.closest('label, .wpcf7-list-item'); if (l) l.classList.add('bf-aus'); } });
+      var erste = fb.querySelector('.bfai-sec'); if (erste) { var lg = erste.querySelector('legend'); if (lg) lg.classList.add('bf-aus'); var hn = erste.querySelector('.bfai-hint'); if (hn) hn.classList.add('bf-aus'); }
+    }
+    var bfAnlass;   // 0.4.21 (N22-14): vorgegebener Text des Einstiegs (z. B. Suchauftrag, Warteliste), nie Freitext einer Person
+    function anfrageAufbauen(art, nachricht){   // Instrument, Nummer, Anfrageart, Nachricht und Einzelfelder aus dem aktuellen Stand
+      var inst = fb.querySelector('input[name="instrument-interesse"]'); if (inst) inst.value = BF_INSTR;
+      var artk = fb.querySelector('input[name="artikel"]'); if (artk) artk.value = BF_ARTIKEL || '';   // 0.4.18 (N19-10): immer der angezeigte Artikel, sonst leer
+      setRadio(fb, 'bestellung-art', art === 'kaufanfrage' ? 'Kaufanfrage' : 'Beratung & Fragen');
+      setzeNachricht(fb, nachricht !== undefined ? nachricht : (art === 'kaufanfrage' ? setupText() : ''));
+      felderSetzen(art);   // 0.4.19 (N20-11)
+      ausblenden();
+    }
+    var bfAusloeser = null;   // 0.4.17 (N18-13): Fokus zurück an den auslösenden Knopf
+    function oeffne(art, nachricht, ohneScroll, ausl){
+      if (!fb) return;
+      if (BF_VERKAUFT) art = 'beratung';   // 0.4.17 (N18-12)
+      bfAnlass = nachricht;
+      anfrageAufbauen(art, nachricht);
+      ft.textContent = art === 'kaufanfrage' ? '5 · Deine Angaben' : 'Deine Frage';
+      fb.setAttribute('data-art', art);
+      if (art !== 'kaufanfrage' && ocP && ocP.classList.contains('open')) { ocP.classList.remove('open'); ocT.textContent = 'Kaufanfrage'; ocT.setAttribute('aria-expanded', 'false'); }
+      fb.hidden = false;
+      if (ausl) {   // 0.4.17 (N18-13): über einen Knopf geöffnet → erstes Feld fokussieren und sichtbar machen
+        bfAusloeser = ausl;
+        var erstes = fb.querySelector('input[name="vorname"]') || fb.querySelector('input[type=text]:not([type=hidden]), input[type=email], textarea');
+        if (erstes) { erstes.focus({ preventScroll: true }); erstes.scrollIntoView({ block: 'center' }); } else fb.scrollIntoView({ block: 'nearest' });
+      } else if (!ohneScroll) fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    Array.prototype.forEach.call(w.querySelectorAll('[data-bf-form]'), function(b){ b.addEventListener('click', function(){ oeffne(b.getAttribute('data-bf-form'), b.hasAttribute('data-bf-nachricht') ? b.getAttribute('data-bf-nachricht') : undefined, false, b); }); });
+    var fc = document.getElementById('bfFormClose');
+    if (fc) fc.addEventListener('click', function(){ fb.hidden = true; if (ocP && ocP.classList.contains('open')) { ocP.classList.remove('open'); ocT.textContent = 'Kaufanfrage'; ocT.setAttribute('aria-expanded', 'false'); } if (bfAusloeser && bfAusloeser.isConnected) { bfAusloeser.focus(); bfAusloeser = null; } });
+    /* Bestellen: Konfigurator und Formular gemeinsam öffnen bzw. schließen */
+    if (ocT) ocT.addEventListener('click', function(){ if (ocP.classList.contains('open')) { bfAusloeser = ocT; oeffne('kaufanfrage', undefined, true); } else if (fb) { fb.hidden = true; } });   // 0.4.18 (N19-11)
+    if (ocP) [tun, satz, gauge, raten].forEach(function(el){ if (el) el.addEventListener('change', function(){ if (fb && !fb.hidden && fb.getAttribute('data-art') === 'kaufanfrage') { setzeNachricht(fb, setupText()); felderSetzen('kaufanfrage'); } }); });
+    var fi = document.getElementById('bfFormInz'), fk = document.getElementById('bfFormKomm');
+    if (fi) { setRadio(fi, 'anliegen', 'Inzahlungnahme'); var g = fi.querySelector('input[name="gegeninstrument"]'); if (g) g.value = BF_INSTR; }
+    if (fk) { setRadio(fk, 'anliegen', 'Kommissionsverkauf'); }
+  }
+  /* Halsprofil-Widget (Zeichnung wie Referenz) */
+  var nwEl = document.getElementById('bfNeckWidget');
+  if (nwEl) {
+    var d = JSON.parse(nwEl.getAttribute('data-nw'));
+    var fmt2 = function(x, n){ if (n === undefined) n = 2; return Number(x).toFixed(n); };
+    var escH = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var s = 4.2, p = 2.15, W = 336, CX = 146;
+    function drawProfile(label, wd, t, rz){
+      var R = rz * 25.4, a = wd / 2 * s, cx = CX, top = 64;
+      var sag = (R - Math.sqrt(Math.max(0, R * R - (wd / 2) * (wd / 2)))) * s, bd = t * s - sag;
+      var path = 'M ' + (cx - a) + ' ' + top + ' A ' + (R * s).toFixed(1) + ' ' + (R * s).toFixed(1) + ' 0 0 1 ' + (cx + a) + ' ' + top;
+      for (var k = 0; k <= 60; k++) { var th = Math.PI * k / 60; var x = cx + a * Math.sign(Math.cos(th)) * Math.pow(Math.abs(Math.cos(th)), 2 / p); var y = top + bd * Math.pow(Math.abs(Math.sin(th)), 2 / p); path += ' L ' + x.toFixed(1) + ' ' + y.toFixed(1); }
+      path += ' Z';
+      var g = '<path d="' + path + '" fill="rgba(217,164,65,.05)" stroke="var(--nw-draw)" stroke-width="1.4"/>';
+      g += '<line x1="' + (cx - a) + '" y1="' + top + '" x2="' + (cx + a) + '" y2="' + top + '" stroke="var(--nw-draw-faint)" stroke-width=".7" stroke-dasharray="2 4"/>';
+      g += '<line x1="' + cx + '" y1="' + (top - sag - 8) + '" x2="' + cx + '" y2="' + (top + bd + 8) + '" stroke="var(--nw-draw-faint)" stroke-width=".6" stroke-dasharray="1 5"/>';
+      g += '<line x1="' + cx + '" y1="' + (top - sag + 2) + '" x2="' + cx + '" y2="' + (top + 16) + '" stroke="var(--nw-value)" stroke-width=".7"/><text x="' + cx + '" y="' + (top + 30) + '" font-size="10.5" fill="var(--nw-value)" text-anchor="middle" letter-spacing=".1em">R ' + fmt2(rz, 1) + '\u2033</text><text x="' + cx + '" y="' + (top + 44) + '" font-size="8.5" fill="var(--nw-label)" text-anchor="middle" letter-spacing=".08em">' + fmt2(rz * 25.4, 1) + ' mm</text>';
+      var yd = top - sag - 18;
+      g += '<line x1="' + (cx - a) + '" y1="' + yd + '" x2="' + (cx + a) + '" y2="' + yd + '" stroke="var(--nw-value)" stroke-width=".8"/><line x1="' + (cx - a) + '" y1="' + (yd - 4) + '" x2="' + (cx - a) + '" y2="' + (yd + 4) + '" stroke="var(--nw-value)" stroke-width=".8"/><line x1="' + (cx + a) + '" y1="' + (yd - 4) + '" x2="' + (cx + a) + '" y2="' + (yd + 4) + '" stroke="var(--nw-value)" stroke-width=".8"/><text x="' + cx + '" y="' + (yd - 8) + '" font-size="10.5" fill="var(--nw-value)" text-anchor="middle" letter-spacing=".1em">' + fmt2(wd) + ' mm</text>';
+      var xd = cx + a + 18;
+      g += '<line x1="' + xd + '" y1="' + (top - sag) + '" x2="' + xd + '" y2="' + (top + bd) + '" stroke="var(--nw-value)" stroke-width=".8"/><line x1="' + (xd - 4) + '" y1="' + (top - sag) + '" x2="' + (xd + 4) + '" y2="' + (top - sag) + '" stroke="var(--nw-value)" stroke-width=".8"/><line x1="' + (xd - 4) + '" y1="' + (top + bd) + '" x2="' + (xd + 4) + '" y2="' + (top + bd) + '" stroke="var(--nw-value)" stroke-width=".8"/><text x="' + (xd + 8) + '" y="' + (top + bd / 2 + 3.5) + '" font-size="10.5" fill="var(--nw-value)" letter-spacing=".06em">' + fmt2(t) + '</text>';
+      var yb = top + bd + 32;
+      g += '<text x="' + cx + '" y="' + yb + '" font-size="10" fill="var(--nw-label)" text-anchor="middle" letter-spacing=".3em">' + label + '</text>';
+      return '<div><svg viewBox="0 0 ' + W + ' ' + (yb + 14) + '" role="img" aria-label="Halsprofil am ' + label + '">' + g + '</svg></div>';
+    }
+    var radTxt = d.r12 && d.r12 !== d.r1 ? 'Compound Radius ' + fmt2(d.r1, 1) + '\u2033 \u2192 ' + fmt2(d.r12, 1) + '\u2033' : 'Radius ' + fmt2(d.r1, 1) + '\u2033';
+    nwEl.innerHTML = '<div class="head"><span class="title">Halsprofil</span><span class="meta">' + (d.profil ? escH(d.profil) + ' \u00b7 ' : '') + radTxt + '<br>' + (d.mensur ? '<span class="l">Mensur</span> ' + fmt2(d.mensur, 1) + ' mm \u00b7 ' : '') + '<span class="l">Sattelbreite</span> ' + fmt2(d.sattel) + ' mm</span></div>'
+      + '<div class="profiles">' + drawProfile('1. BUND', d.b1, d.t1, d.r1) + drawProfile('12. BUND', d.b12, d.t12, d.r12 || d.r1) + '</div>'
+      + '<div class="foot"><span>Radius &amp; Halsmaße am Instrument gemessen (Plek)</span><span>Profilform idealisiert</span></div>';
+  }
+})();</script>
+</div>
+</main><!-- BIGFOOT · CODE-BLOCK FOOTER · v15 (06.12.2026, Entwurf: Eine bleibt.) · Avada Layout Section „NEU – Footer“ -->
+<style>
+#bf-fuss{
+  --f-grund:#1F1813; --f-text:#EEEAE3; --f-text-2:#A8A096; --f-linie:rgba(238,234,227,.12); --f-messing:#C2A06A;
+  background:var(--f-grund); color:var(--f-text);
+  font-family:"Bigfoot Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  border-top:1px solid var(--f-linie);
+}
+#bf-fuss *,#bf-fuss *::before,#bf-fuss *::after{box-sizing:border-box}
+#bf-fuss a{color:inherit;text-decoration:none}
+#bf-fuss a:hover{color:#FFFFFF}
+#bf-fuss a:focus-visible,#bf-fuss button:focus-visible{outline:2px solid var(--f-messing);outline-offset:3px;border-radius:6px}
+#bf-fuss .f-innen{max-width:1320px;margin:0 auto;padding:0 28px}
+
+#bf-fuss .f-logozeile{display:inline-block;padding-top:72px;line-height:0}
+#bf-fuss .f-logo-gross{display:block;width:280px;height:auto;overflow:visible}
+
+/* Spalten */
+#bf-fuss .f-spalten{display:grid;grid-template-columns:1.3fr 4fr;gap:36px;padding:52px 0 56px;margin-top:44px;border-top:1px solid var(--f-linie)}
+#bf-fuss .f-linkgruppen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+#bf-fuss .f-linkgruppen a{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+#bf-fuss h2{margin:0 0 16px;font-size:15px;font-weight:600;color:var(--f-messing);letter-spacing:0}
+#bf-fuss ul{list-style:none;margin:0;padding:0}
+#bf-fuss li{margin:0 0 10px}
+#bf-fuss .f-spalten a,#bf-fuss address{font-size:15.5px;line-height:1.5;color:var(--f-text)}
+#bf-fuss address{font-style:normal}
+#bf-fuss .f-zeiten{margin:14px 0 0;font-size:14.5px;line-height:1.6;color:var(--f-text-2)}
+#bf-fuss .f-zeiten strong{color:var(--f-text);font-weight:500}
+#bf-fuss .f-kontakt{margin-top:14px;display:grid;gap:4px}
+#bf-fuss .f-zeiten{max-width:300px}
+#bf-fuss .f-spalten .f-pill{display:inline-flex;align-items:center;height:40px;margin-top:22px;padding:0 18px;border-radius:999px;background:var(--f-text);color:var(--f-grund);font-size:14px;font-weight:600}
+#bf-fuss .f-spalten .f-pill:hover{background:#FFFFFF;color:var(--f-grund)}
+
+/* Schlussleiste */
+#bf-fuss .f-schluss{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:26px 0 34px;border-top:1px solid var(--f-linie);font-size:14.5px;color:var(--f-text-2)}
+#bf-fuss .f-recht{display:flex;flex-wrap:wrap;gap:8px 24px;margin-left:auto}
+#bf-fuss .f-recht a,#bf-fuss .f-cookie{color:var(--f-text);font:inherit;background:none;border:0;padding:0;cursor:pointer}
+#bf-fuss .f-recht a:hover,#bf-fuss .f-cookie:hover{color:var(--f-text)}
+
+@media (max-width:1000px){
+    #bf-fuss .f-logozeile{padding-top:52px}
+  #bf-fuss .f-spalten{margin-top:36px}
+  #bf-fuss .f-logo-gross{width:220px}
+  #bf-fuss .f-spalten{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+  #bf-fuss .f-linkgruppen{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
+}
+@media (max-width:640px){
+  #bf-fuss .f-innen{padding:0 20px}
+  #bf-fuss .f-spalten{grid-template-columns:1fr;gap:40px;padding:44px 0}
+  #bf-fuss .f-linkgruppen{gap:32px 20px}
+  #bf-fuss .f-recht{margin-left:0;width:100%}
+}
+@media (max-width:359px){
+  #bf-fuss .f-linkgruppen{grid-template-columns:1fr}
+}
+</style>
+
+<footer id="bf-fuss" lang="de">
+  <div class="f-innen">
+    <a class="f-logozeile" href="../start/de.html" aria-label="Bigfoot Guitars – zur Startseite"><svg class="f-logo-gross" viewBox="0 -12 7524 1640" overflow="visible" role="img" aria-label="Bigfoot Guitars – Selected, Plek optimized" xmlns="http://www.w3.org/2000/svg"><g fill="#FFFFFF">
+    <g transform="translate(-97.0,810.0)">
+      <path d="M97.0 0.0H343.0C507.0 0.0 625.0 -70.0 625.0 -216.0C625.0 -316.0 564.0 -374.0 480.0 -391.0V-396.0C547.0 -418.0 585.0 -485.0 585.0 -556.0C585.0 -688.0 476.0 -737.0 326.0 -737.0H97.0ZM213.0 -429.0V-646.0H315.0C419.0 -646.0 471.0 -616.0 471.0 -540.0C471.0 -471.0 424.0 -429.0 312.0 -429.0ZM213.0 -91.0V-341.0H330.0C447.0 -341.0 511.0 -304.0 511.0 -222.0C511.0 -132.0 445.0 -91.0 330.0 -91.0Z M794.0 0.0H909.0V-551.0H794.0ZM852.0 -653.0C894.0 -653.0 923.0 -680.0 923.0 -723.0C923.0 -763.0 894.0 -791.0 852.0 -791.0C809.0 -791.0 780.0 -763.0 780.0 -723.0C780.0 -680.0 809.0 -653.0 852.0 -653.0Z M1311.0 247.0C1487.0 247.0 1598.0 161.0 1598.0 54.0C1598.0 -39.0 1530.0 -79.0 1401.0 -79.0H1299.0C1229.0 -79.0 1207.0 -101.0 1207.0 -133.0C1207.0 -160.0 1220.0 -175.0 1237.0 -190.0C1261.0 -180.0 1290.0 -174.0 1314.0 -174.0C1429.0 -174.0 1520.0 -243.0 1520.0 -364.0C1520.0 -405.0 1505.0 -441.0 1485.0 -464.0H1589.0V-551.0H1394.0C1373.0 -558.0 1345.0 -564.0 1314.0 -564.0C1200.0 -564.0 1101.0 -491.0 1101.0 -367.0C1101.0 -301.0 1136.0 -249.0 1174.0 -220.0V-216.0C1142.0 -195.0 1112.0 -158.0 1112.0 -114.0C1112.0 -70.0 1134.0 -41.0 1162.0 -22.0V-18.0C1111.0 13.0 1082.0 56.0 1082.0 102.0C1082.0 198.0 1178.0 247.0 1311.0 247.0ZM1314.0 -249.0C1257.0 -249.0 1210.0 -293.0 1210.0 -367.0C1210.0 -441.0 1256.0 -483.0 1314.0 -483.0C1372.0 -483.0 1418.0 -440.0 1418.0 -367.0C1418.0 -293.0 1371.0 -249.0 1314.0 -249.0ZM1327.0 171.0C1236.0 171.0 1181.0 138.0 1181.0 85.0C1181.0 57.0 1194.0 29.0 1227.0 5.0C1250.0 11.0 1275.0 13.0 1301.0 13.0H1384.0C1450.0 13.0 1486.0 27.0 1486.0 73.0C1486.0 124.0 1423.0 171.0 1327.0 171.0Z M1684.0 -458.0H1759.0V0.0H1874.0V-458.0H1985.0V-551.0H1874.0V-620.0C1874.0 -686.0 1898.0 -718.0 1947.0 -718.0C1966.0 -718.0 1988.0 -714.0 2007.0 -705.0L2030.0 -792.0C2005.0 -802.0 1971.0 -810.0 1933.0 -810.0C1811.0 -810.0 1759.0 -732.0 1759.0 -619.0V-550.0L1684.0 -544.0Z M2347.0 14.0C2483.0 14.0 2605.0 -92.0 2605.0 -275.0C2605.0 -458.0 2483.0 -564.0 2347.0 -564.0C2210.0 -564.0 2087.0 -458.0 2087.0 -275.0C2087.0 -92.0 2210.0 14.0 2347.0 14.0ZM2347.0 -82.0C2260.0 -82.0 2206.0 -158.0 2206.0 -275.0C2206.0 -391.0 2260.0 -469.0 2347.0 -469.0C2433.0 -469.0 2487.0 -391.0 2487.0 -275.0C2487.0 -158.0 2433.0 -82.0 2347.0 -82.0Z M3002.0 14.0C3138.0 14.0 3260.0 -92.0 3260.0 -275.0C3260.0 -458.0 3138.0 -564.0 3002.0 -564.0C2865.0 -564.0 2742.0 -458.0 2742.0 -275.0C2742.0 -92.0 2865.0 14.0 3002.0 14.0ZM3002.0 -82.0C2915.0 -82.0 2861.0 -158.0 2861.0 -275.0C2861.0 -391.0 2915.0 -469.0 3002.0 -469.0C3088.0 -469.0 3142.0 -391.0 3142.0 -275.0C3142.0 -158.0 3088.0 -82.0 3002.0 -82.0Z M3621.0 14.0C3661.0 14.0 3699.0 3.0 3729.0 -7.0L3708.0 -92.0C3692.0 -86.0 3668.0 -79.0 3650.0 -79.0C3592.0 -79.0 3569.0 -113.0 3569.0 -179.0V-458.0H3712.0V-551.0H3569.0V-703.0H3473.0L3460.0 -551.0L3374.0 -544.0V-458.0H3454.0V-180.0C3454.0 -64.0 3498.0 14.0 3621.0 14.0Z"/>
+      <rect x="3955.0" y="-810.0" width="26" height="1057.0"/>
+      <path d="M4567.0 13.0C4664.0 13.0 4740.0 -21.0 4786.0 -69.0V-363.0H4559.0V-312.0H4728.0V-93.0C4695.0 -60.0 4635.0 -41.0 4573.0 -41.0C4409.0 -41.0 4313.0 -168.0 4313.0 -366.0C4313.0 -564.0 4415.0 -688.0 4577.0 -688.0C4655.0 -688.0 4706.0 -655.0 4743.0 -615.0L4777.0 -654.0C4738.0 -696.0 4675.0 -742.0 4576.0 -742.0C4384.0 -742.0 4251.0 -598.0 4251.0 -365.0C4251.0 -133.0 4380.0 13.0 4567.0 13.0Z M5157.0 13.0C5231.0 13.0 5286.0 -28.0 5338.0 -88.0H5340.0L5345.0 0.0H5395.0V-534.0H5336.0V-143.0C5276.0 -71.0 5231.0 -39.0 5170.0 -39.0C5088.0 -39.0 5054.0 -90.0 5054.0 -200.0V-534.0H4995.0V-193.0C4995.0 -55.0 5047.0 13.0 5157.0 13.0Z M5633.0 0.0H5691.0V-534.0H5633.0ZM5663.0 -658.0C5689.0 -658.0 5709.0 -676.0 5709.0 -707.0C5709.0 -735.0 5689.0 -754.0 5663.0 -754.0C5636.0 -754.0 5617.0 -735.0 5617.0 -707.0C5617.0 -676.0 5636.0 -658.0 5663.0 -658.0Z M6080.0 13.0C6104.0 13.0 6138.0 4.0 6169.0 -7.0L6155.0 -53.0C6137.0 -44.0 6110.0 -37.0 6090.0 -37.0C6019.0 -37.0 6001.0 -80.0 6001.0 -147.0V-484.0H6154.0V-534.0H6001.0V-687.0H5952.0L5945.0 -534.0L5861.0 -528.0V-484.0H5943.0V-151.0C5943.0 -53.0 5975.0 13.0 6080.0 13.0Z M6440.0 13.0C6509.0 13.0 6572.0 -24.0 6625.0 -68.0H6629.0L6635.0 0.0H6683.0V-338.0C6683.0 -456.0 6638.0 -547.0 6510.0 -547.0C6424.0 -547.0 6350.0 -505.0 6310.0 -478.0L6335.0 -435.0C6373.0 -462.0 6433.0 -496.0 6503.0 -496.0C6604.0 -496.0 6626.0 -414.0 6624.0 -335.0C6390.0 -309.0 6285.0 -252.0 6285.0 -135.0C6285.0 -35.0 6354.0 13.0 6440.0 13.0ZM6452.0 -37.0C6392.0 -37.0 6343.0 -64.0 6343.0 -138.0C6343.0 -219.0 6414.0 -269.0 6624.0 -292.0V-119.0C6562.0 -65.0 6511.0 -37.0 6452.0 -37.0Z M6909.0 0.0H6967.0V-358.0C7007.0 -457.0 7063.0 -493.0 7110.0 -493.0C7131.0 -493.0 7142.0 -490.0 7159.0 -484.0L7171.0 -536.0C7154.0 -544.0 7138.0 -547.0 7117.0 -547.0C7055.0 -547.0 7003.0 -501.0 6966.0 -435.0H6964.0L6957.0 -534.0H6909.0Z M7439.0 13.0C7557.0 13.0 7621.0 -57.0 7621.0 -139.0C7621.0 -242.0 7532.0 -271.0 7450.0 -302.0C7388.0 -325.0 7330.0 -348.0 7330.0 -406.0C7330.0 -454.0 7367.0 -498.0 7446.0 -498.0C7498.0 -498.0 7536.0 -477.0 7572.0 -450.0L7602.0 -490.0C7563.0 -523.0 7506.0 -547.0 7447.0 -547.0C7334.0 -547.0 7272.0 -481.0 7272.0 -403.0C7272.0 -311.0 7357.0 -279.0 7435.0 -250.0C7496.0 -228.0 7564.0 -199.0 7564.0 -136.0C7564.0 -81.0 7523.0 -36.0 7441.0 -36.0C7369.0 -36.0 7320.0 -64.0 7275.0 -102.0L7243.0 -60.0C7292.0 -20.0 7361.0 13.0 7439.0 13.0Z"/>
+    </g>
+    <g transform="translate(0,1280.0) scale(0.40000)">
+      <path d="M304.0 13.0C457.0 13.0 553.0 -79.0 553.0 -195.0C553.0 -304.0 487.0 -354.0 402.0 -391.0L298.0 -436.0C241.0 -460.0 176.0 -487.0 176.0 -559.0C176.0 -624.0 230.0 -665.0 313.0 -665.0C381.0 -665.0 435.0 -639.0 480.0 -597.0L528.0 -656.0C477.0 -709.0 400.0 -746.0 313.0 -746.0C180.0 -746.0 82.0 -665.0 82.0 -552.0C82.0 -445.0 163.0 -393.0 231.0 -364.0L336.0 -318.0C406.0 -287.0 459.0 -263.0 459.0 -187.0C459.0 -116.0 402.0 -68.0 305.0 -68.0C229.0 -68.0 155.0 -104.0 103.0 -159.0L48.0 -95.0C111.0 -29.0 200.0 13.0 304.0 13.0Z M913.2 0.0H1346.2V-79.0H1005.2V-346.0H1283.2V-425.0H1005.2V-655.0H1335.2V-733.0H913.2Z M1718.5 0.0H2131.5V-79.0H1810.5V-733.0H1718.5Z M2477.8 0.0H2910.8V-79.0H2569.8V-346.0H2847.8V-425.0H2569.8V-655.0H2899.8V-733.0H2477.8Z M3559.0 13.0C3654.0 13.0 3726.0 -25.0 3784.0 -92.0L3733.0 -151.0C3686.0 -99.0 3633.0 -68.0 3563.0 -68.0C3423.0 -68.0 3335.0 -184.0 3335.0 -369.0C3335.0 -552.0 3428.0 -665.0 3566.0 -665.0C3629.0 -665.0 3677.0 -637.0 3716.0 -596.0L3766.0 -656.0C3724.0 -703.0 3654.0 -746.0 3565.0 -746.0C3379.0 -746.0 3240.0 -603.0 3240.0 -366.0C3240.0 -128.0 3376.0 13.0 3559.0 13.0Z M4289.2 0.0H4382.2V-655.0H4604.2V-733.0H4067.2V-655.0H4289.2Z M4952.5 0.0H5385.5V-79.0H5044.5V-346.0H5322.5V-425.0H5044.5V-655.0H5374.5V-733.0H4952.5Z M5757.8 0.0H5944.8C6165.8 0.0 6285.8 -137.0 6285.8 -369.0C6285.8 -603.0 6165.8 -733.0 5940.8 -733.0H5757.8ZM5849.8 -76.0V-658.0H5932.8C6105.8 -658.0 6190.8 -555.0 6190.8 -369.0C6190.8 -184.0 6105.8 -76.0 5932.8 -76.0Z M7277.2 -293.0C7313.2 -293.0 7344.2 -323.0 7344.2 -363.0C7344.2 -405.0 7313.2 -434.0 7277.2 -434.0C7241.2 -434.0 7212.2 -405.0 7212.2 -363.0C7212.2 -323.0 7241.2 -293.0 7277.2 -293.0Z M8319.8 0.0H8411.8V-292.0H8532.8C8693.8 -292.0 8802.8 -363.0 8802.8 -518.0C8802.8 -678.0 8692.8 -733.0 8528.8 -733.0H8319.8ZM8411.8 -367.0V-658.0H8516.8C8645.8 -658.0 8710.8 -625.0 8710.8 -518.0C8710.8 -413.0 8649.8 -367.0 8520.8 -367.0Z M9169.0 0.0H9582.0V-79.0H9261.0V-733.0H9169.0Z M9928.2 0.0H10361.2V-79.0H10020.2V-346.0H10298.2V-425.0H10020.2V-655.0H10350.2V-733.0H9928.2Z M10733.5 0.0H10825.5V-232.0L10951.5 -382.0L11171.5 0.0H11274.5L11009.5 -455.0L11239.5 -733.0H11134.5L10827.5 -365.0H10825.5V-733.0H10733.5Z M12306.0 13.0C12490.0 13.0 12619.0 -134.0 12619.0 -369.0C12619.0 -604.0 12490.0 -746.0 12306.0 -746.0C12122.0 -746.0 11993.0 -604.0 11993.0 -369.0C11993.0 -134.0 12122.0 13.0 12306.0 13.0ZM12306.0 -68.0C12174.0 -68.0 12088.0 -186.0 12088.0 -369.0C12088.0 -552.0 12174.0 -665.0 12306.0 -665.0C12438.0 -665.0 12524.0 -552.0 12524.0 -369.0C12524.0 -186.0 12438.0 -68.0 12306.0 -68.0Z M12994.2 0.0H13086.2V-292.0H13207.2C13368.2 -292.0 13477.2 -363.0 13477.2 -518.0C13477.2 -678.0 13367.2 -733.0 13203.2 -733.0H12994.2ZM13086.2 -367.0V-658.0H13191.2C13320.2 -658.0 13385.2 -625.0 13385.2 -518.0C13385.2 -413.0 13324.2 -367.0 13195.2 -367.0Z M13995.5 0.0H14088.5V-655.0H14310.5V-733.0H13773.5V-655.0H13995.5Z M14658.8 0.0H14750.8V-733.0H14658.8Z M15168.0 0.0H15251.0V-406.0C15251.0 -469.0 15245.0 -558.0 15239.0 -622.0H15243.0L15302.0 -455.0L15441.0 -74.0H15503.0L15641.0 -455.0L15700.0 -622.0H15704.0C15699.0 -558.0 15692.0 -469.0 15692.0 -406.0V0.0H15778.0V-733.0H15667.0L15527.0 -341.0C15510.0 -291.0 15495.0 -239.0 15476.0 -188.0H15472.0C15454.0 -239.0 15438.0 -291.0 15419.0 -341.0L15279.0 -733.0H15168.0Z M16196.2 0.0H16288.2V-733.0H16196.2Z M16654.5 0.0H17160.5V-79.0H16768.5L17155.5 -678.0V-733.0H16689.5V-655.0H17041.5L16654.5 -56.0Z M17524.8 0.0H17957.8V-79.0H17616.8V-346.0H17894.8V-425.0H17616.8V-655.0H17946.8V-733.0H17524.8Z M18330.0 0.0H18517.0C18738.0 0.0 18858.0 -137.0 18858.0 -369.0C18858.0 -603.0 18738.0 -733.0 18513.0 -733.0H18330.0ZM18422.0 -76.0V-658.0H18505.0C18678.0 -658.0 18763.0 -555.0 18763.0 -369.0C18763.0 -184.0 18678.0 -76.0 18505.0 -76.0Z" transform="translate(-48.0,746.0)"/>
+    </g>
+  </g></svg></a>
+    <div class="f-spalten">
+      <div class="f-besuch">
+        <h2>Besuch</h2>
+        <address>Bigfoot Guitars<br>Residenzstraße 3<br>33104 Paderborn-Schloß Neuhaus</address>
+        <p class="f-zeiten"><strong>Kein Laden. Ein Termin.</strong><br>Meist sind wir Mo–Fr 10–18 und Sa 10–16 Uhr da. Verbindlich ist immer der vereinbarte Termin.</p>
+        <div class="f-kontakt">
+          <a href="tel:+4952549273057">05254 9273057</a>
+          <a href="mailto:info@bigfoot-guitars.de">info@bigfoot-guitars.de</a>
+        </div>
+        <a class="f-pill" href="../kontakt/de.html?anlass=termin">Termin vereinbaren</a>
+      </div>
+      <div class="f-linkgruppen">
+        <div>
+          <h2>Instrumente</h2>
+          <ul>
+            <li><a href="../instrumente/de.html">Alle Instrumente</a></li>
+            <li><a href="../duell/de.html">Eine bleibt.</a></li>
+            <li><a href="../instrumente/de.html">Sammlungen</a></li>
+            <li><a href="../sold/de.html">Sold Gallery</a></li>
+            <li><a href="../verkaufen/de.html">Instrument verkaufen</a></li>
+            <li><a href="../seriennummern/de.html">Seriennummern-Decoder</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Werkstatt</h2>
+          <ul>
+            <li><a href="../werkstatt/de.html">Werkstattleistungen</a></li>
+            <li><a href="../plek/de.html">PLEK</a></li>
+            <li><a href="../plek-kann/de.html">Was die PLEK kann</a></li>
+            <li><a href="../plek-scan/de.html">PLEK-Scan lesen</a></li>
+            <li><a href="../gauge/de.html">Neck Relief Tool</a></li>
+            <li><a href="../schwarz/de.html">Schwarz Guitarparts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Prüfen &amp; Bewerten</h2>
+          <ul>
+            <li><a href="../verified/de.html">Bigfoot Verified</a></li>
+            <li><a href="../expertise/de.html">Expertise</a></li>
+            <li><a href="../rosewood/de.html">Brazilian Rosewood</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Bigfoot</h2>
+          <ul>
+            <li><a href="../ueber-uns/de.html">Über uns</a></li>
+            <li><a href="../ueber-uns/de.html#jobs">Jobs</a></li>
+            <li><a href="../kontakt/de.html">Kontakt</a></li>
+            <li><a href="../bildlizenzen/de.html">Bildlizenzen</a></li>
+            <li><a href="https://reverb.com/de/shop/bigfoot-guitars" target="_blank" rel="noopener">Reverb</a></li>
+            <li><a href="https://www.instagram.com/bigfootguitars" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/Bigfoot-Guitars" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-schluss">
+      <span>© <span class="f-jahr">2026</span> Bigfoot Guitars</span>
+      <nav class="f-recht" aria-label="Rechtliches">
+        <a href="../impressum/de.html">Impressum</a>
+        <a href="../datenschutz/de.html">Datenschutz</a>
+        <a href="../agb/de.html">AGB</a>
+        <a href="../widerruf/de.html">Widerruf</a>
+        <!-- Borlabs Cookie 3: die Klasse borlabs-cookie-open-dialog-preferences öffnet den Einstellungsdialog -->
+        <button class="f-cookie borlabs-cookie-open-dialog-preferences" type="button">Cookie-Einstellungen</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var j = document.querySelector('#bf-fuss .f-jahr');
+  if (j) { j.textContent = String(new Date().getFullYear()); }
+})();
+</script>
+</body></html>
