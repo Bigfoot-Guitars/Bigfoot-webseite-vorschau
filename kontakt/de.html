@@ -25,6 +25,7 @@
      Kauftext des vorigen Instruments führt vor dem Senden zu einem Hinweis (Felix 19.12.: Hinweis, eigene Texte bleiben).
      ind-v15 (19.12.2026): Nachprüfung 24 – N24-20 der Hinweis erkennt auch gekürzte Reste des Kauftexts (je drei Wörter).
      ind-v16 (19.12.2026): Nachprüfung 25 – N25-04 nach „Zurück“ im Browser passt die Anzeige zum wiederhergestellten Instrument; widersprechen sich Anzeige und Feld beim Senden, wird erst nachgefragt. N25-08 Reste vor einem Doppelpunkt werden erkannt.
+     ind-v17 (19.12.2026): Nachprüfung 26 – N26-05 nach „Zurück“ bleiben aufgehobene Kennung und Kaufwerte aufgehoben; N26-11 wird der vorbelegte Kauftext geändert, fragt das Formular einmal nach und schickt dann nur den Text (ohne die ursprünglichen Einzelwerte).
      ============================================================ -->
 <style>
 
@@ -2034,7 +2035,7 @@ nachricht: [nachricht]
 })();
 </script>
 <script>/* bestellung-1 · eigener Block seit Kontakt ind-v13 (Einbau lagert Skripte über 40 KB aus) */
-/* bestellung-1 · Seitenskript zum CF7-Formular „Bestellung & Beratung“ (DE/EN) auf der Kontaktseite · Stand 19.12.2026 (Prüfbericht Header/Footer/Kontakt: F06, F07; Nachprüfung: N01; Nachprüfung 21–25 der Plugins: N21-14, N22-15, N23-16, N25-04, N25-08, N24-20)
+/* bestellung-1 · Seitenskript zum CF7-Formular „Bestellung & Beratung“ (DE/EN) auf der Kontaktseite · Stand 19.12.2026 (Prüfbericht Header/Footer/Kontakt: F06, F07; Nachprüfung: N01; Nachprüfung 21–26 der Plugins: N21-14, N22-15, N23-16, N25-04, N25-08, N26-05, N26-11, N24-20)
    Feldtabelle: bigfoot-betrieb, docs/formulare/bestellung-1/bestellung-1-feldtabelle.md (4.12.2026).
    Gilt nur im Bereich .bf-bestellung (die Artikelseite hat ihr eigenes Skript im Plugin „Bigfoot Artikelseite“).
    Adresse: art=kaufanfrage|beratung, instrument=…, nachricht=…, artikel=BFG…, quelle=…, ratenzahlung_interesse=…,
@@ -2054,11 +2055,13 @@ nachricht: [nachricht]
     de: { titel: 'Bitte noch ergänzen:', art: 'Was möchtest Du?', vorname: 'Vorname', nachname: 'Nachname',
       email: 'E-Mail (gültige Adresse)', nachricht: 'Deine Nachricht (bei „Beratung & Fragen“)', datenschutz: 'Datenschutzerklärung bestätigen', es: 'Es geht um: ', aendern: 'ändern',
       alt: 'Deine Nachricht enthält noch Angaben zum vorherigen Instrument (z. B. Setup, Summe, Ratenzahlung) – bitte prüfen. Zum Senden ohne Änderung noch einmal auf „Senden“ klicken.',
-      pruefen: 'Bitte prüfe das Instrument: Im Feld steht jetzt ein anderes als oben angezeigt. Stimmt es, noch einmal auf „Senden“ klicken.' },
+      pruefen: 'Bitte prüfe das Instrument: Im Feld steht jetzt ein anderes als oben angezeigt. Stimmt es, noch einmal auf „Senden“ klicken.',
+      kauf: 'Du hast die Kaufangaben im Text geändert. Es gilt Dein Text – die ursprüngliche Auswahl (Stimmung, Saitensatz, Gauge, Ratenzahlung) wird nicht gesondert mitgeschickt. Zum Senden noch einmal auf „Senden“ klicken.' },
     en: { titel: 'Please complete:', art: 'What would you like?', vorname: 'First name', nachname: 'Last name',
       email: 'Email (valid address)', nachricht: 'Your message (for “Advice & questions”)', datenschutz: 'Confirm the privacy policy', es: 'Instrument: ', aendern: 'change',
       alt: 'Your message still contains details of the previous instrument (e.g. setup, total, instalments) – please check. To send it unchanged, click “Send” again.',
-      pruefen: 'Please check the instrument: the field now shows a different one than displayed above. If it is right, click “Send” again.' }
+      pruefen: 'Please check the instrument: the field now shows a different one than displayed above. If it is right, click “Send” again.',
+      kauf: 'You changed the purchase details in the text. Your text applies – the original selection (tuning, string set, gauge, instalments) is not sent separately. To send, click “Send” again.' }
   }[sp];
 
   function q(sel) { return form.querySelector(sel); }
@@ -2085,6 +2088,17 @@ nachricht: [nachricht]
      Kaufanfrage; er wird getrennt vom eigenen Text der Person behandelt */
   var autoText = (aus('art') === 'kaufanfrage' || /^Setup-Wunsch:/.test(aus('nachricht'))) ? aus('nachricht').trim() : '';
   if (autoText && wert('nachricht').indexOf(autoText) === 0) { autoText = wert('nachricht'); }   // ganze Vorbelegung (auch über 300 Zeichen)
+  /* N26-11: Kaufwerte gelten nur, solange der vorbelegte Kauftext unverändert in der Nachricht steht */
+  var startAuto = autoText, kaufBestaetigt = false;
+  /* N26-05: einmal aufgehobene Zuordnungen (Kennung, Kaufwerte) merkt sich die Seite für „Zurück“ im Browser – der Browser
+     bzw. die Vorbelegung aus der Adresse brächte sie sonst zurück. Bei einem neuen Aufruf der Seite gilt die Adresse. */
+  var SKEY = 'bfb1:' + location.pathname + location.search, zurueckNav = false;
+  try { var nav = performance.getEntriesByType('navigation')[0]; zurueckNav = !!nav && nav.type === 'back_forward'; } catch (e) {}
+  try { if (!zurueckNav) { sessionStorage.removeItem(SKEY); } } catch (e) {}
+  function merk(x) { try { var v = JSON.parse(sessionStorage.getItem(SKEY) || '{}'); v[x] = 1; sessionStorage.setItem(SKEY, JSON.stringify(v)); } catch (e) {} }
+  function gemerkt() { try { return JSON.parse(sessionStorage.getItem(SKEY) || '{}'); } catch (e) { return {}; } }
+  function kaufwerteWeg() { KAUFWERTE.forEach(function (n) { var e = feld(n); if (e) { e.value = ''; } }); }
+  function kaufTextGeaendert() { return art() === 'kaufanfrage' && !!startAuto && KAUFWERTE.some(function (n) { return !!wert(n); }) && wert('nachricht').indexOf(startAuto) < 0; }
   /* N23-16: Teile des Kauftexts, an denen er sich auch nach einer Bearbeitung noch erkennen lässt */
   var altTeile = [], altBestaetigt = false;
   function teile(t) {
@@ -2103,6 +2117,7 @@ nachricht: [nachricht]
     autoText = '';
   }
   function bezugLoesen(auchKennung) {
+    merk('w'); if (auchKennung) { merk('k'); }   // N26-05
     if (auchKennung) { var k = feld('artikel'); if (k) { k.value = ''; } }
     KAUFWERTE.forEach(function (n) { var e = feld(n); if (e) { e.value = ''; } });
     autoTextWeg();
@@ -2143,6 +2158,7 @@ nachricht: [nachricht]
      weg, Feld sichtbar. */
   function abgleichen() {
     if (startName && wert('instrument-interesse') !== startName && !iOffen) { iOffen = true; bezugLoesen(true); }
+    if (zurueckNav) { var g = gemerkt(); if (g.k) { var k = feld('artikel'); if (k) { k.value = ''; } iOffen = true; } if (g.w) { kaufwerteWeg(); } }   // N26-05
     aktualisiere();
   }
   window.addEventListener('pageshow', abgleichen);
@@ -2205,6 +2221,17 @@ nachricht: [nachricht]
       window.scrollTo(0, Math.max(0, fehlerBox.getBoundingClientRect().top + window.pageYOffset - 100));
       return;
     }
+    /* N26-11: Kauftext geändert, Kaufwerte noch gesetzt – einmal nachfragen; danach gilt der Text, die Einzelwerte entfallen */
+    if (!f.length && kaufTextGeaendert()) {
+      kaufwerteWeg(); merk('w');
+      if (!kaufBestaetigt) {
+        kaufBestaetigt = true; e.preventDefault(); e.stopImmediatePropagation();
+        var hk = document.createElement('b'); hk.textContent = S.kauf; fehlerBox.appendChild(hk); fehlerBox.hidden = false;
+        var nk = feld('nachricht'); if (nk) { (nk.closest('.feld') || nk).classList.add('bf5-fehlt'); }
+        window.scrollTo(0, Math.max(0, fehlerBox.getBoundingClientRect().top + window.pageYOffset - 100));
+        return;
+      }
+    }
     if (!f.length) { return; }
     e.preventDefault(); e.stopImmediatePropagation();
     var b = document.createElement('b'); b.textContent = S.titel; fehlerBox.appendChild(b);
@@ -2217,7 +2244,7 @@ nachricht: [nachricht]
   form.addEventListener('reset', function () {
     /* N21-14: Zurücksetzen (auch durch CF7 nach dem Senden) beginnt eine neue Anfrage: kein Instrumentbezug, keine
        Kaufwerte aus der vorigen Anfrage (sonst stellt der Browser die Werte aus der Adresse wieder her) */
-    setTimeout(function () { qa('input[name="bestellung-art"]').forEach(function (r) { r.checked = false; }); bezugLoesen(true); startName = ''; altTeile = []; altBestaetigt = false; if (feld('quelle')) { feld('quelle').value = 'kontaktseite'; } iOffen = false; aktualisiere(); }, 0);
+    setTimeout(function () { qa('input[name="bestellung-art"]').forEach(function (r) { r.checked = false; }); bezugLoesen(true); startName = ''; try { sessionStorage.removeItem(SKEY); } catch (x) {} startAuto = ''; kaufBestaetigt = false; altTeile = []; altBestaetigt = false; if (feld('quelle')) { feld('quelle').value = 'kontaktseite'; } iOffen = false; aktualisiere(); }, 0);
   });
   window.bfb1 = { art: art, setzeArt: function (c) { setzeArt(c); aktualisiere(); }, pruefe: function () { fehlerAus(); return pruefe().map(function (x) { return x[1]; }); }, wert: wert };
 })();
