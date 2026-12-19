@@ -15,6 +15,15 @@
      /kontakt/?wahl=inzahlungnahme&instrument=… (Instrument aus dem Bestand) · /kontakt/?wahl=kommission
      Karte (Google) über den Content-Blocker von Borlabs: lädt erst nach Zustimmung, Widerruf über Borlabs.
      Termin: /kontakt/?anlass=termin (Header/Footer v13) öffnet „Bestellung, Beratung & Termin“ mit „Beratung“.
+     ind-v12 (19.12.2026): Skript bestellung-1 nach Nachprüfung 21 der Plugins (N21-14): Zurücksetzen, „ändern“ und
+     „Beratung“ lösen Instrumentkennung bzw. Kaufwerte (Stimmung, Saitensatz, Gauge, Ratenzahlung); sonst unverändert.
+     ind-v13 (19.12.2026): Skript bestellung-1 nach Nachprüfung 22 (N22-15): anderer Instrumentname löst Kaufwerte auch
+     ohne Kennung; der automatisch erzeugte Kauftext wird bei Instrumentwechsel und „Beratung“ entfernt. Das Skript steht
+     jetzt in einem eigenen Skriptblock (sonst über 40 KB und vom Einbau ausgelagert); sonst unverändert.
+     ind-v14 (19.12.2026): Nachprüfung 23 – N23-15 Terminvorbelegung („Termin vereinbaren“ in Kopf und Fuß) läuft nach dem
+     Skript bestellung-1; N23-16 Kennung ohne Startnamen wird beim Eintippen eines Instruments gelöst, ein bearbeiteter
+     Kauftext des vorigen Instruments führt vor dem Senden zu einem Hinweis (Felix 19.12.: Hinweis, eigene Texte bleiben).
+     ind-v15 (19.12.2026): Nachprüfung 24 – N24-20 der Hinweis erkennt auch gekürzte Reste des Kauftexts (je drei Wörter).
      ============================================================ -->
 <style>
 
@@ -1971,7 +1980,60 @@ nachricht: [nachricht]
     pruefe: function (id) { fehlerAus(); aktualisiere(); return pruefe(id).map(function (x) { return x[1]; }); },
     code: code, codes: codes, wert: wert };
 })();
-/* bestellung-1 · Seitenskript zum CF7-Formular „Bestellung & Beratung“ (DE/EN) auf der Kontaktseite · Stand 06.12.2026 (Prüfbericht Header/Footer/Kontakt: F06, F07; Nachprüfung: N01)
+
+
+/* Kontakt ind-v2 · Auswahl des Anliegens und Adressparameter. Ohne Parameter ist nichts gewählt (Regel 21). */
+(function () {
+  var root = document.getElementById('bf-kontakt'); if (!root) { return; }
+  var knoepfe = [].slice.call(root.querySelectorAll('.wahl-k'));
+  var leer = document.getElementById('bfk-wahl-leer');
+  function waehle(w, rollen) {
+    knoepfe.forEach(function (k) { k.setAttribute('aria-pressed', k.getAttribute('data-wahl') === w ? 'true' : 'false'); });
+    [].forEach.call(root.querySelectorAll('.wahl-panel'), function (p) {
+      p.hidden = p.id !== (w === 'bestellung' ? 'bfk-bestellung' : 'bfk-handel');
+    });
+    if (leer) { leer.hidden = true; }
+    if (rollen) {
+      var z = root.querySelector('.wahl'); z = z && z.closest('section');   /* EN: Sprungmarke heißt dort anders */
+      if (z) { window.scrollTo(0, Math.max(0, z.getBoundingClientRect().top + window.pageYOffset - 80)); }
+    }
+  }
+  knoepfe.forEach(function (k) { k.addEventListener('click', function () { waehle(k.getAttribute('data-wahl'), false); }); });
+  var p; try { p = new URLSearchParams(location.search); } catch (e) { return; }
+  var w = p.get('wahl');
+  /* Termin (Header/Footer v13, Prüfbericht 06.12., F10): „Bestellung, Beratung & Termin“ mit „Beratung“ und einem Satz
+     in der Nachricht, den man ändern kann. Außerdem: art=… ohne wahl öffnet ebenfalls „Bestellung“. */
+  var termin = p.get('anlass') === 'termin';
+  if (!w && (termin || p.get('art') === 'kaufanfrage' || p.get('art') === 'beratung')) { w = 'bestellung'; }
+  /* ind-v14 (Nachprüfung 23, N23-15): Das Skript bestellung-1 steht in einem eigenen Block nach diesem; die Vorbelegung
+     läuft deshalb erst, wenn es bereitsteht (window.bfb1) */
+  function terminVorbelegen() {
+    if (!window.bfb1) { return; }
+    var sp = root.querySelector('.bf-bestellung input[name="sprache"]'), en = sp && sp.value === 'en';
+    if (!window.bfb1.art()) { window.bfb1.setzeArt('beratung'); }
+    var n = root.querySelector('.bf-bestellung [name="nachricht"]');
+    if (n && !n.value) { n.value = en ? 'I would like to book an appointment at the showroom.' : 'Ich möchte einen Termin im Showroom vereinbaren.'; }
+  }
+  if (termin && w === 'bestellung') {
+    if (window.bfb1) { terminVorbelegen(); }
+    else if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', terminVorbelegen); }
+    else { setTimeout(terminVorbelegen, 0); }
+  }
+  if (w === 'bestellung' || w === 'inzahlungnahme' || w === 'kommission') {
+    var k = root.querySelector('.wahl-k[data-wahl="' + w + '"]');
+    if (k) { k.click(); }
+    /* Instrument aus dem Bestand bei der Inzahlungnahme (Link von der Artikelseite) */
+    var instr = p.get('instrument');
+    if (w === 'inzahlungnahme' && instr) {
+      var g = root.querySelector('.bf-handel [name="gegeninstrument"]');
+      if (g && !g.value) { g.value = String(instr).slice(0, 300); }
+    }
+    setTimeout(function () { waehle(w, true); }, 60);
+  }
+})();
+</script>
+<script>/* bestellung-1 · eigener Block seit Kontakt ind-v13 (Einbau lagert Skripte über 40 KB aus) */
+/* bestellung-1 · Seitenskript zum CF7-Formular „Bestellung & Beratung“ (DE/EN) auf der Kontaktseite · Stand 19.12.2026 (Prüfbericht Header/Footer/Kontakt: F06, F07; Nachprüfung: N01; Nachprüfung 21–24 der Plugins: N21-14, N22-15, N23-16, N24-20)
    Feldtabelle: bigfoot-betrieb, docs/formulare/bestellung-1/bestellung-1-feldtabelle.md (4.12.2026).
    Gilt nur im Bereich .bf-bestellung (die Artikelseite hat ihr eigenes Skript im Plugin „Bigfoot Artikelseite“).
    Adresse: art=kaufanfrage|beratung, instrument=…, nachricht=…, artikel=BFG…, quelle=…, ratenzahlung_interesse=…,
@@ -1985,11 +2047,15 @@ nachricht: [nachricht]
   var sp = (form.querySelector('input[name="sprache"]') || {}).value === 'en' ? 'en' : 'de';
   var ART = ['kaufanfrage', 'beratung'];
   var VERSTECKT = ['artikel', 'quelle', 'ratenzahlung_interesse', 'setup_stimmung', 'setup_saitensatz', 'zubehoer_gauge'];
+  /* N21-14 (19.12.2026): Kaufwerte hängen an genau dem Instrument der Artikelseite und an der Kaufanfrage */
+  var KAUFWERTE = ['ratenzahlung_interesse', 'setup_stimmung', 'setup_saitensatz', 'zubehoer_gauge'];
   var S = {
     de: { titel: 'Bitte noch ergänzen:', art: 'Was möchtest Du?', vorname: 'Vorname', nachname: 'Nachname',
-      email: 'E-Mail (gültige Adresse)', nachricht: 'Deine Nachricht (bei „Beratung & Fragen“)', datenschutz: 'Datenschutzerklärung bestätigen', es: 'Es geht um: ', aendern: 'ändern' },
+      email: 'E-Mail (gültige Adresse)', nachricht: 'Deine Nachricht (bei „Beratung & Fragen“)', datenschutz: 'Datenschutzerklärung bestätigen', es: 'Es geht um: ', aendern: 'ändern',
+      alt: 'Deine Nachricht enthält noch Angaben zum vorherigen Instrument (z. B. Setup, Summe, Ratenzahlung) – bitte prüfen. Zum Senden ohne Änderung noch einmal auf „Senden“ klicken.' },
     en: { titel: 'Please complete:', art: 'What would you like?', vorname: 'First name', nachname: 'Last name',
-      email: 'Email (valid address)', nachricht: 'Your message (for “Advice & questions”)', datenschutz: 'Confirm the privacy policy', es: 'Instrument: ', aendern: 'change' }
+      email: 'Email (valid address)', nachricht: 'Your message (for “Advice & questions”)', datenschutz: 'Confirm the privacy policy', es: 'Instrument: ', aendern: 'change',
+      alt: 'Your message still contains details of the previous instrument (e.g. setup, total, instalments) – please check. To send it unchanged, click “Send” again.' }
   }[sp];
 
   function q(sel) { return form.querySelector(sel); }
@@ -2011,6 +2077,38 @@ nachricht: [nachricht]
     VERSTECKT.forEach(function (n) { var e = feld(n); if (e && !e.value && aus(n)) { e.value = aus(n); } });
   }
   if (feld('quelle') && !feld('quelle').value) { feld('quelle').value = 'kontaktseite'; }
+  var startName = wert('instrument-interesse');   // Name, zu dem Kennung und Kaufwerte gehören
+  /* N22-15: der von der Artikelseite erzeugte Kauftext (Setup, Summe, Ratenwunsch) gehört zum ersten Instrument und zur
+     Kaufanfrage; er wird getrennt vom eigenen Text der Person behandelt */
+  var autoText = (aus('art') === 'kaufanfrage' || /^Setup-Wunsch:/.test(aus('nachricht'))) ? aus('nachricht').trim() : '';
+  if (autoText && wert('nachricht').indexOf(autoText) === 0) { autoText = wert('nachricht'); }   // ganze Vorbelegung (auch über 300 Zeichen)
+  /* N23-16: Teile des Kauftexts, an denen er sich auch nach einer Bearbeitung noch erkennen lässt */
+  var altTeile = [], altBestaetigt = false;
+  function teile(t) {
+    var abschnitte = String(t || '').split(/\s*(?:·|—|\n|\.\s)\s*/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length >= 8; });
+    /* N24-20: auch gekürzte Reste – je drei aufeinanderfolgende Wörter eines Abschnitts (mindestens 12 Zeichen) */
+    var w = String(t || '').split(/\s*(?:·|—|\n)\s*/).map(function (a) { return a.trim().split(/\s+/); });
+    w.forEach(function (ws) { for (var i = 0; i + 2 < ws.length; i++) { var g = ws.slice(i, i + 3).join(' ').replace(/[.,]+$/, ''); if (g.length >= 12 && abschnitte.indexOf(g) < 0) abschnitte.push(g); } });
+    return abschnitte;
+  }
+  function altReste() { var v = wert('nachricht'); return altTeile.filter(function (t) { return v.indexOf(t) > -1; }); }
+  function autoTextWeg() {
+    var e = feld('nachricht'); if (!e || !autoText) { autoText = ''; return; }
+    var v = String(e.value || '');
+    if (v.trim() === autoText) { e.value = ''; } else if (v.indexOf(autoText) > -1) { e.value = v.replace(autoText, '').replace(/^\s+|\s+$/g, ''); }
+    else { altTeile = teile(autoText); altBestaetigt = false; }   // bearbeitet: nicht still ändern, vor dem Senden fragen
+    autoText = '';
+  }
+  function bezugLoesen(auchKennung) {
+    if (auchKennung) { var k = feld('artikel'); if (k) { k.value = ''; } }
+    KAUFWERTE.forEach(function (n) { var e = feld(n); if (e) { e.value = ''; } });
+    autoTextWeg();
+  }
+  /* N23-16: Kennung oder Kaufwerte ohne Startnamen (unvollständige Adresse): jedes eingegebene Instrument ist ein anderes */
+  function bezugDa() { return !!wert('artikel') || KAUFWERTE.some(function (n) { return !!wert(n); }) || !!autoText; }
+  function anderesInstrument() { return startName ? wert('instrument-interesse') !== startName : (!!wert('instrument-interesse') && bezugDa()); }
+  var instEl = feld('instrument-interesse');
+  if (instEl) { instEl.addEventListener('input', function () { if (anderesInstrument()) { bezugLoesen(true); } }); }
 
   /* Instrument aus der Artikelseite (Prüfbericht 06.12., F06): Das Feld wird nur ausgeblendet, wenn mit der Artikelkennung
      auch ein Instrumentname kommt; der steht dann sichtbar da, mit „ändern“. Kennung ohne Namen: Feld bleibt sichtbar.
@@ -2025,7 +2123,7 @@ nachricht: [nachricht]
      Instrumente in einer Anfrage mit (Freitext neu, Kennung alt). Der bisherige Name bleibt im Feld zum Ändern stehen. */
   iKnopf.addEventListener('click', function () {
     iOffen = true;
-    var k = feld('artikel'); if (k) { k.value = ''; }
+    bezugLoesen(true);   // N21-14: mit der Kennung auch Stimmung, Saitensatz, Gauge und Ratenzahlung
     aktualisiere(); var e = feld('instrument-interesse'); if (e) { e.focus(); }
   });
   function aktualisiere() {
@@ -2037,7 +2135,10 @@ nachricht: [nachricht]
     if (iFeld) { iFeld.hidden = fest; }
     iZeile.hidden = !fest; iText.textContent = fest ? S.es + name : '';
   }
-  form.addEventListener('change', aktualisiere);
+  form.addEventListener('change', function (e) {
+    if (e.target && e.target.name === 'bestellung-art' && art() === 'beratung') { bezugLoesen(false); }   // N21-14: Beratung ohne Kaufwerte
+    aktualisiere();
+  });
   aktualisiere();
 
   /* Hilfstechniken (Prüfbericht 06.12., F07): Auswahlgruppe mit ihrer Frage als Namen */
@@ -2067,8 +2168,19 @@ nachricht: [nachricht]
     return f;
   }
   form.addEventListener('submit', function (e) {
+    /* N21-14: Name und Kennung gehören zusammen – anderer Name → Kennung und Kaufwerte weg; Beratung → keine Kaufwerte */
+    if (anderesInstrument()) { bezugLoesen(true); }   // N22-15: auch ohne Kennung
+    if (art() !== 'kaufanfrage') { bezugLoesen(false); }
     fehlerAus(); aktualisiere();
     var f = pruefe();
+    /* N23-16: bearbeiteter Kauftext des vorigen Instruments – einmal nachfragen, eigene Texte bleiben stehen */
+    if (!f.length && !altBestaetigt && altReste().length) {
+      altBestaetigt = true; e.preventDefault(); e.stopImmediatePropagation();
+      var h = document.createElement('b'); h.textContent = S.alt; fehlerBox.appendChild(h); fehlerBox.hidden = false;
+      var n = feld('nachricht'); if (n) { (n.closest('.feld') || n).classList.add('bf5-fehlt'); try { n.focus({ preventScroll: true }); } catch (x) {} }
+      window.scrollTo(0, Math.max(0, fehlerBox.getBoundingClientRect().top + window.pageYOffset - 100));
+      return;
+    }
     if (!f.length) { return; }
     e.preventDefault(); e.stopImmediatePropagation();
     var b = document.createElement('b'); b.textContent = S.titel; fehlerBox.appendChild(b);
@@ -2079,52 +2191,11 @@ nachricht: [nachricht]
     try { f[0][0].focus({ preventScroll: true }); } catch (x) {}
   }, true);
   form.addEventListener('reset', function () {
-    setTimeout(function () { qa('input[name="bestellung-art"]').forEach(function (r) { r.checked = false; }); if (!feld('quelle').value) { feld('quelle').value = 'kontaktseite'; } iOffen = false; aktualisiere(); }, 0);
+    /* N21-14: Zurücksetzen (auch durch CF7 nach dem Senden) beginnt eine neue Anfrage: kein Instrumentbezug, keine
+       Kaufwerte aus der vorigen Anfrage (sonst stellt der Browser die Werte aus der Adresse wieder her) */
+    setTimeout(function () { qa('input[name="bestellung-art"]').forEach(function (r) { r.checked = false; }); bezugLoesen(true); startName = ''; altTeile = []; altBestaetigt = false; if (feld('quelle')) { feld('quelle').value = 'kontaktseite'; } iOffen = false; aktualisiere(); }, 0);
   });
   window.bfb1 = { art: art, setzeArt: function (c) { setzeArt(c); aktualisiere(); }, pruefe: function () { fehlerAus(); return pruefe().map(function (x) { return x[1]; }); }, wert: wert };
-})();
-
-
-/* Kontakt ind-v2 · Auswahl des Anliegens und Adressparameter. Ohne Parameter ist nichts gewählt (Regel 21). */
-(function () {
-  var root = document.getElementById('bf-kontakt'); if (!root) { return; }
-  var knoepfe = [].slice.call(root.querySelectorAll('.wahl-k'));
-  var leer = document.getElementById('bfk-wahl-leer');
-  function waehle(w, rollen) {
-    knoepfe.forEach(function (k) { k.setAttribute('aria-pressed', k.getAttribute('data-wahl') === w ? 'true' : 'false'); });
-    [].forEach.call(root.querySelectorAll('.wahl-panel'), function (p) {
-      p.hidden = p.id !== (w === 'bestellung' ? 'bfk-bestellung' : 'bfk-handel');
-    });
-    if (leer) { leer.hidden = true; }
-    if (rollen) {
-      var z = root.querySelector('.wahl'); z = z && z.closest('section');   /* EN: Sprungmarke heißt dort anders */
-      if (z) { window.scrollTo(0, Math.max(0, z.getBoundingClientRect().top + window.pageYOffset - 80)); }
-    }
-  }
-  knoepfe.forEach(function (k) { k.addEventListener('click', function () { waehle(k.getAttribute('data-wahl'), false); }); });
-  var p; try { p = new URLSearchParams(location.search); } catch (e) { return; }
-  var w = p.get('wahl');
-  /* Termin (Header/Footer v13, Prüfbericht 06.12., F10): „Bestellung, Beratung & Termin“ mit „Beratung“ und einem Satz
-     in der Nachricht, den man ändern kann. Außerdem: art=… ohne wahl öffnet ebenfalls „Bestellung“. */
-  var termin = p.get('anlass') === 'termin';
-  if (!w && (termin || p.get('art') === 'kaufanfrage' || p.get('art') === 'beratung')) { w = 'bestellung'; }
-  if (termin && w === 'bestellung' && window.bfb1) {
-    var sp = root.querySelector('.bf-bestellung input[name="sprache"]'), en = sp && sp.value === 'en';
-    if (!window.bfb1.art()) { window.bfb1.setzeArt('beratung'); }
-    var n = root.querySelector('.bf-bestellung [name="nachricht"]');
-    if (n && !n.value) { n.value = en ? 'I would like to book an appointment at the showroom.' : 'Ich möchte einen Termin im Showroom vereinbaren.'; }
-  }
-  if (w === 'bestellung' || w === 'inzahlungnahme' || w === 'kommission') {
-    var k = root.querySelector('.wahl-k[data-wahl="' + w + '"]');
-    if (k) { k.click(); }
-    /* Instrument aus dem Bestand bei der Inzahlungnahme (Link von der Artikelseite) */
-    var instr = p.get('instrument');
-    if (w === 'inzahlungnahme' && instr) {
-      var g = root.querySelector('.bf-handel [name="gegeninstrument"]');
-      if (g && !g.value) { g.value = String(instr).slice(0, 300); }
-    }
-    setTimeout(function () { waehle(w, true); }, 60);
-  }
 })();
 </script>
 <!-- bigfoot-kontakt-ind-v3.html: aus bigfoot-kontakt-ind-v2.html, Formularskript bestellung-1 neu (Nachprüfung Header/Footer/Kontakt 06.12.2026: N01) -->
