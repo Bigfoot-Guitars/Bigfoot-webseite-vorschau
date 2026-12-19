@@ -26,6 +26,7 @@
      ind-v15 (19.12.2026): Nachprüfung 24 – N24-20 der Hinweis erkennt auch gekürzte Reste des Kauftexts (je drei Wörter).
      ind-v16 (19.12.2026): Nachprüfung 25 – N25-04 nach „Zurück“ im Browser passt die Anzeige zum wiederhergestellten Instrument; widersprechen sich Anzeige und Feld beim Senden, wird erst nachgefragt. N25-08 Reste vor einem Doppelpunkt werden erkannt.
      ind-v17 (19.12.2026): Nachprüfung 26 – N26-05 nach „Zurück“ bleiben aufgehobene Kennung und Kaufwerte aufgehoben; N26-11 wird der vorbelegte Kauftext geändert, fragt das Formular einmal nach und schickt dann nur den Text (ohne die ursprünglichen Einzelwerte).
+     ind-v18 (19.12.2026): Nachprüfung 27 – N27-06 der Merkzettel für aufgehobene Kennung und Kaufwerte gilt je Verlaufseintrag (zwei Aufrufe derselben Adresse bleiben getrennt).
      ============================================================ -->
 <style>
 
@@ -2032,7 +2033,7 @@ nachricht: [nachricht]
 })();
 </script>
 <script>/* bestellung-1 · eigener Block seit Kontakt ind-v13 (Einbau lagert Skripte über 40 KB aus) */
-/* bestellung-1 · Seitenskript zum CF7-Formular „Bestellung & Beratung“ (DE/EN) auf der Kontaktseite · Stand 19.12.2026 (Prüfbericht Header/Footer/Kontakt: F06, F07; Nachprüfung: N01; Nachprüfung 21–26 der Plugins: N21-14, N22-15, N23-16, N25-04, N25-08, N26-05, N26-11, N24-20)
+/* bestellung-1 · Seitenskript zum CF7-Formular „Bestellung & Beratung“ (DE/EN) auf der Kontaktseite · Stand 19.12.2026 (Prüfbericht Header/Footer/Kontakt: F06, F07; Nachprüfung: N01; Nachprüfung 21–27 der Plugins: N21-14, N22-15, N23-16, N25-04, N25-08, N26-05, N26-11, N27-06, N24-20)
    Feldtabelle: bigfoot-betrieb, docs/formulare/bestellung-1/bestellung-1-feldtabelle.md (4.12.2026).
    Gilt nur im Bereich .bf-bestellung (die Artikelseite hat ihr eigenes Skript im Plugin „Bigfoot Artikelseite“).
    Adresse: art=kaufanfrage|beratung, instrument=…, nachricht=…, artikel=BFG…, quelle=…, ratenzahlung_interesse=…,
@@ -2089,9 +2090,16 @@ nachricht: [nachricht]
   var startAuto = autoText, kaufBestaetigt = false;
   /* N26-05: einmal aufgehobene Zuordnungen (Kennung, Kaufwerte) merkt sich die Seite für „Zurück“ im Browser – der Browser
      bzw. die Vorbelegung aus der Adresse brächte sie sonst zurück. Bei einem neuen Aufruf der Seite gilt die Adresse. */
-  var SKEY = 'bfb1:' + location.pathname + location.search, zurueckNav = false;
+  /* N27-06: Merkzettel je Verlaufseintrag (eigene Kennung in history.state), nicht je Adresse – zwei Aufrufe derselben
+     Adresse sind zwei getrennte Entwürfe */
+  var eintrag = '', zurueckNav = false;
   try { var nav = performance.getEntriesByType('navigation')[0]; zurueckNav = !!nav && nav.type === 'back_forward'; } catch (e) {}
-  try { if (!zurueckNav) { sessionStorage.removeItem(SKEY); } } catch (e) {}
+  try { if (zurueckNav) { eintrag = (history.state && history.state.bfb1) || ''; } } catch (e) {}   // nur bei Rückkehr über den Verlauf
+  if (!eintrag) {
+    eintrag = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    try { var st = (history.state && typeof history.state === 'object') ? history.state : {}; var neu = {}; for (var sk in st) { neu[sk] = st[sk]; } neu.bfb1 = eintrag; history.replaceState(neu, ''); } catch (e) {}
+  }
+  var SKEY = 'bfb1:' + eintrag;
   function merk(x) { try { var v = JSON.parse(sessionStorage.getItem(SKEY) || '{}'); v[x] = 1; sessionStorage.setItem(SKEY, JSON.stringify(v)); } catch (e) {} }
   function gemerkt() { try { return JSON.parse(sessionStorage.getItem(SKEY) || '{}'); } catch (e) { return {}; } }
   function kaufwerteWeg() { KAUFWERTE.forEach(function (n) { var e = feld(n); if (e) { e.value = ''; } }); }
@@ -2155,7 +2163,7 @@ nachricht: [nachricht]
      weg, Feld sichtbar. */
   function abgleichen() {
     if (startName && wert('instrument-interesse') !== startName && !iOffen) { iOffen = true; bezugLoesen(true); }
-    if (zurueckNav) { var g = gemerkt(); if (g.k) { var k = feld('artikel'); if (k) { k.value = ''; } iOffen = true; } if (g.w) { kaufwerteWeg(); } }   // N26-05
+    var g = gemerkt(); if (g.k) { var k = feld('artikel'); if (k) { k.value = ''; } iOffen = true; } if (g.w) { kaufwerteWeg(); }   // N26-05, N27-06
     aktualisiere();
   }
   window.addEventListener('pageshow', abgleichen);
