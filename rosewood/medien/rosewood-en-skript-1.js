@@ -6,6 +6,3 @@ if(!/(^|\.)bigfoot-guitars\.de$/.test(location.hostname)){ /* Vorschau ausserhal
   var BF_FOTOS={'rio-griffbrett-16x9':'medien/rosewood-02.webp','rio-holzstruktur-16x9':'medien/rosewood-03.webp'};
   Array.prototype.forEach.call(document.images,function(img){Object.keys(BF_FOTOS).forEach(function(k){if(img.src.indexOf(k)!==-1){img.src=BF_FOTOS[k];}});});
 }
-(function(){var f=document.getElementById('bf-master-form');if(!f){return;}
-  f.addEventListener('submit',function(e){e.preventDefault();
-    document.getElementById('bf-master-status').textContent='Preview: on the live site, Contact Form 7 sends this enquiry.';});})();

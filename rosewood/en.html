@@ -317,6 +317,159 @@ margin-right:14px;border-radius:var(--r-pill);background:transparent;color:var(-
 #bf-rosewood .hero .bild{position:relative;inset:auto;width:100%;aspect-ratio:4/3;max-height:56vh}
 #bf-rosewood .hero .bild::after{background:linear-gradient(180deg,rgba(27,25,23,0) 70%,var(--hero-grund) 100%)}
 #bf-rosewood .hero .inhalt{padding:28px 0 64px}}
+/* ===== rosewood-2: geführtes Anfrageformular (aus seiten/backstage/formulare/rosewood-2) ===== */
+/* rosewood-2 · Formular-CSS, erzeugt von werkzeuge/rosewood2_cf7.py (22.12.2026) aus werkstatt-4/-5; alles unter #bf-rosewood-form .bf-rosewood */
+/* werkstatt-4: Ergänzung zum Seiten-CSS der Werkstattseite (ind-v3). Passt die Ausgabe von Contact Form 7
+   an das bestehende Formular an. Alles unter #bf-rosewood-form .bf-rosewood .bf4, damit nichts anderes betroffen ist. */
+#bf-rosewood-form .bf-rosewood .bf4 [hidden]{display:none!important}
+#bf-rosewood-form .bf-rosewood .bf4 .wpcf7-form-control-wrap{display:block}
+#bf-rosewood-form .bf-rosewood .bf4 .feld select{appearance:auto}
+#bf-rosewood-form .bf-rosewood .bf4 .bs-sub{margin:0}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-breit{grid-column:1/-1;max-width:none;margin:-10px 0 0}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-lbl{font-size:14px;font-weight:600;color:var(--ink)}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-lbl small{font-weight:400;color:var(--muted);font-size:13.5px;margin-left:6px}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-lbl b,#bf-rosewood-form .bf-rosewood .bf4 .bf4-adr-stern{color:var(--bf-dunkel);font-weight:600}
+/* Auswahllisten von CF7 wie .check der Seite */
+#bf-rosewood-form .bf-rosewood .bf4 .wpcf7-radio,#bf-rosewood-form .bf-rosewood .bf4 .wpcf7-checkbox,#bf-rosewood-form .bf-rosewood .bf4 .wpcf7-acceptance{display:flex;flex-wrap:wrap;gap:8px 20px}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-senkrecht .wpcf7-radio{flex-direction:column}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-spalten .wpcf7-checkbox,#bf-rosewood-form .bf-rosewood .bf4 .bf4-elek .wpcf7-checkbox{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+@media(max-width:640px){#bf-rosewood-form .bf-rosewood .bf4 .bf4-spalten .wpcf7-checkbox,#bf-rosewood-form .bf-rosewood .bf4 .bf4-elek .wpcf7-checkbox{grid-template-columns:1fr}}
+#bf-rosewood-form .bf-rosewood .bf4 .wpcf7-list-item{margin:0}
+#bf-rosewood-form .bf-rosewood .bf4 .wpcf7-list-item label{display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:400;color:var(--muted);cursor:pointer;padding:0}
+#bf-rosewood-form .bf-rosewood .bf4 .feld .wpcf7-list-item input{flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;padding:0;border:0;accent-color:var(--bf-dunkel)}
+#bf-rosewood-form .bf-rosewood .bf4 .wpcf7-list-item input:checked+.wpcf7-list-item-label{color:var(--ink)}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-preis{color:var(--ink);font-weight:600;white-space:nowrap}
+/* Besonderheiten: Bezeichnung links, ja/nein/weiß nicht rechts */
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-bes{display:grid;grid-template-columns:190px 1fr;gap:6px 14px;align-items:center;padding:4px 0;border-bottom:1px solid var(--soft)}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-bes>span:first-child{font-size:15px;color:var(--ink)}
+@media(max-width:560px){#bf-rosewood-form .bf-rosewood .bf4 .bf4-bes{grid-template-columns:1fr}}
+/* Instrumente */
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-instrumente{gap:18px}
+#bf-rosewood-form .bf-rosewood .bf4 fieldset.bf4-instr{border:1.5px solid var(--line);border-radius:var(--r-field);padding:18px 22px 22px;margin:0;min-width:0;background:#fff}
+#bf-rosewood-form .bf-rosewood .bf4 fieldset.bf4-instr legend{padding:0 8px;margin-left:-8px}
+#bf-rosewood-form .bf-rosewood .bf4 fieldset.bf4-instr[hidden]{display:none}
+#bf-rosewood-form .bf-rosewood .bf4 fieldset.bf4-instr{position:relative}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-weg{position:absolute;right:22px;top:16px}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-elek[hidden]{display:none}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-plus{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-plus[hidden]{display:none}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-plus .upl-hinweis{max-width:52ch}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-link{font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;background:none;border:0;cursor:pointer;padding:0}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-link:hover{color:var(--bf-dunkel)}
+/* Freigabebetrag */
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-betrag{display:flex;align-items:center;gap:10px;padding-left:28px;font-size:15px;color:var(--muted)}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-betrag label{font-size:14px;font-weight:400;color:var(--muted)}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-betrag .wpcf7-form-control-wrap{display:inline-block}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-betrag input{width:110px;padding:8px 12px}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-betrag input:disabled{background:var(--soft);color:var(--muted)}
+/* Fotos: eine Zeile je Datei, die nächste erscheint nach der Auswahl */
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-foto[hidden]{display:none}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-foto input[type=file]{position:static;width:100%;height:auto;margin:0;padding:10px 14px;border:1.5px dashed var(--line);border-radius:var(--r-field);background:#fff;font-size:15px;clip:auto;clip-path:none;opacity:1;overflow:visible;white-space:normal}
+#bf-rosewood-form .bf-rosewood .bf4 .upl .upl-hinweis{max-width:70ch}
+/* Datenschutz */
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-ds .wpcf7-list-item-label{color:var(--muted)}
+#bf-rosewood-form .bf-rosewood .bf4 .bf4-ds a{color:var(--bf-dunkel)}
+/* Fehler und Meldungen (CF7 und Seitenskript) */
+#bf-rosewood-form .bf-rosewood .bf4 [aria-invalid=true]:not([type=radio]):not([type=checkbox]){border-color:#B3261E}
+#bf-rosewood-form .bf-rosewood .bf4 .wpcf7-not-valid-tip,#bf-rosewood-form .bf-rosewood .bf4 .bf4-fehler{display:block;color:#B3261E;font-size:13.5px;margin-top:4px}
+#bf-rosewood-form .bf-rosewood .wpcf7-response-output{margin:18px 0 0;padding:12px 16px;border:1.5px solid var(--line);border-radius:var(--r-field);font-size:15px;color:var(--ink)}
+#bf-rosewood-form .bf-rosewood .wpcf7-response-output:empty{display:none}
+#bf-rosewood-form .bf-rosewood .wpcf7 form.invalid .wpcf7-response-output,#bf-rosewood-form .bf-rosewood .wpcf7 form.failed .wpcf7-response-output{border-color:#B3261E}
+#bf-rosewood-form .bf-rosewood .wpcf7 form.sent .wpcf7-response-output{border-color:var(--bf-dunkel)}
+#bf-rosewood-form .bf-rosewood .bf4 .form-status.fehler{color:#B3261E}
+#bf-rosewood-form .bf-rosewood .bf4 .wpcf7-spinner{margin:0 0 0 8px}
+#bf-rosewood-form .bf-rosewood .bf4 .senden-zeile p{margin:0;display:contents}
+/* Absendeknopf von CF7 (input) wie .pill.p1.gross, nicht wie ein Eingabefeld */
+#bf-rosewood-form .bf-rosewood .bf4 .senden-zeile input[type=submit]{width:auto;border:0;border-radius:var(--r-pill,999px);padding:14px 28px;font-size:17px;font-weight:600;cursor:pointer;background:var(--bf-dunkel);color:#fff}
+#bf-rosewood-form .bf-rosewood .bf4 .senden-zeile input[type=submit]:hover{background:#1E2625}
+#bf-rosewood-form .bf-rosewood .bf4 .senden-zeile input[type=submit]:disabled{opacity:.6;cursor:default}
+
+/* werkstatt-5: Ergänzung zu werkstatt-4-formular.css (beide einbinden). Kacheln, Knöpfe, Schritte. */
+#bf-rosewood-form .bf-rosewood .bf5{max-width:760px}
+#bf-rosewood-form .bf-rosewood .bf5 [hidden]{display:none!important}
+#bf-rosewood-form .bf-rosewood .bf5-kopf{display:flex;align-items:center;gap:16px;margin:0 0 18px}
+#bf-rosewood-form .bf-rosewood .bf5-stand{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+#bf-rosewood-form .bf-rosewood .bf5-leiste{display:flex;gap:6px;flex:1}
+#bf-rosewood-form .bf-rosewood .bf5-leiste i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+#bf-rosewood-form .bf-rosewood .bf5-leiste i.an{background:var(--bf-dunkel)}
+#bf-rosewood-form .bf-rosewood .bf5-seite{display:flex;flex-direction:column;gap:20px}
+#bf-rosewood-form .bf-rosewood .bf5-h{font-size:24px;line-height:1.25;margin:0;color:var(--ink);outline:none}
+#bf-rosewood-form .bf-rosewood .bf5-welches{color:var(--muted);font-weight:400}
+#bf-rosewood-form .bf-rosewood .bf5-hint{font-size:14px;color:var(--muted);margin:0;font-weight:400}
+#bf-rosewood-form .bf-rosewood .bf5 .feld>small.bf5-hint{margin-top:-4px}
+/* Kacheln (Mehrfach- oder Einfachauswahl mit Untertitel) */
+#bf-rosewood-form .bf-rosewood .bf5-kacheln .wpcf7-radio,#bf-rosewood-form .bf-rosewood .bf5-kacheln .wpcf7-checkbox{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){#bf-rosewood-form .bf-rosewood .bf5-kacheln .wpcf7-radio,#bf-rosewood-form .bf-rosewood .bf5-kacheln .wpcf7-checkbox{grid-template-columns:1fr}}
+#bf-rosewood-form .bf-rosewood .bf5-kacheln+.bf5-kacheln{margin-top:-10px}
+#bf-rosewood-form .bf-rosewood .bf5 .bf5-kacheln .wpcf7-list-item label,#bf-rosewood-form .bf-rosewood .bf5 .bf5-knoepfe .wpcf7-list-item label{position:relative;display:block;cursor:pointer}
+#bf-rosewood-form .bf-rosewood .bf5 .bf5-kacheln input,#bf-rosewood-form .bf-rosewood .bf5 .bf5-knoepfe input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+#bf-rosewood-form .bf-rosewood .bf5-kacheln .wpcf7-list-item-label{display:flex;flex-direction:column;gap:3px;min-height:64px;padding:14px 16px;border:1.5px solid var(--line);border-radius:var(--r-field);background:#fff;color:var(--ink)}
+#bf-rosewood-form .bf-rosewood .bf5-kacheln .wpcf7-list-item-label b{font-size:16px;font-weight:600}
+#bf-rosewood-form .bf-rosewood .bf5-kacheln .wpcf7-list-item-label small{font-size:13.5px;color:var(--muted)}
+/* Knöpfe (kurze Auswahl) */
+#bf-rosewood-form .bf-rosewood .bf5-knoepfe .wpcf7-radio,#bf-rosewood-form .bf-rosewood .bf5-knoepfe .wpcf7-checkbox,#bf-rosewood-form .bf-rosewood .bf5-mehrfach{display:flex!important;flex-wrap:wrap;gap:8px}
+#bf-rosewood-form .bf-rosewood .bf5-mehrfach .wpcf7-form-control-wrap{display:inline-block}
+#bf-rosewood-form .bf-rosewood .bf5-knoepfe .wpcf7-list-item-label{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:15px}
+/* gewählt / Fokus */
+#bf-rosewood-form .bf-rosewood .bf5 input:checked+.wpcf7-list-item-label{border-color:var(--bf-dunkel);background:var(--bf-dunkel);color:#fff}
+#bf-rosewood-form .bf-rosewood .bf5 input:checked+.wpcf7-list-item-label small{color:rgba(255,255,255,.8)}
+#bf-rosewood-form .bf-rosewood .bf5 input:focus-visible+.wpcf7-list-item-label{outline:2px solid var(--bf-dunkel);outline-offset:2px}
+#bf-rosewood-form .bf-rosewood .bf5-andere{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-width:320px}
+#bf-rosewood-form .bf-rosewood .bf5-andere label{font-size:14px;font-weight:400;color:var(--muted)}
+/* Fehler */
+#bf-rosewood-form .bf-rosewood .bf5-fehler{border:1.5px solid #B3261E;border-radius:var(--r-field);padding:12px 16px;color:#B3261E;font-size:15px;margin:0 0 18px;background:#fff}
+#bf-rosewood-form .bf-rosewood .bf5-fehler ul{margin:6px 0 0 18px;padding:0}
+#bf-rosewood-form .bf-rosewood .bf5-fehlt .wpcf7-list-item-label{border-color:#B3261E}
+/* Fotos, Noch ein Instrument, Danach */
+#bf-rosewood-form .bf-rosewood .bf5-fotos{display:flex;flex-direction:column;gap:8px}
+#bf-rosewood-form .bf-rosewood .bf5-noch{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--soft)}
+#bf-rosewood-form .bf-rosewood .bf5-danach{border:1.5px solid var(--line);border-radius:var(--r-field);padding:16px 20px;font-size:15px;color:var(--muted)}
+#bf-rosewood-form .bf-rosewood .bf5-danach b{color:var(--ink)}
+#bf-rosewood-form .bf-rosewood .bf5-danach ol{margin:8px 0 0 18px;padding:0;display:flex;flex-direction:column;gap:6px}
+#bf-rosewood-form .bf-rosewood .bf5-adresse{padding:0}
+/* Navigation */
+#bf-rosewood-form .bf-rosewood .bf5-nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+#bf-rosewood-form .bf-rosewood .bf5-nav [data-bf5-weiter],#bf-rosewood-form .bf-rosewood .bf5-senden{margin-left:auto}
+#bf-rosewood-form .bf-rosewood .bf5-senden input[type=submit]{width:auto;border:0;border-radius:999px;padding:14px 28px;font-size:17px;font-weight:600;cursor:pointer;background:var(--bf-dunkel);color:#fff}
+#bf-rosewood-form .bf-rosewood .bf5-senden .wpcf7-spinner{margin:0 0 0 8px}
+/* Seiten-CSS gibt jeder section großen Innenabstand; hier nicht */
+#bf-rosewood-form .bf-rosewood .bf5 section.bf5-seite{padding:0;margin:0;background:none}
+/* gewählte Kachel/Knopf: Schrift hell (schlägt die Regel aus werkstatt-4) */
+#bf-rosewood-form .bf-rosewood .bf5 .wpcf7-list-item input:checked+.wpcf7-list-item-label,#bf-rosewood-form .bf-rosewood .bf5 .wpcf7-list-item input:checked+.wpcf7-list-item-label b{color:#fff}
+#bf-rosewood-form .bf-rosewood .bf5 .wpcf7-list-item input:checked+.wpcf7-list-item-label small{color:rgba(255,255,255,.8)}
+
+/* 7.12.2026 (Felix): Kacheln einer Reihe gleich hoch, Preis rechts im Kopf und nie umbrochen; die erste PLEK-Kachel
+   (PLEK-Optimierung) ist der Normalfall und geht über die ganze Breite */
+#bf-rosewood-form .bf-rosewood .bf5-kacheln .wpcf7-list-item{display:flex;margin:0}
+#bf-rosewood-form .bf-rosewood .bf5 .bf5-kacheln .wpcf7-list-item label{display:flex;flex:1}
+#bf-rosewood-form .bf-rosewood .bf5-kacheln .wpcf7-list-item-label{flex:1}
+#bf-rosewood-form .bf-rosewood .bf5-kacheln .bf5-kk{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#bf-rosewood-form .bf-rosewood .bf5-kacheln .bf5-pr{white-space:nowrap;font-size:15px;font-weight:600;color:inherit}
+/* 7.12. 15:50: nur noch zwei PLEK-Kacheln (Optimierung, Referenz-Termin) – nebeneinander */
+#bf-rosewood-form .bf-rosewood .bf5-pfrei{margin:4px 0 22px;padding:16px;border-radius:var(--r-card);background:var(--soft,#F5F5F7)}
+#bf-rosewood-form .bf-rosewood .bf5-pfrei .bf5-kacheln .wpcf7-radio{grid-template-columns:1fr}
+#bf-rosewood-form .bf-rosewood .bf5-pfrei .bf5-kacheln{margin-top:10px}
+#bf-rosewood-form .bf-rosewood .bf5-pfrei .bf5-hint{display:block;margin-top:10px}
+
+/* 7.12.2026 (Felix): lange Schritte in Gruppen – kleine graue Überschrift, feine Linie und mehr Abstand zwischen den
+   Gruppen, die Fragen selbst etwas größer als die Antworten */
+#bf-rosewood-form .bf-rosewood .bf5 .bf5-gruppe{margin:14px 0 -6px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#bf-rosewood-form .bf-rosewood .bf5 .bf5-gruppe-1{margin-top:0;padding-top:0;border-top:0}
+#bf-rosewood-form .bf-rosewood .bf5 .bf5-seite .bf4-lbl,#bf-rosewood-form .bf-rosewood .bf5 .bf5-seite .feld>label{font-size:16px}
+#bf-rosewood-form .bf-rosewood .bf5 .grid>.bf5-gruppe{grid-column:1/-1}
+#bf-rosewood-form .bf-rosewood .bf5 .bf5-rueck,#bf-rosewood-form .bf-rosewood .bf5 .bf5-einst{display:flex;flex-direction:column;gap:20px}
+#bf-rosewood-form .bf-rosewood .bf5-zz{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
+
+/* rosewood-2: eigene Ergänzungen */
+#bf-rosewood-form .bf-rosewood .bfr2-zeug .wpcf7-form-control-wrap{display:block;margin-top:8px}
+#bf-rosewood-form .bf-rosewood .bf5-fotos{margin-top:26px}
+#bf-rosewood-form .bf-rosewood .bf5-hint a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* Seiten-CSS der Rio-Palisander-Seite setzt Beschriftungen als Spalte; hier wieder eine Zeile wie bei Werkstatt */
+#bf-rosewood-form .bf-rosewood .feld > label{display:block}
+#bf-rosewood-form .bf-rosewood .feld > label b{color:inherit}
+#bf-rosewood-form .bf-rosewood{padding:8px 0 0}
+#bf-rosewood-form .wrap > .hinweis{margin-top:28px}
 
 /* Einbau: Höhe des Bigfoot-Headers v10 (77 px Desktop, 73 px bis 1260 px) */
 @media(max-width:1260px){:is(#bf-rosewood,#bf-rosewood-form,#bf-rosewood-b,#bf-rosewood-dialog){--kopfhoehe:73px}}
@@ -470,50 +623,99 @@ margin-right:14px;border-radius:var(--r-pill);background:transparent;color:var(-
 </div>
 </div>
 
-<div class="wpcf7"><form class="wpcf7-form" action="#" method="post" id="bf-master-form">
 <div id="bf-rosewood-form"><div class="wrap">
-<div class="anfrageform"><div class="grid">
-<div class="fgruppe">Contact</div>
-<div class="feld"><label><span class="lt">First name <b>*</b></span> <span class="wpcf7-form-control-wrap" data-name="vorname"><input type="text" name="vorname" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" autocomplete="given-name" required></span></label></div>
-<div class="feld"><label><span class="lt">Last name <b>*</b></span> <span class="wpcf7-form-control-wrap" data-name="nachname"><input type="text" name="nachname" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" autocomplete="family-name" required></span></label></div>
-<div class="feld breit"><span class="upl-hinweis">We need your address for return shipping and delivering the box. It is only required if you order a shipping box.</span></div>
-<div class="feld k4"><label><span class="lt">Street</span> <span class="wpcf7-form-control-wrap" data-name="strasse"><input type="text" name="strasse" class="wpcf7-form-control wpcf7-text" autocomplete="address-line1"></span></label></div>
-<div class="feld k2"><label><span class="lt">House number</span> <span class="wpcf7-form-control-wrap" data-name="hausnummer"><input type="text" name="hausnummer" class="wpcf7-form-control wpcf7-text"></span></label></div>
-<div class="feld k2"><label><span class="lt">Postcode</span> <span class="wpcf7-form-control-wrap" data-name="plz"><input type="text" name="plz" class="wpcf7-form-control wpcf7-text" autocomplete="postal-code"></span></label></div>
-<div class="feld k4"><label><span class="lt">Town &amp; country</span> <span class="wpcf7-form-control-wrap" data-name="stadt"><input type="text" name="stadt" class="wpcf7-form-control wpcf7-text" autocomplete="address-level2"></span></label></div>
-<div class="feld"><label><span class="lt">Email address <b>*</b></span> <span class="wpcf7-form-control-wrap" data-name="email"><input type="email" name="email" class="wpcf7-form-control wpcf7-email wpcf7-validates-as-required" autocomplete="email" required></span></label></div>
-<div class="feld"><label><span class="lt">Phone (optional)</span> <span class="wpcf7-form-control-wrap" data-name="telefon"><input type="tel" name="telefon" class="wpcf7-form-control wpcf7-tel" autocomplete="tel"></span></label></div>
-<div class="fgruppe">Instrument</div>
-<div class="feld"><label><span class="lt">Make <b>*</b></span> <span class="wpcf7-form-control-wrap" data-name="hersteller"><input type="text" name="hersteller" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" required></span></label></div>
-<div class="feld"><label><span class="lt">Model <b>*</b></span> <span class="wpcf7-form-control-wrap" data-name="modell"><input type="text" name="modell" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" required></span></label></div>
-<div class="feld"><label><span class="lt">Serial number (if any)</span> <span class="wpcf7-form-control-wrap" data-name="seriennummer"><input type="text" name="seriennummer" class="wpcf7-form-control wpcf7-text"></span></label></div>
-<div class="feld"><label><span class="lt">Year (estimated if necessary)</span> <span class="wpcf7-form-control-wrap" data-name="baujahr"><input type="text" name="baujahr" class="wpcf7-form-control wpcf7-text"></span></label></div>
-<fieldset class="chips feld breit"><legend>Parts concerned (as far as known, multiple choice)</legend><span class="wpcf7-form-control-wrap" data-name="bauteile"><span class="wpcf7-form-control wpcf7-checkbox"><span class="wpcf7-list-item"><label><input type="checkbox" name="bauteile[]" value="Fretboard"><span class="wpcf7-list-item-label">Fretboard</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="bauteile[]" value="Back/sides"><span class="wpcf7-list-item-label">Back/sides</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="bauteile[]" value="Bridge"><span class="wpcf7-list-item-label">Bridge</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="bauteile[]" value="Headstock veneer"><span class="wpcf7-list-item-label">Headstock veneer</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="bauteile[]" value="Not sure"><span class="wpcf7-list-item-label">Not sure</span></label></span></span></span></fieldset>
-<div class="feld breit"><label><span class="lt">Your message (history, existing documents, questions)</span> <span class="wpcf7-form-control-wrap" data-name="nachricht"><textarea name="nachricht" class="wpcf7-form-control wpcf7-textarea" rows="6" cols="40"></textarea></span></label></div>
-<div class="fgruppe">Documents</div>
-<div class="feld breit upl"><span class="uhead">Attachment: witness statement (if you already have one)</span><span class="upl-hinweis">If you have already filled in and signed the witness statement, attach it here as a PDF, scan or photo. Not yet? <a href="#enquiry" data-zeug="inline">Fill it in online now</a>, and the finished PDF is attached here automatically.</span>
-<span class="wpcf7-form-control-wrap" data-name="zeugenerklaerung"><input type="file" name="zeugenerklaerung" class="wpcf7-form-control wpcf7-file" accept=".pdf,.jpg,.jpeg,.png"></span>
-<div class="fill-status" aria-live="polite"></div><span class="upl-hinweis">Further files (photos or PDF): up to 5, max. 4 MB each. Helpful: a full view of the instrument, close-ups of the parts concerned and any existing documents.</span>
-<span class="wpcf7-form-control-wrap" data-name="beleg-1"><input type="file" name="beleg-1" class="wpcf7-form-control wpcf7-file" accept=".pdf,.jpg,.jpeg,.png"></span>
-<span class="wpcf7-form-control-wrap" data-name="beleg-2"><input type="file" name="beleg-2" class="wpcf7-form-control wpcf7-file" accept=".pdf,.jpg,.jpeg,.png"></span>
-<span class="wpcf7-form-control-wrap" data-name="beleg-3"><input type="file" name="beleg-3" class="wpcf7-form-control wpcf7-file" accept=".pdf,.jpg,.jpeg,.png"></span>
-<span class="wpcf7-form-control-wrap" data-name="beleg-4"><input type="file" name="beleg-4" class="wpcf7-form-control wpcf7-file" accept=".pdf,.jpg,.jpeg,.png"></span>
-<span class="wpcf7-form-control-wrap" data-name="beleg-5"><input type="file" name="beleg-5" class="wpcf7-form-control wpcf7-file" accept=".pdf,.jpg,.jpeg,.png"></span>
-<div class="upl-liste" aria-live="polite"></div>
+<div class="bf-rosewood" data-quelle="brazilian_rosewood"><div class="wpcf7 js" data-test-codes="{&quot;eg_bescheinigung&quot;: {&quot;Yes, I have one&quot;: &quot;ja&quot;, &quot;No&quot;: &quot;nein&quot;, &quot;I don’t know&quot;: &quot;unbekannt&quot;}, &quot;instrumententyp&quot;: {&quot;Acoustic guitar&quot;: &quot;akustikgitarre&quot;, &quot;Electric guitar&quot;: &quot;e_gitarre&quot;, &quot;Acoustic bass&quot;: &quot;akustikbass&quot;, &quot;Electric bass&quot;: &quot;e_bass&quot;, &quot;Other&quot;: &quot;sonstiges&quot;}, &quot;bauteile&quot;: {&quot;Fretboard&quot;: &quot;griffbrett&quot;, &quot;Back/sides&quot;: &quot;boden_zargen&quot;, &quot;Bridge&quot;: &quot;steg&quot;, &quot;Headstock veneer&quot;: &quot;kopfplatte&quot;, &quot;Not sure&quot;: &quot;unsicher&quot;}, &quot;uebergabe&quot;: {&quot;Empty box&quot;: &quot;karton&quot;, &quot;I’ll ship it myself&quot;: &quot;eigen&quot;, &quot;I’ll bring it in&quot;: &quot;vorbei&quot;, &quot;Not decided yet&quot;: &quot;offen&quot;}, &quot;sperrgut&quot;: {&quot;up to 119 cm&quot;: &quot;nein&quot;, &quot;120 to 138 cm (bulky item)&quot;: &quot;ja&quot;}}"><form class="wpcf7-form" novalidate enctype="multipart/form-data"><div class="bf4 bf5" data-bf4="rosewood-2">
+<input type="hidden" name="formular_version" value="rosewood-2">
+<input type="hidden" name="quelle" value="brazilian_rosewood">
+<noscript><p class="bf5-fehler">This form needs JavaScript in your browser. Otherwise just write to us at info@bigfoot-guitars.de.</p></noscript>
+<div class="bf5-kopf"><span class="bf5-stand" id="bf5-stand" aria-live="polite"></span>
+<div class="bf5-leiste" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="bf5-fehler" id="bf5-fehler" role="alert" hidden></div>
+<section class="bf5-seite" data-seite="A">
+<h3 class="bf5-h">Does your instrument have an EU certificate?</h3>
+<div class="bf5-kacheln" data-unter="We check the existing certificate.|Then we go through the expert report and application with you.|No problem, we’ll find out together."><span class="wpcf7-form-control-wrap" data-name="eg_bescheinigung"><span class="wpcf7-form-control wpcf7-radio"><span class="wpcf7-list-item"><label><input type="radio" name="eg_bescheinigung" value="Yes, I have one"><span class="wpcf7-list-item-label">Yes, I have one</span></label></span><span class="wpcf7-list-item"><label><input type="radio" name="eg_bescheinigung" value="No"><span class="wpcf7-list-item-label">No</span></label></span><span class="wpcf7-list-item"><label><input type="radio" name="eg_bescheinigung" value="I don’t know"><span class="wpcf7-list-item-label">I don’t know</span></label></span></span></span></div>
+</section>
+<section class="bf5-seite" data-seite="I">
+<h3 class="bf5-h">Which instrument?</h3>
+<div class="feld breit"><span class="bf4-lbl">Type of instrument <b>*</b></span>
+<div class="bf5-knoepfe"><span class="wpcf7-form-control-wrap" data-name="instrumententyp"><span class="wpcf7-form-control wpcf7-radio"><span class="wpcf7-list-item"><label><input type="radio" name="instrumententyp" value="Acoustic guitar"><span class="wpcf7-list-item-label">Acoustic guitar</span></label></span><span class="wpcf7-list-item"><label><input type="radio" name="instrumententyp" value="Electric guitar"><span class="wpcf7-list-item-label">Electric guitar</span></label></span><span class="wpcf7-list-item"><label><input type="radio" name="instrumententyp" value="Acoustic bass"><span class="wpcf7-list-item-label">Acoustic bass</span></label></span><span class="wpcf7-list-item"><label><input type="radio" name="instrumententyp" value="Electric bass"><span class="wpcf7-list-item-label">Electric bass</span></label></span><span class="wpcf7-list-item"><label><input type="radio" name="instrumententyp" value="Other"><span class="wpcf7-list-item-label">Other</span></label></span></span></span></div></div>
+<div class="grid">
+<div class="feld"><label for="bfr2-hersteller">Make <b>*</b></label><span class="wpcf7-form-control-wrap" data-name="hersteller"><input type="text" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" name="hersteller" id="bfr2-hersteller" value="" aria-required="true"></span></div>
+<div class="feld"><label for="bfr2-modell">Model <b>*</b></label><span class="wpcf7-form-control-wrap" data-name="modell"><input type="text" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" name="modell" id="bfr2-modell" value="" aria-required="true"></span></div>
+<div class="feld"><label for="bfr2-seriennummer">Serial number (if any)</label><span class="wpcf7-form-control-wrap" data-name="seriennummer"><input type="text" class="wpcf7-form-control wpcf7-text" name="seriennummer" id="bfr2-seriennummer" value=""></span></div>
+<div class="feld"><label for="bfr2-baujahr">Year (an estimate is fine)</label><span class="wpcf7-form-control-wrap" data-name="baujahr"><input type="text" class="wpcf7-form-control wpcf7-text" name="baujahr" id="bfr2-baujahr" value=""></span></div>
 </div>
-<div class="fgruppe">Shipping</div>
-<div class="chips feld breit"><span class="wpcf7-form-control-wrap" data-name="versandkarton"><span class="wpcf7-form-control wpcf7-checkbox"><span class="wpcf7-list-item"><label><input type="checkbox" name="versandkarton[]" value="Order a shipping box (€24.90)"><span class="wpcf7-list-item-label">Order a shipping box (€24.90)</span></label></span></span></span></div>
-<div class="feld breit"><span class="upl-hinweis">The box goes to the address in the contact section.</span></div>
-<div class="hp" aria-hidden="true"><label>Website <span class="wpcf7-form-control-wrap" data-name="website"><input type="text" name="website" class="wpcf7-form-control wpcf7-text" tabindex="-1" autocomplete="off"></span></label></div>
-<input type="hidden" name="quelle" value="brazilian-rosewood-en">
-<div class="feld breit senden-zeile"><input type="submit" class="wpcf7-form-control wpcf7-submit pill p1 gross" value="Send enquiry"><span class="form-status">First you receive our assessment of the sensible next steps. The expert report (€189 plus €15 shipping) and the box are only commissioned or sent after your confirmation.</span></div>
-<div class="feld breit"><p class="ds-hinweis">We use your details solely to handle your enquiry. If you commission an expert report or an application, we pass the necessary details on to the wood expert and the responsible species-protection authority. More in our <a href="../datenschutz/de.html" data-track-content data-content-name="rosewood → /en/privacy/" data-content-piece="rosewood">privacy policy</a>.</p></div>
+<div class="feld breit"><span class="bf4-lbl">Which parts are Brazilian rosewood? (as far as you know)</span>
+<div class="bf5-knoepfe"><span class="wpcf7-form-control-wrap" data-name="bauteile"><span class="wpcf7-form-control wpcf7-checkbox"><span class="wpcf7-list-item"><label><input type="checkbox" name="bauteile[]" value="Fretboard"><span class="wpcf7-list-item-label">Fretboard</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="bauteile[]" value="Back/sides"><span class="wpcf7-list-item-label">Back/sides</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="bauteile[]" value="Bridge"><span class="wpcf7-list-item-label">Bridge</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="bauteile[]" value="Headstock veneer"><span class="wpcf7-list-item-label">Headstock veneer</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="bauteile[]" value="Not sure"><span class="wpcf7-list-item-label">Not sure</span></label></span></span></span></div></div>
+</section>
+<section class="bf5-seite" data-seite="U">
+<h3 class="bf5-h">Documents and photos</h3>
+<div class="feld breit bfr2-zeug"><span class="bf4-lbl">Witness statement (if you already have one)</span><p class="bf5-hint">Filled in and signed, as a PDF, scan or photo. Not yet? <a href="#enquiry" data-zeug="inline">Fill it in online now</a>, the finished PDF is then attached here automatically.</p>
+<span class="wpcf7-form-control-wrap" data-name="zeugenerklaerung"><input size="40" class="wpcf7-form-control wpcf7-file" accept=".jpg,.jpeg,.png,.heic" type="file" name="zeugenerklaerung"></span><div class="fill-status" aria-live="polite"></div></div>
+<div class="bf5-fotos" id="bf5-fotos"><span class="bf4-lbl">Photos and documents</span><p class="bf5-hint">Up to 5 files, photos or PDF. An overall view, close-ups of the parts concerned and any documents help. Large photos are reduced automatically before sending.</p>
+<div class="bf4-foto" data-foto="1"><span class="wpcf7-form-control-wrap" data-name="beleg_1"><input size="40" class="wpcf7-form-control wpcf7-file" accept=".jpg,.jpeg,.png,.heic" type="file" name="beleg_1"></span></div>
+<div class="bf4-foto" data-foto="2"><span class="wpcf7-form-control-wrap" data-name="beleg_2"><input size="40" class="wpcf7-form-control wpcf7-file" accept=".jpg,.jpeg,.png,.heic" type="file" name="beleg_2"></span></div>
+<div class="bf4-foto" data-foto="3"><span class="wpcf7-form-control-wrap" data-name="beleg_3"><input size="40" class="wpcf7-form-control wpcf7-file" accept=".jpg,.jpeg,.png,.heic" type="file" name="beleg_3"></span></div>
+<div class="bf4-foto" data-foto="4"><span class="wpcf7-form-control-wrap" data-name="beleg_4"><input size="40" class="wpcf7-form-control wpcf7-file" accept=".jpg,.jpeg,.png,.heic" type="file" name="beleg_4"></span></div>
+<div class="bf4-foto" data-foto="5"><span class="wpcf7-form-control-wrap" data-name="beleg_5"><input size="40" class="wpcf7-form-control wpcf7-file" accept=".jpg,.jpeg,.png,.heic" type="file" name="beleg_5"></span></div>
+<span class="upl-liste" id="bf4-fotoliste" aria-live="polite"></span></div>
+</section>
+<section class="bf5-seite" data-seite="W">
+<h3 class="bf5-h">How does the instrument get to us?</h3>
+<div class="bf5-kacheln" data-unter="We send you an empty Bigfoot box · €24.90|In your own packaging|By appointment in Schloß Neuhaus|First the assessment, then decide"><span class="wpcf7-form-control-wrap" data-name="uebergabe"><span class="wpcf7-form-control wpcf7-radio"><span class="wpcf7-list-item"><label><input type="radio" name="uebergabe" value="Empty box"><span class="wpcf7-list-item-label">Empty box</span></label></span><span class="wpcf7-list-item"><label><input type="radio" name="uebergabe" value="I’ll ship it myself"><span class="wpcf7-list-item-label">I’ll ship it myself</span></label></span><span class="wpcf7-list-item"><label><input type="radio" name="uebergabe" value="I’ll bring it in"><span class="wpcf7-list-item-label">I’ll bring it in</span></label></span><span class="wpcf7-list-item"><label><input type="radio" name="uebergabe" value="Not decided yet"><span class="wpcf7-list-item-label">Not decided yet</span></label></span></span></span></div>
+<div class="feld breit" data-bfr2-karton hidden><span class="bf4-lbl">How long is your instrument in its case or gig bag? <b>*</b></span>
+<div class="bf5-knoepfe"><span class="wpcf7-form-control-wrap" data-name="sperrgut"><span class="wpcf7-form-control wpcf7-radio"><span class="wpcf7-list-item"><label><input type="radio" name="sperrgut" value="up to 119 cm"><span class="wpcf7-list-item-label">up to 119 cm</span></label></span><span class="wpcf7-list-item"><label><input type="radio" name="sperrgut" value="120 to 138 cm (bulky item)"><span class="wpcf7-list-item-label">120 to 138 cm (bulky item)</span></label></span></span></span></div>
+<small class="bf5-hint">Please measure. We can’t ship anything longer than 138&nbsp;cm.</small><p class="bf5-hint">We only send the box once you have confirmed after our assessment.</p></div>
+</section>
+<section class="bf5-seite" data-seite="K">
+<h3 class="bf5-h">How can we reach you?</h3>
+<div class="grid">
+<div class="feld"><label for="bfr2-vorname">First name <b>*</b></label><span class="wpcf7-form-control-wrap" data-name="vorname"><input type="text" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" name="vorname" id="bfr2-vorname" value="" aria-required="true" autocomplete="given-name"></span></div>
+<div class="feld"><label for="bfr2-nachname">Last name <b>*</b></label><span class="wpcf7-form-control-wrap" data-name="nachname"><input type="text" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" name="nachname" id="bfr2-nachname" value="" aria-required="true" autocomplete="family-name"></span></div>
+<div class="feld"><label for="bfr2-email">Email <b>*</b></label><span class="wpcf7-form-control-wrap" data-name="email"><input type="email" class="wpcf7-form-control wpcf7-email wpcf7-validates-as-required" name="email" id="bfr2-email" value="" aria-required="true" autocomplete="email"></span><small class="bf5-hint">This is where our assessment will go.</small></div>
+<div class="feld"><label for="bfr2-telefon">Phone (optional)</label><span class="wpcf7-form-control-wrap" data-name="telefon"><input type="tel" class="wpcf7-form-control wpcf7-tel" name="telefon" id="bfr2-telefon" value="" autocomplete="tel"></span></div>
+<div class="bf5-adresse feld breit" data-bf5-adresse hidden><p class="bf5-hint">Address, because the box is sent to you.</p><div class="grid">
+<div class="feld"><label for="bfr2-strasse">Street <b>*</b></label><span class="wpcf7-form-control-wrap" data-name="strasse"><input type="text" class="wpcf7-form-control wpcf7-text" name="strasse" id="bfr2-strasse" value="" autocomplete="address-line1"></span></div>
+<div class="feld"><label for="bfr2-hausnummer">Number <b>*</b></label><span class="wpcf7-form-control-wrap" data-name="hausnummer"><input type="text" class="wpcf7-form-control wpcf7-text" name="hausnummer" id="bfr2-hausnummer" value=""></span></div>
+<div class="feld"><label for="bfr2-plz">Postcode <b>*</b></label><span class="wpcf7-form-control-wrap" data-name="plz"><input type="text" class="wpcf7-form-control wpcf7-text" name="plz" id="bfr2-plz" value="" autocomplete="postal-code"></span></div>
+<div class="feld"><label for="bfr2-ort">Town / city <b>*</b></label><span class="wpcf7-form-control-wrap" data-name="ort"><input type="text" class="wpcf7-form-control wpcf7-text" name="ort" id="bfr2-ort" value="" autocomplete="address-level2"></span></div>
 </div></div>
+<div class="feld breit"><label for="bfr2-nachricht">Anything else? Background, documents, questions (optional)</label><span class="wpcf7-form-control-wrap" data-name="nachricht"><textarea class="wpcf7-form-control wpcf7-textarea" name="nachricht" id="bfr2-nachricht" rows="6"></textarea></span></div>
+<div class="feld breit"><p class="bf5-hint">We only use your details to handle your enquiry. If you commission an expert report or an application, we pass the necessary details on to the wood expert and the responsible wildlife protection authority. More in our <a href="../datenschutz/de.html">privacy policy</a>.</p></div>
+</div>
+<div class="bf5-danach"><b>What happens next</b><ol><li>We first send you an assessment of the sensible next steps.</li><li>An expert report (€189 plus €15 shipping) and the box are only commissioned or sent after your confirmation.</li></ol></div>
+</section>
+<div class="bf5-nav">
+<button type="button" class="pill p2" data-bf5-zurueck>Back</button>
+<button type="button" class="pill p1 gross" data-bf5-weiter>Next</button>
+<span class="bf5-senden"><input class="wpcf7-form-control wpcf7-submit has-spinner pill p1 gross" type="submit" value="Send enquiry"></span>
+<span class="form-status" id="bf4-status" aria-live="polite"></span>
+</div>
+</div>
+</form><script type="text/plain" class="bf-test-mail">vorname: [vorname]
+nachname: [nachname]
+email: [email]
+telefon: [telefon]
+strasse: [strasse]
+hausnummer: [hausnummer]
+plz: [plz]
+ort: [ort]
+quelle: [quelle]
+instrumententyp: [instrumententyp]
+hersteller: [hersteller]
+modell: [modell]
+seriennummer: [seriennummer]
+baujahr: [baujahr]
+bauteile: [bauteile]
+eg_bescheinigung: [eg_bescheinigung]
+uebergabe: [uebergabe]
+sperrgut: [sperrgut]
+formular_version: [formular_version]
+nachricht: [nachricht]
+</script></div></div>
 <p class="hinweis">Prefer to talk to us directly? <a href="../kontakt/en.html" data-track-content data-content-name="rosewood → /en/contact/" data-content-piece="rosewood">Phone, email or a visit</a> in Schloß Neuhaus, Germany.</p>
 </div></div>
-<div class="wpcf7-response-output" id="bf-master-status" role="status"></div>
-</form></div>
-<script src="medien/rosewood-en-skript-1.js?v=v9"></script>
+<script src="medien/rosewood-en-skript-1.js?v=v10"></script>
 <div id="bf-rosewood-b">
 
 <!-- ============ Mehr von Bigfoot ============ -->
@@ -667,98 +869,6 @@ margin-right:14px;border-radius:var(--r-pill);background:transparent;color:var(-
   if (!reduziert) {
     setInterval(function(){ if (!halt && !schwebt) { weiter(1); } }, 7000);
   }
-})();
-
-(function(){
-  /* ============ Upload im Formular: clientseitige Prüfung (je Datei max. 4 MB) ============
-     Die Grenzen gelten serverseitig zusätzlich (CF7: limit:4mb, PHP: upload_max_filesize). */
-  var MAX_MB = 4;
-  function mb(bytes){ return (bytes / (1024 * 1024)).toFixed(1).replace('.', ','); }
-  document.addEventListener('change', function(e){
-    var feld = e.target;
-    if (!feld || feld.type !== 'file' || !feld.closest) { return; }
-    var form = feld.closest('#bf-rosewood-form');
-    if (!form) { return; }
-    var liste = form.querySelector('.upl-liste');
-    var datei = feld.files && feld.files[0];
-    if (datei && datei.size > MAX_MB * 1024 * 1024) {
-      feld.value = '';
-      if (liste) { liste.textContent = '\u201e' + datei.name + '\u201d is larger than ' + MAX_MB + ' MB. Please choose a smaller file.'; }
-      return;
-    }
-    var namen = [], felder = form.querySelectorAll('input[type=file]');
-    for (var i = 0; i < felder.length; i++) {
-      var f = felder[i].files && felder[i].files[0];
-      if (f) { namen.push(f.name + ' (' + mb(f.size) + ' MB)'); }
-    }
-    if (liste) { liste.textContent = namen.length ? namen.length + ' file' + (namen.length > 1 ? 'en' : '') + ': ' + namen.join(', ') : ''; }
-  });
-})();
-
-(function(){
-  /* ============ Versandkarton: Anschrift wird Pflicht, sobald der Karton gewählt ist ============
-     Ohne Karton bleibt die Anschrift freiwillig (niedrige Hürde für die Ersteinschätzung).
-     Die Prüfung läuft im Browser vor dem Absenden. Dieselbe Regel prüft serverseitig das Snippet
-     rio-karton-validierung.php (Contact Form 7, Filter wpcf7_validate). */
-  var FELDER = ['strasse', 'hausnummer', 'plz', 'stadt'];
-  var HINWEIS = 'Für den Versandkarton bitte ausfüllen.';
-  function root(){ return document.getElementById('bf-rosewood-form'); }
-  function kartonAn(){
-    var r = root(), c = r ? r.querySelector('input[name="versandkarton[]"]') : null;
-    return !!(c && c.checked);
-  }
-  function feld(name){ var r = root(); return r ? r.querySelector('input[name="' + name + '"]') : null; }
-  function stern(an){
-    FELDER.forEach(function(n){
-      var f = feld(n); if (!f) { return; }
-      var lt = f.closest('label') ? f.closest('label').querySelector('.lt') : null;
-      if (!lt) { return; }
-      var alt = lt.querySelector('b[data-karton]');
-      if (an && !alt) { var b = document.createElement('b'); b.setAttribute('data-karton', '1'); b.textContent = '*'; lt.appendChild(document.createTextNode(' ')); lt.appendChild(b); }
-      if (!an && alt) { alt.remove(); }
-      f.setAttribute('aria-required', an ? 'true' : 'false');
-    });
-  }
-  function meldungenLoeschen(){
-    var r = root(); if (!r) { return; }
-    var tips = r.querySelectorAll('.bf-karton-tip');
-    for (var i = 0; i < tips.length; i++) { tips[i].remove(); }
-    FELDER.forEach(function(n){ var f = feld(n); if (f) { f.classList.remove('wpcf7-not-valid'); } });
-  }
-  document.addEventListener('change', function(e){
-    var t = e.target;
-    if (t && t.name === 'versandkarton[]') { stern(kartonAn()); if (!kartonAn()) { meldungenLoeschen(); } }
-  });
-  document.addEventListener('input', function(e){
-    var t = e.target;
-    if (t && FELDER.indexOf(t.name) !== -1 && t.value.trim()) {
-      t.classList.remove('wpcf7-not-valid');
-      var wrap = t.closest('.wpcf7-form-control-wrap');
-      var tip = wrap ? wrap.querySelector('.bf-karton-tip') : null;
-      if (tip) { tip.remove(); }
-    }
-  });
-  /* Capture-Phase: läuft vor dem CF7-Absenden und kann es anhalten */
-  document.addEventListener('submit', function(e){
-    var form = e.target;
-    if (!form || !form.querySelector || !form.querySelector('#bf-rosewood-form') || !kartonAn()) { return; }
-    meldungenLoeschen();
-    var erstes = null;
-    FELDER.forEach(function(n){
-      var f = feld(n);
-      if (f && !f.value.trim()) {
-        f.classList.add('wpcf7-not-valid');
-        var wrap = f.closest('.wpcf7-form-control-wrap');
-        var tip = document.createElement('span');
-        tip.className = 'wpcf7-not-valid-tip bf-karton-tip';
-        tip.textContent = HINWEIS;
-        if (wrap) { wrap.appendChild(tip); }
-        if (!erstes) { erstes = f; }
-      }
-    });
-    if (erstes) { e.preventDefault(); e.stopImmediatePropagation(); erstes.focus(); }
-  }, true);
-  stern(kartonAn());
 })();
 
 (function(){
@@ -1085,7 +1195,309 @@ margin-right:14px;border-radius:var(--r-pill);background:transparent;color:var(-
   bindeSync();
 })();
 </script>
+<!-- bigfoot-rio-palisander-ind-v10.html (22.12.2026): Anfrage als geführtes Formular rosewood-2 (CF7) wie Werkstatt und Verified -->
 <!-- bigfoot-rio-palisander-ind-v8.html: aus bigfoot-rio-palisander-ind-v7.html, Auswahlknöpfe mindestens 44 px (Regel 4) (1×) -->
+<script>
+/* rosewood-2 · Seitenskript zum CF7-Formular „Rio-Palisander-Anfrage“ (DE/EN) · Stand 22.12.2026
+   Felder nach dem Formularvertrag von Backstage (rosewood-1/-2). Geführter Weg wie werkstatt-5 und verified-3:
+   Bescheinigung · Instrument · Unterlagen · Weg zu uns · Kontakt. Nichts vorausgewählt.
+   CF7 schreibt in die Formularwerte die Beschriftung (vor dem |); die Codes stehen hier in derselben Reihenfolge wie in
+   der Vorlage (werkzeuge/rosewood2_cf7.py). Wird dort eine Auswahl geändert, hier mitziehen.
+   Die Zeugenerklärung (Werkzeug auf der Seite) legt ihr PDF selbst in das Feld „zeugenerklaerung“. */
+(function () {
+  var wrap = document.querySelector('.bf-rosewood[data-quelle]');
+  var box = wrap && wrap.querySelector('.bf5[data-bf4="rosewood-2"]');
+  if (!box) { return; }
+  var form = box.closest('form') || box;
+  var sp = /^en/i.test(document.documentElement.lang || '') ? 'en' : 'de';
+
+  var CODES = {
+    eg_bescheinigung: ['ja', 'nein', 'unbekannt'],
+    instrumententyp: ['akustikgitarre', 'e_gitarre', 'akustikbass', 'e_bass', 'sonstiges'],
+    uebergabe: ['karton', 'eigen', 'vorbei', 'offen'],
+    sperrgut: ['nein', 'ja']
+  };
+  var MAX_FOTO_MB = 4, MAX_SUMME_MB = 15, ENDUNG = /\.(jpe?g|png|heic|pdf)$/i;
+
+  var S = {
+    de: { schritt: 'Schritt {n} von {m}', titel: 'Bitte noch ergänzen:', eg: 'Gibt es eine EG-Bescheinigung?',
+      typ: 'Art des Instruments', hersteller: 'Hersteller', modell: 'Modell',
+      uebergabe: 'Wie kommt das Instrument zu uns?', sperrgut: 'Länge im Koffer bzw. Gigbag',
+      vorname: 'Vorname', nachname: 'Nachname', email: 'E-Mail (gültige Adresse)',
+      strasse: 'Straße', hausnummer: 'Hausnummer', plz: 'PLZ', ort: 'Ort',
+      fotoTyp: ' ist kein Bild (JPEG, PNG, HEIC) und kein PDF.', fotoGross: ' ist größer als 4 MB und ließ sich nicht verkleinern. Bitte ein JPEG oder ein kleineres PDF wählen.',
+      fotoArbeit: 'Bilder werden verkleinert …', fotoSumme: 'Zusammen sind die Dateien größer als 15 MB. Bitte weniger wählen.',
+      zeugGross: 'Die Zeugenerklärung ist größer als 4 MB. Bitte ein kleineres PDF oder Foto wählen.',
+      fotos: function (n, mb) { return n + (n === 1 ? ' file' : ' Dateien') + ', zusammen ' + mb + ' MB'; }, dez: ',' },
+    en: { schritt: 'Step {n} of {m}', titel: 'Please complete:', eg: 'Is there an EU certificate?',
+      typ: 'Type of instrument', hersteller: 'Make', modell: 'Model',
+      uebergabe: 'How does the instrument get to us?', sperrgut: 'Length in case or gig bag',
+      vorname: 'First name', nachname: 'Last name', email: 'Email (valid address)',
+      strasse: 'Street', hausnummer: 'Number', plz: 'Postcode', ort: 'Town / city',
+      fotoTyp: ' is neither an image (JPEG, PNG, HEIC) nor a PDF.', fotoGross: ' is larger than 4 MB and could not be reduced. Please choose a JPEG or a smaller PDF.',
+      fotoArbeit: 'Reducing images …', fotoSumme: 'Together the files are larger than 15 MB. Please choose fewer.',
+      zeugGross: 'The witness statement is larger than 4 MB. Please choose a smaller PDF or photo.',
+      fotos: function (n, mb) { return n + (n === 1 ? ' file' : ' files') + ', ' + mb + ' MB in total'; }, dez: '.' }
+  }[sp];
+
+  /* ---------- Hilfen ---------- */
+  function q(sel, w) { return (w || form).querySelector(sel); }
+  function qa(sel, w) { return Array.prototype.slice.call((w || form).querySelectorAll(sel)); }
+  function radios(name) { return qa('input[name="' + name + '"]'); }
+  function code(name) {
+    var c = CODES[name], r = radios(name);
+    for (var i = 0; i < r.length; i++) { if (r[i].checked && !r[i].disabled) { return c ? c[i] : r[i].value; } }
+    return '';
+  }
+  function wert(name) { var e = q('[name="' + name + '"]'); return e && !e.disabled ? String(e.value || '').trim() : ''; }
+  function setze(name, v) { var e = q('[name="' + name + '"]'); if (e) { e.value = v; } }
+  function mb(b) { return (b / 1048576).toFixed(1).replace('.', S.dez); }
+  function sperre(sel, aus, leer) {
+    qa(sel).forEach(function (e) {
+      if (aus && leer) { if (e.type === 'radio' || e.type === 'checkbox') { e.checked = false; } else if (e.type !== 'file') { e.value = ''; } }
+      e.disabled = aus;
+    });
+  }
+
+  setze('quelle', wrap.getAttribute('data-quelle') || 'brazilian_rosewood');
+
+  /* ---------- Kacheln mit Untertitel ---------- */
+  qa('.bf5-kacheln').forEach(function (k) {
+    var unter = (k.getAttribute('data-unter') || '').split('|');
+    qa('input', k).forEach(function (inp, i) {
+      var l = inp.closest('label'), lbl = l && l.querySelector('.wpcf7-list-item-label');
+      if (!lbl || lbl.getAttribute('data-bf5')) { return; }
+      lbl.setAttribute('data-bf5', '1');
+      var titel = document.createElement('b');
+      titel.textContent = lbl.textContent;
+      lbl.textContent = '';
+      lbl.appendChild(titel);
+      if (unter[i]) { var sm = document.createElement('small'); sm.textContent = unter[i]; lbl.appendChild(sm); }
+    });
+  });
+
+  /* ---------- nichts vorausgewählt ---------- */
+  function leereAuswahl() { qa('input[type=radio]').forEach(function (r) { r.checked = false; }); }
+  leereAuswahl();
+
+  /* ---------- Seiten ---------- */
+  var pos = 0;
+  var fotos = q('#bf5-fotos');
+  var stand = q('#bf5-stand'), fehlerBox = q('#bf5-fehler');
+  var kZurueck = q('[data-bf5-zurueck]'), kWeiter = q('[data-bf5-weiter]'), kSenden = q('.bf5-senden');
+  function folge() { return ['A', 'I', 'U', 'W', 'K']; }
+  function seite(id) { return q('.bf5-seite[data-seite="' + id + '"]'); }
+  function zeige() {
+    var f = folge(), id = f[pos], s = seite(id);
+    qa('.bf5-seite').forEach(function (x) { x.hidden = x !== s; });
+    stand.textContent = S.schritt.replace('{n}', pos + 1).replace('{m}', f.length);
+    qa('.bf5-leiste i').forEach(function (b, i) { b.hidden = i >= f.length; b.className = i <= pos ? 'an' : ''; });
+    kZurueck.hidden = pos === 0;
+    kWeiter.hidden = id === 'K';
+    kSenden.hidden = id !== 'K';
+    aktualisiere();
+  }
+  function gehe(i, fokus) {
+    pos = Math.max(0, Math.min(folge().length - 1, i));
+    fehlerAus();
+    zeige();
+    if (fokus !== false) {
+      var top = box.getBoundingClientRect().top + window.pageYOffset - 90;
+      if (window.pageYOffset > top) { window.scrollTo(0, top); }
+      var h = q('.bf5-h', seite(folge()[pos]));
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    }
+  }
+
+  /* ---------- abhängige Felder: Karton → Länge und Anschrift ---------- */
+  function karton() { return code('uebergabe') === 'karton'; }
+  var ADR = ['strasse', 'hausnummer', 'plz', 'ort'];
+  function aktualisiere() {
+    var k = karton();
+    q('[data-bfr2-karton]').hidden = !k;
+    sperre('input[name="sperrgut"]', !k, true);
+    q('[data-bf5-adresse]').hidden = !k;
+    sperre(ADR.map(function (n) { return '[name="' + n + '"]'; }).join(','), !k, false);
+  }
+  form.addEventListener('change', aktualisiere);
+
+  /* ---------- Prüfen ---------- */
+  function fehlerAus() {
+    fehlerBox.hidden = true; fehlerBox.innerHTML = '';
+    qa('[aria-invalid="true"]').forEach(function (e) { e.removeAttribute('aria-invalid'); });
+    qa('.bf5-fehlt').forEach(function (e) { e.classList.remove('bf5-fehlt'); });
+  }
+  var MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function pruefe(id) {
+    var f = [];
+    function fehlt(el, text) {
+      if (el) { (el.closest('.feld, .bf5-kacheln, .bf5-knoepfe, .bf5-fotos') || el).classList.add('bf5-fehlt'); if (el.type !== 'radio' && el.type !== 'checkbox') { el.setAttribute('aria-invalid', 'true'); } }
+      f.push([el, text]);
+    }
+    if (id === 'A') {
+      if (!code('eg_bescheinigung')) { fehlt(radios('eg_bescheinigung')[0], S.eg); }
+    } else if (id === 'I') {
+      if (!code('instrumententyp')) { fehlt(radios('instrumententyp')[0], S.typ); }
+      ['hersteller', 'modell'].forEach(function (k) { if (!wert(k)) { fehlt(q('[name="' + k + '"]'), S[k]); } });
+    } else if (id === 'U') {
+      var z = q('input[name="zeugenerklaerung"]');
+      if (z && z.files && z.files[0] && z.files[0].size > MAX_FOTO_MB * 1048576) { fehlt(z, S.zeugGross); }
+      if (fotoSumme().bytes > MAX_SUMME_MB * 1048576) { fehlt(q('input[type=file]', fotos), S.fotoSumme); }
+    } else if (id === 'W') {
+      if (!code('uebergabe')) { fehlt(radios('uebergabe')[0], S.uebergabe); }
+      if (karton() && !code('sperrgut')) { fehlt(radios('sperrgut')[0], S.sperrgut); }
+    } else if (id === 'K') {
+      ['vorname', 'nachname'].forEach(function (k) { if (!wert(k)) { fehlt(q('[name="' + k + '"]'), S[k]); } });
+      if (!MAIL.test(wert('email'))) { fehlt(q('[name="email"]'), S.email); }
+      if (karton()) { ADR.forEach(function (k) { if (!wert(k)) { fehlt(q('[name="' + k + '"]'), S[k]); } }); }
+    }
+    return f;
+  }
+  function zeigeFehler(f) {
+    fehlerBox.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = S.titel; fehlerBox.appendChild(b);
+    var ul = document.createElement('ul');
+    f.forEach(function (x) { var li = document.createElement('li'); li.textContent = x[1]; ul.appendChild(li); });
+    fehlerBox.appendChild(ul);
+    fehlerBox.hidden = false;
+    var top = fehlerBox.getBoundingClientRect().top + window.pageYOffset - 100;
+    window.scrollTo(0, Math.max(0, top));
+    try { f[0][0].focus({ preventScroll: true }); } catch (x) {}
+  }
+  function weiter() {
+    fehlerAus(); aktualisiere();
+    var f = pruefe(folge()[pos]);
+    if (f.length) { zeigeFehler(f); return false; }
+    gehe(pos + 1);
+    return true;
+  }
+  kWeiter.addEventListener('click', weiter);
+  kZurueck.addEventListener('click', function () { gehe(pos - 1); });
+  form.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON' || e.target.type === 'submit') { return; }
+    e.preventDefault();
+    var s = seite(folge()[pos]);
+    var feld = qa('input:not([type=hidden]):not([disabled]),textarea,select', s).filter(function (x) { return x.offsetParent !== null; });
+    var i = feld.indexOf(e.target);
+    if (i > -1 && i < feld.length - 1) { feld[i + 1].focus(); } else if (folge()[pos] !== 'K') { weiter(); }
+  });
+  /* Vor dem Absenden alles prüfen (läuft vor CF7) */
+  form.addEventListener('submit', function (e) {
+    fehlerAus(); aktualisiere();
+    var f = folge();
+    for (var i = 0; i < f.length; i++) {
+      var r = pruefe(f[i]);
+      if (r.length) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (i !== pos) { gehe(i, false); r = pruefe(f[i]); }
+        zeigeFehler(r);
+        return;
+      }
+    }
+  }, true);
+  (form.closest('.wpcf7') || form).addEventListener('wpcf7invalid', function () {
+    var x = q('.wpcf7-not-valid');
+    var s = x && x.closest('.bf5-seite');
+    if (s) { var i = folge().indexOf(s.getAttribute('data-seite')); if (i > -1) { gehe(i, false); } }
+  });
+  form.addEventListener('reset', function () {
+    setTimeout(function () { leereAuswahl(); setze('quelle', wrap.getAttribute('data-quelle') || 'brazilian_rosewood'); gehe(0, false); fotosZeigen(); }, 0);
+  });
+
+  /* ---------- Fotos und Belege (beleg_1 … beleg_5) ---------- */
+  var fotoBoxen = qa('.bf4-foto', fotos), fotoListe = q('#bf4-fotoliste');
+  function fi(b) { return q('input[type=file]', b); }
+  function fotoSumme() {
+    var n = 0, s = 0;
+    fotoBoxen.forEach(function (b) { var f = fi(b); if (f && f.files && f.files[0]) { n++; s += f.files[0].size; } });
+    var z = q('input[name="zeugenerklaerung"]');
+    if (z && z.files && z.files[0]) { s += z.files[0].size; }
+    return { n: n, bytes: s };
+  }
+  function fotosZeigen(meldung) {
+    var letzte = 0;
+    fotoBoxen.forEach(function (b, i) { var f = fi(b); if (f && f.files && f.files.length) { letzte = i + 1; } });
+    fotoBoxen.forEach(function (b, i) { var f = fi(b); b.hidden = !(i <= letzte || (f && f.files && f.files.length)); });
+    var s = fotoSumme();
+    fotoListe.textContent = meldung || (s.bytes > MAX_SUMME_MB * 1048576 ? S.fotoSumme : (s.n ? S.fotos(s.n, mb(s.bytes)) : ''));
+  }
+
+  /* Fotos verkleinern wie in werkstatt-5 und verified-3: längste Seite höchstens 2.500 px, JPEG, Ziel unter 2 MB. */
+  var KLEIN_PX = 2500, KLEIN_ZIEL = 2 * 1048576, arbeitet = 0;
+  function verkleinere(datei, fertig) {
+    if (!/^image\/(jpeg|png|heic|heif)$/i.test(datei.type || '') && !/\.(jpe?g|png|heic)$/i.test(datei.name)) { fertig(datei); return; }
+    if (!window.URL || !window.File || !document.createElement('canvas').toBlob) { fertig(datei); return; }
+    var url = URL.createObjectURL(datei), bild = new Image();
+    bild.onerror = function () { URL.revokeObjectURL(url); fertig(datei); };
+    bild.onload = function () {
+      var w = bild.naturalWidth, h = bild.naturalHeight;
+      if (!w || !h || (Math.max(w, h) <= KLEIN_PX && datei.size <= KLEIN_ZIEL && !/\.heic$/i.test(datei.name))) { URL.revokeObjectURL(url); fertig(datei); return; }
+      var f = Math.min(1, KLEIN_PX / Math.max(w, h)), c = document.createElement('canvas');
+      c.width = Math.round(w * f); c.height = Math.round(h * f);
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bild, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      var name = datei.name.replace(/\.[^.]*$/, '') + '.jpg';
+      (function versuch(qq) {
+        c.toBlob(function (blob) {
+          if (!blob) { fertig(datei); return; }
+          if (blob.size > KLEIN_ZIEL && qq > 0.55) { versuch(qq - 0.1); return; }
+          try { fertig(blob.size < datei.size || /\.heic$/i.test(datei.name) ? new File([blob], name, { type: 'image/jpeg' }) : datei); } catch (e) { fertig(datei); }
+        }, 'image/jpeg', qq);
+      })(0.85);
+    };
+    bild.src = url;
+  }
+  form.addEventListener('submit', function (e) {
+    if (arbeitet > 0) { e.preventDefault(); e.stopImmediatePropagation(); fotoListe.textContent = S.fotoArbeit; }
+  }, true);
+  var fotoNr = [];
+  form.addEventListener('reset', function () { fotoNr.forEach(function (n, i) { fotoNr[i] = n + 1; }); });
+  fotoBoxen.forEach(function (b, i) {
+    var f = fi(b);
+    fotoNr[i] = 0;
+    f.addEventListener('change', function () {
+      var nr = ++fotoNr[i];
+      var d = f.files && f.files[0];
+      if (!d) { fotosZeigen(); return; }
+      if (!ENDUNG.test(d.name)) { f.value = ''; fotosZeigen('„' + d.name + '“' + S.fotoTyp); return; }
+      arbeitet++; fotoListe.textContent = S.fotoArbeit;
+      verkleinere(d, function (neu) {
+        arbeitet--;
+        if (nr !== fotoNr[i]) { if (!arbeitet) { fotosZeigen(); } return; }
+        if (neu !== d) { try { var dt = new DataTransfer(); dt.items.add(neu); f.files = dt.files; } catch (e) { neu = d; } }
+        if (neu.size > MAX_FOTO_MB * 1048576) { f.value = ''; fotosZeigen('„' + d.name + '“' + S.fotoGross); return; }
+        fotosZeigen();
+      });
+    });
+  });
+  var zf = q('input[name="zeugenerklaerung"]');
+  if (zf) { zf.addEventListener('change', function () { fotosZeigen(); }); }
+
+  /* Hilfstechniken: Auswahlgruppen bekommen ihre Frage als Namen, Dateifelder „Datei 1“ bis „Datei 5“. */
+  (function () {
+    var n = 0, vor = 'bfz-rosewood-2';
+    function kennung(e) { if (!e.id) { e.id = vor + '-' + (++n); } return e.id; }
+    qa('.bf5-knoepfe, .bf5-kacheln').forEach(function (g) {
+      var f = g.closest('.feld'), l = f && f.querySelector('.bf4-lbl');
+      if (!l) { l = g.previousElementSibling; while (l && !/^H[2-6]$/.test(l.tagName) && !l.classList.contains('bf4-lbl')) { l = l.previousElementSibling; } }
+      if (!l) { return; }
+      g.setAttribute('role', g.querySelector('input[type=radio]') ? 'radiogroup' : 'group');
+      g.setAttribute('aria-labelledby', kennung(l));
+    });
+    var wort = sp === 'en' ? 'File' : 'Datei', hinweis = q('.bf5-hint', fotos);
+    qa('input[type=file]', fotos).forEach(function (e, i) {
+      e.setAttribute('aria-label', wort + ' ' + (i + 1));
+      if (hinweis) { e.setAttribute('aria-describedby', kennung(hinweis)); }
+    });
+  })();
+
+  fotosZeigen();
+  gehe(0, false);
+  window.bfr2 = { gehe: gehe, pos: function () { return folge()[pos]; }, folge: folge,
+    pruefe: function (id) { fehlerAus(); aktualisiere(); return pruefe(id).map(function (x) { return x[1]; }); },
+    code: code, wert: wert };
+})();
+</script>
 <!-- BIGFOOT · CODE-BLOCK FOOTER · v15-EN (06.12.2026, Entwurf: One stays.) · Avada Layout Section „NEU – Footer EN“ -->
 <style>
 #bf-fuss{
